@@ -2,7 +2,13 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { CheckCircle2, Clock, ListChecks } from 'lucide-react';
+import {
+    ClipboardList,
+    Target,
+    Clock,
+    AlertTriangle,
+    CheckCircle2,
+} from 'lucide-react';
 
 type TabProps = {
     href: string;
@@ -29,49 +35,111 @@ function Tab({ href, label, isActive }: TabProps) {
     );
 }
 
+type TaskLaneKey = 'inbox' | 'thisWeek' | 'inProgress' | 'blocked' | 'done';
+
 type Task = {
-    id: number;
-    label: string;
-    type: 'Product' | 'Finance' | 'Admin';
-    due?: string;
-    status: 'Today' | 'Upcoming' | 'Backlog';
+    title: string;
+    lane: TaskLaneKey;
+    tag: 'Product' | 'Finance' | 'Admin' | 'Gov' | 'Ops';
+    note?: string;
+    when?: string;
 };
 
-const tasks: Task[] = [
+const TASKS: Task[] = [
     {
-        id: 1,
-        label: 'Finish CEO dashboard shell + navigation',
-        type: 'Product',
-        due: '2025-12-05',
-        status: 'Today',
+        title: 'Finish CEO dashboard shell + navigation',
+        lane: 'inProgress',
+        tag: 'Product',
+        note: 'Overview, tabs, and performance view wired in.',
+        when: 'This sprint',
     },
     {
-        id: 2,
-        label: 'Map revenue model across apps + freelance',
-        type: 'Finance',
-        due: '2025-12-09',
-        status: 'Today',
+        title: 'Polish Digital Hooligan marketing site copy',
+        lane: 'thisWeek',
+        tag: 'Product',
+        note: 'Make it sound like a real studio, not just a NAICS code.',
     },
     {
-        id: 3,
-        label: 'Navy Federal business account follow-up',
-        type: 'Admin',
-        due: '2025-12-06',
-        status: 'Upcoming',
+        title: 'Navy Federal business account follow-up',
+        lane: 'thisWeek',
+        tag: 'Admin',
+        note: 'Confirm status + upload any missing docs.',
     },
     {
-        id: 4,
-        label: 'Define PennyWize MVP feature list',
-        type: 'Product',
-        due: '2025-12-07',
-        status: 'Upcoming',
+        title: 'SAM.gov entity review check-in',
+        lane: 'thisWeek',
+        tag: 'Gov',
+        note: 'See if the review has moved and capture next steps.',
+    },
+    {
+        title: 'Define PennyWize MVP feature list',
+        lane: 'inbox',
+        tag: 'Product',
+        note: 'Scraper, alerts, simple social layer later.',
+    },
+    {
+        title: 'Outline DropSignal assist mode launch',
+        lane: 'inbox',
+        tag: 'Product',
+        note: 'Price-drop alerts + links before bots.',
+    },
+    {
+        title: 'Capture AI assistant ideas in AI Hub',
+        lane: 'inProgress',
+        tag: 'Ops',
+        note: 'CEO Copilot, Contract Scout, Ops Monitor.',
+    },
+    {
+        title: 'Lock in Digital Hooligan admin sprint checklist',
+        lane: 'done',
+        tag: 'Admin',
+        note: 'LLC, EIN, SAM.gov submission tracked.',
     },
 ];
 
-export default function CeoTasksPage() {
-    const todayTasks = tasks.filter((t) => t.status === 'Today');
-    const upcomingTasks = tasks.filter((t) => t.status === 'Upcoming');
+const LANE_LABELS: Record<TaskLaneKey, string> = {
+    inbox: 'Inbox',
+    thisWeek: 'This week',
+    inProgress: 'In progress',
+    blocked: 'Blocked',
+    done: 'Done',
+};
 
+function laneIcon(lane: TaskLaneKey) {
+    switch (lane) {
+        case 'inbox':
+            return <ClipboardList className="h-3.5 w-3.5" />;
+        case 'thisWeek':
+            return <Clock className="h-3.5 w-3.5" />;
+        case 'inProgress':
+            return <Target className="h-3.5 w-3.5" />;
+        case 'blocked':
+            return <AlertTriangle className="h-3.5 w-3.5" />;
+        case 'done':
+            return <CheckCircle2 className="h-3.5 w-3.5" />;
+        default:
+            return null;
+    }
+}
+
+function tagColor(tag: Task['tag']) {
+    switch (tag) {
+        case 'Product':
+            return 'bg-sky-500/10 text-sky-400';
+        case 'Finance':
+            return 'bg-emerald-500/10 text-emerald-400';
+        case 'Admin':
+            return 'bg-purple-500/10 text-purple-300';
+        case 'Gov':
+            return 'bg-amber-500/10 text-amber-400';
+        case 'Ops':
+            return 'bg-pink-500/10 text-pink-400';
+        default:
+            return 'bg-slate-500/10 text-slate-300';
+    }
+}
+
+export default function CeoTasksPage() {
     return (
         <div className="space-y-6">
             {/* Header + nav */}
@@ -82,13 +150,13 @@ export default function CeoTasksPage() {
                             Tasks
                         </h1>
                         <p className="mt-1 text-sm text-muted-foreground">
-                            Keep the most important moves for Digital Hooligan front and
-                            center.
+                            Simple personal kanban for the CEO dashboard so you never lose the
+                            plot across apps, admin, and gov work.
                         </p>
                     </div>
                     <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-xs text-muted-foreground shadow-sm">
                         <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                        <span>Today: focused but manageable</span>
+                        <span>Rule: keep this list honest, not perfect</span>
                     </div>
                 </div>
 
@@ -104,80 +172,129 @@ export default function CeoTasksPage() {
                 </nav>
             </header>
 
-            {/* Today vs upcoming */}
-            <section className="grid gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1.2fr)]">
-                <div className="rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
-                    <div className="flex items-center justify-between gap-3">
-                        <div>
-                            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                                Today&apos;s focus
-                            </p>
-                            <p className="mt-1 text-sm text-muted-foreground">
-                                The 2–4 moves that really matter before you log off.
-                            </p>
-                        </div>
-                        <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-muted">
-                            <ListChecks className="h-4 w-4" />
-                        </div>
+            {/* Today focus summary */}
+            <section className="rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
+                <div className="flex items-center justify-between gap-3">
+                    <div>
+                        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                            Today&apos;s focus snapshot
+                        </p>
+                        <p className="mt-1 text-sm text-muted-foreground">
+                            Quick readout pulled from your lanes. Later this can be automated
+                            from due dates and effort scores.
+                        </p>
                     </div>
-
-                    <ul className="mt-4 space-y-2 text-xs">
-                        {todayTasks.map((task) => (
-                            <li
-                                key={task.id}
-                                className="flex items-start justify-between gap-3 rounded-xl border border-border bg-background/60 px-3 py-2"
-                            >
-                                <div>
-                                    <p className="font-medium">{task.label}</p>
-                                    <p className="mt-1 text-[11px] text-muted-foreground">
-                                        {task.type.toUpperCase()}
-                                        {task.due ? ` · Due ${task.due}` : null}
-                                    </p>
-                                </div>
-                                <button
-                                    type="button"
-                                    className="inline-flex items-center rounded-full border border-border px-2 py-0.5 text-[11px] text-muted-foreground hover:bg-muted"
-                                >
-                                    <CheckCircle2 className="mr-1 h-3 w-3" />
-                                    Done
-                                </button>
-                            </li>
-                        ))}
-                    </ul>
+                    <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-muted">
+                        <Target className="h-4 w-4" />
+                    </div>
                 </div>
 
-                <div className="rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
-                    <div className="flex items-center justify-between gap-3">
-                        <div>
-                            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                                Upcoming
-                            </p>
-                            <p className="mt-1 text-sm text-muted-foreground">
-                                Short runway of what&apos;s next so nothing sneaks up on you.
-                            </p>
-                        </div>
-                        <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-muted">
-                            <Clock className="h-4 w-4" />
-                        </div>
+                <div className="mt-4 grid gap-3 text-xs sm:grid-cols-3">
+                    <div className="rounded-xl border border-border bg-background/60 px-3 py-2">
+                        <p className="text-[11px] font-medium uppercase text-muted-foreground">
+                            Deep work
+                        </p>
+                        <p className="mt-1 font-semibold">
+                            CEO dashboard &amp; internal views
+                        </p>
+                        <p className="mt-1 text-[11px] text-muted-foreground">
+                            Finish core tabs and basic navigation for /ceo and labs.
+                        </p>
                     </div>
-
-                    <ul className="mt-4 space-y-2 text-xs">
-                        {upcomingTasks.map((task) => (
-                            <li
-                                key={task.id}
-                                className="flex items-start justify-between gap-3 rounded-xl border border-border bg-background/60 px-3 py-2"
-                            >
-                                <div>
-                                    <p className="font-medium">{task.label}</p>
-                                    <p className="mt-1 text-[11px] text-muted-foreground">
-                                        {task.type.toUpperCase()}
-                                        {task.due ? ` · Due ${task.due}` : null}
-                                    </p>
-                                </div>
-                            </li>
-                        ))}
-                    </ul>
+                    <div className="rounded-xl border border-border bg-background/60 px-3 py-2">
+                        <p className="text-[11px] font-medium uppercase text-muted-foreground">
+                            Admin
+                        </p>
+                        <p className="mt-1 font-semibold">Navy Fed + SAM.gov follow-up</p>
+                        <p className="mt-1 text-[11px] text-muted-foreground">
+                            Have a clear answer on status by end of week.
+                        </p>
+                    </div>
+                    <div className="rounded-xl border border-border bg-background/60 px-3 py-2">
+                        <p className="text-[11px] font-medium uppercase text-muted-foreground">
+                            Product
+                        </p>
+                        <p className="mt-1 font-semibold">PennyWize + DropSignal MVPs</p>
+                        <p className="mt-1 text-[11px] text-muted-foreground">
+                            Rough feature lists for assist-mode versions of each app.
+                        </p>
+                    </div>
                 </div>
+            </section>
+
+            {/* Lanes */}
+            <section className="grid gap-4 lg:grid-cols-5">
+                {(Object.keys(LANE_LABELS) as TaskLaneKey[]).map((laneKey) => {
+                    const laneTasks = TASKS.filter((t) => t.lane === laneKey);
+                    const label = LANE_LABELS[laneKey];
+
+                    return (
+                        <div
+                            key={laneKey}
+                            className="flex flex-col rounded-2xl border border-border bg-card p-3 shadow-sm sm:p-4"
+                        >
+                            <div className="flex items-center justify-between gap-2">
+                                <div className="inline-flex items-center gap-2">
+                                    <span className="flex h-6 w-6 items-center justify-center rounded-lg border border-border bg-muted">
+                                        {laneIcon(laneKey)}
+                                    </span>
+                                    <div>
+                                        <p className="text-xs font-semibold">{label}</p>
+                                        <p className="text-[11px] text-muted-foreground">
+                                            {laneTasks.length} task
+                                            {laneTasks.length === 1 ? '' : 's'}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="mt-3 space-y-2 text-xs">
+                                {laneTasks.length === 0 ? (
+                                    <p className="rounded-xl border border-dashed border-border bg-background/40 px-3 py-2 text-[11px] text-muted-foreground">
+                                        Nothing here yet. Future Tez can drag tasks into this lane
+                                        when you build the interactive version.
+                                    </p>
+                                ) : (
+                                    laneTasks.map((task) => (
+                                        <div
+                                            key={task.title}
+                                            className="rounded-xl border border-border bg-background/60 px-3 py-2"
+                                        >
+                                            <p className="font-medium">{task.title}</p>
+                                            {task.note && (
+                                                <p className="mt-1 text-[11px] text-muted-foreground">
+                                                    {task.note}
+                                                </p>
+                                            )}
+                                            <div className="mt-2 flex items-center justify-between gap-2">
+                                                <span
+                                                    className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold ${tagColor(
+                                                        task.tag,
+                                                    )}`}
+                                                >
+                                                    {task.tag}
+                                                </span>
+                                                {task.when && (
+                                                    <span className="text-[11px] text-muted-foreground">
+                                                        {task.when}
+                                                    </span>
+                                                )}
+                                            </div>
+                                        </div>
+                                    ))
+                                )}
+                            </div>
+                        </div>
+                    );
+                })}
+            </section>
+
+            <section className="rounded-2xl border border-border bg-card p-4 text-xs text-muted-foreground shadow-sm sm:p-5">
+                <p>
+                    Later, this screen can wire into a real database, drag-and-drop
+                    columns, and AI suggestions from the AI Hub. For now, it&apos;s a
+                    simple place to keep the most important work visible in one grid.
+                </p>
             </section>
         </div>
     );
