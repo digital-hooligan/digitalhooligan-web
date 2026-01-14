@@ -1,18 +1,6 @@
-import { Suspense } from "react";
-import { CeoLoginClient } from "./CeoLoginClient";
+import { redirect } from "next/navigation";
 
-export default function CeoLoginPage() {
-    return (
-        <Suspense
-            fallback={
-                <div className="min-h-screen bg-neutral-950 px-4 py-8 text-neutral-400">
-                    <div className="mx-auto max-w-md">
-                        <p className="text-sm">Loading CEO entrance…</p>
-                    </div>
-                </div>
-            }
-        >
-            <CeoLoginClient />
-        </Suspense>
-    );
+export default function CeoLoginRedirectPage() {
+  // Redirect-only shell. No auth/session logic permitted.
+  redirect("/ceo");
 }
