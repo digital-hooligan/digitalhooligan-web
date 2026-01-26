@@ -1,5 +1,5 @@
-import { permanentRedirect } from "next/navigation";
+import { redirect } from "next/navigation";
 
 export default function BlogRedirectPage() {
-  permanentRedirect("/operator-notes");
+  redirect("/operator-notes");
 }
