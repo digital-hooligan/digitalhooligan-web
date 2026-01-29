@@ -89,7 +89,7 @@ export default function GovPage() {
 
           <p className="mt-4 text-sm leading-relaxed text-dh-muted">
             <span className="font-semibold text-dh-text">
-              “Government-ready” here describes design posture:
+              “Government-ready” here describes a design posture:
             </span>{" "}
             work shaped for audits, reviews, and traceability. It does not imply
             compliance with any specific framework unless explicitly contracted
@@ -192,9 +192,7 @@ export default function GovPage() {
             </div>
 
             <div className="space-y-2">
-              <p className="text-sm font-semibold text-dh-text">
-                Prevents drift
-              </p>
+              <p className="text-sm font-semibold text-dh-text">Limits drift</p>
               <ul className="list-disc space-y-2 pl-5 text-sm text-dh-muted">
                 <li>Decisions dissolving into “vibes”</li>
                 <li>Accountability collapsing under hindsight</li>
