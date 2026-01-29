@@ -93,7 +93,7 @@ export default function GovPage() {
             </span>{" "}
             work shaped for audits, reviews, and traceability. It does not imply
             compliance with any specific framework unless explicitly contracted
-            and verified.
+            and reviewed.
           </p>
 
           <p className="mt-3 text-sm leading-relaxed text-dh-muted">
