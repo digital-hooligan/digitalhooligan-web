@@ -76,7 +76,7 @@ export default function TermsPage() {
             </h2>
             <p>
               Many tools and experiments, including Hooligan Labs projects like
-              PennyWize, DropSignal, HypeWatch, and Ops Toys, are early-stage and
+              PennyWize, DropSignal, HypeWatch, and Custos, are early-stage and
               may change, break, or be discontinued at any time.
             </p>
             <p>

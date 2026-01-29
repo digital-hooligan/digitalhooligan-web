@@ -42,7 +42,7 @@ function appNameForId(appId: string | null): string | null {
  *
  * Right now this is a deterministic mock list wired to APP_REGISTRY
  * so you can see which experiments attach to PennyWize, DropSignal,
- * HypeWatch, Ops Toys, etc.
+ * HypeWatch, Custos, etc.
  *
  * Later you can:
  * - Move this into a real DB.
@@ -96,7 +96,7 @@ export async function GET() {
         },
         {
             id: "exp_ops_toys_pipeline_v1",
-            name: "Ops Toys pipeline v1",
+            name: "Custos pipeline v1",
             description:
                 "First internal pipeline that runs small infra / logging automations on a schedule.",
             appId: "ops-toys",

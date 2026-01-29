@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "OpsToys — Execution Kits for Operators",
+  title: "Custos — Execution Kits for Operators",
   description:
-    "OpsToys are packaged execution kits that turn unclear work into owned decisions with cadence and review.",
+    "Custos are packaged execution kits that turn unclear work into owned decisions with cadence and review.",
   alternates: { canonical: "https://digitalhooligan.io/ops-toys" },
   openGraph: {
-    title: "OpsToys Execution Kits",
+    title: "Custos Execution Kits",
     description:
       "Packaged operator kits that feed RadixOS. Built for speed through bounded scope and ownership.",
     url: "https://digitalhooligan.io/ops-toys",
@@ -24,13 +24,13 @@ const neutralCta =
 
 const panel = "rounded-2xl border border-dh-border bg-dh-panel p-5";
 
-export default function OpsToysPage() {
+export default function CustosPage() {
   return (
     <main className="min-h-screen bg-dh-carbon px-4 py-12 text-dh-text sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl space-y-10">
         <header className="space-y-3">
           <h1 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-            OpsToys
+            Custos
           </h1>
           <p className="max-w-3xl text-pretty text-dh-muted">
             Packaged execution kits for operators who want momentum without
@@ -45,7 +45,7 @@ export default function OpsToysPage() {
             </h2>
             <p className="mt-3 text-sm text-dh-muted">
               <span className="text-dh-text font-semibold">
-                OpsToys target friction in common operational workflows.
+                Custos target friction in common operational workflows.
               </span>
             </p>
             <p className="mt-3 text-sm text-dh-muted">They provide:</p>
@@ -68,7 +68,7 @@ export default function OpsToysPage() {
               What They Explicitly Do Not Do
             </h2>
             <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-dh-muted">
-              <li>OpsToys do not define strategy.</li>
+              <li>Custos do not define strategy.</li>
               <li>They do not replace judgment.</li>
               <li>They do not function as systems of record.</li>
             </ul>
@@ -117,7 +117,7 @@ export default function OpsToysPage() {
         <section className="flex flex-wrap items-center gap-3 border-t border-dh-border pt-6">
           {/* Sole conversion CTA surface (per spec) */}
           <Link href="/contact" className={primaryCta}>
-            Request an OpsToys sprint →
+            Request a Custos sprint →
           </Link>
 
           <Link href="/apps" className={neutralCta}>

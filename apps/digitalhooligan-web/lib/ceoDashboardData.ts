@@ -144,7 +144,7 @@ export const mockProducts: Product[] = [
     {
         id: "ops-toys",
         code: "OT",
-        name: "Ops Toys",
+        name: "Custos",
         description:
             "Internal drawer of infra, logging, and dev workflow automation tools for DH.",
         stage: "BUILDING",
@@ -196,7 +196,7 @@ export const mockTasks: Task[] = [
     },
     {
         id: "t-6",
-        title: "Ops Toys: shortlist internal automations",
+        title: "Custos: shortlist internal automations",
         type: "OPS",
         status: "INBOX",
         notes: "Logging, deploy helpers, health checks."

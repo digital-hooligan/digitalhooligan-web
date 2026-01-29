@@ -4,7 +4,7 @@ import Image from "next/image";
 const NAV_ITEMS = [
   { href: "/services", label: "Services" },
   { href: "/apps", label: "Apps" },
-  { href: "/ops-toys", label: "OpsToys" },
+  { href: "/ops-toys", label: "Custos" },
   { href: "/company", label: "Company" },
   { href: "/gov", label: "Gov" },
   { href: "/labs", label: "Labs" },

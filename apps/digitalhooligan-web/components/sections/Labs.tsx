@@ -35,7 +35,7 @@ const experiments: Experiment[] = [
     href: "/hypewatch",
   },
   {
-    name: "Ops Toys",
+    name: "Custos",
     track: "Ops & automation",
     status: "In development",
     description:
@@ -46,7 +46,10 @@ const experiments: Experiment[] = [
 
 export default function Labs() {
   return (
-    <section id="labs" className="border-b border-dh-street-gray/40 bg-dh-black">
+    <section
+      id="labs"
+      className="border-b border-dh-street-gray/40 bg-dh-black"
+    >
       <Container>
         <div className="py-16 md:py-20">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -96,7 +99,9 @@ export default function Labs() {
                     </span>
                   </div>
 
-                  <p className="text-sm text-dh-street-gray/80">{exp.description}</p>
+                  <p className="text-sm text-dh-street-gray/80">
+                    {exp.description}
+                  </p>
 
                   <Link
                     href={exp.href}

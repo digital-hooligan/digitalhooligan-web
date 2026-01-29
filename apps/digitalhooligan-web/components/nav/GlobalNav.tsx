@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 const PUBLIC_NAV_ITEMS = [
   { label: "Services", href: "/services" },
   { label: "Apps", href: "/apps" },
-  { label: "OpsToys", href: "/ops-toys" },
+  { label: "Custos", href: "/ops-toys" },
   { label: "Company", href: "/company" },
   { label: "Gov", href: "/gov" },
   { label: "Labs", href: "/labs" },

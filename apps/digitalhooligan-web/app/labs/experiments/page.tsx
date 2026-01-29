@@ -56,7 +56,7 @@ const SEED_EXPERIMENTS: Experiment[] = [
   },
   {
     id: "exp_ops_toys_first_automation",
-    title: "Ops Toys first automation",
+    title: "Custos first automation",
     appId: "ops-toys" as AppId,
     summary: "Pick one pain point in dev ops, automate the boring part, and log it here.",
     status: "planned",

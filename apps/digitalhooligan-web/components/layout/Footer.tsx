@@ -69,7 +69,7 @@ export default function Footer() {
                     href="/ops-toys"
                     className="transition-colors hover:text-dh-steel-blue"
                   >
-                    OpsToys
+                    Custos
                   </Link>
                 </li>
                 <li>

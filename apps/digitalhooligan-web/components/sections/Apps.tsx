@@ -31,7 +31,8 @@ const apps: AppCard[] = [
   },
   {
     name: "HypeWatch",
-    tagline: "Collectible price watcher for cards, figures, mags & flex pieces.",
+    tagline:
+      "Collectible price watcher for cards, figures, mags & flex pieces.",
     niche: "Collectibles · slabs · figures · watches & display toys",
     status: "Starts inside Labs, then graduates",
     href: "/hypewatch",
@@ -39,19 +40,23 @@ const apps: AppCard[] = [
     phase: "Phase 0: Labs experiment · Phase 1: web · Phase 2: mobile",
   },
   {
-    name: "Ops Toys",
-    tagline: "Automation toys for infra, logging, deployments & dev workflow.",
+    name: "Custos",
+    tagline:
+      "Automation utilities for infra, logging, deployments & dev workflow.",
     niche: "DevOps · SRE · internal tools & dashboards",
     status: "Shipping starter utilities",
     href: "/ops-toys",
-    primaryCta: "View Ops Toys",
+    primaryCta: "View Custos",
     phase: "Phase 0: internal use · Phase 1: curated public tools",
   },
 ];
 
 export default function Apps() {
   return (
-    <section id="apps" className="border-b border-dh-street-gray/40 bg-[#050608]">
+    <section
+      id="apps"
+      className="border-b border-dh-street-gray/40 bg-[#050608]"
+    >
       <Container>
         <div className="py-16 md:py-20">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -95,21 +100,31 @@ export default function Apps() {
                       <span className="h-1.5 w-1.5 rounded-full bg-dh-electric-mint" />
                       Hooligan Labs · App
                     </div>
-                    <h3 className="text-lg font-semibold text-white">{app.name}</h3>
-                    <p className="text-sm text-dh-street-gray/80">{app.tagline}</p>
+                    <h3 className="text-lg font-semibold text-white">
+                      {app.name}
+                    </h3>
+                    <p className="text-sm text-dh-street-gray/80">
+                      {app.tagline}
+                    </p>
                   </header>
 
                   <div className="space-y-2 text-xs text-dh-street-gray/80">
                     <p>
-                      <span className="font-semibold text-dh-offwhite">Niche:</span>{" "}
+                      <span className="font-semibold text-dh-offwhite">
+                        Niche:
+                      </span>{" "}
                       {app.niche}
                     </p>
                     <p>
-                      <span className="font-semibold text-dh-offwhite">Roadmap:</span>{" "}
+                      <span className="font-semibold text-dh-offwhite">
+                        Roadmap:
+                      </span>{" "}
                       {app.phase}
                     </p>
                     <p>
-                      <span className="font-semibold text-dh-offwhite">Status:</span>{" "}
+                      <span className="font-semibold text-dh-offwhite">
+                        Status:
+                      </span>{" "}
                       {app.status}
                     </p>
                   </div>

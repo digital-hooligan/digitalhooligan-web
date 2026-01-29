@@ -137,7 +137,7 @@ export function getStubIncidents(): Incident[] {
         {
             id: "INC-OPS-001",
             appId: "ops-toys",
-            appName: "Ops Toys",
+            appName: "Custos",
             title: "Slow job execution in sandbox environment",
             description:
                 "Sandbox jobs for internal automation tools running 3–4x slower than baseline.",
