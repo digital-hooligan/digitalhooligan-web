@@ -3,14 +3,14 @@ import OperatorNotesIndex from "./OperatorNotesIndex";
 import { getOperatorNotesIndex } from "./operatorNotesIndexData";
 
 export const metadata: Metadata = {
-  title: "Operator Notes — Decisions, Signals, Lessons",
+  title: "Operator Notes — Decisions, Observations, Lessons",
   description:
-    "A read-only operational log: decisions, signals, and postmortems from real work.",
+    "A read-only operational log: decisions, observations, and postmortems from real work.",
   alternates: { canonical: "https://digitalhooligan.io/operator-notes" },
   openGraph: {
     title: "Operator Notes",
     description:
-      "Read-only notes on decisions, signals, and postmortems. No content marketing.",
+      "Read-only notes on decisions, observations, and postmortems. No content marketing.",
     url: "https://digitalhooligan.io/operator-notes",
     siteName: "Digital Hooligan",
     type: "website",
@@ -28,7 +28,7 @@ export default function OperatorNotesPage() {
             Operator Notes
           </h1>
           <p className="max-w-3xl text-pretty text-dh-muted">
-            Decisions, signals, lessons.
+            Decisions, observations, lessons.
           </p>
         </header>
 

@@ -61,14 +61,16 @@ export default function OperatorNotesIndex({
             <li className="flex gap-2">
               <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-dh-muted/60" />
               <span>
-                <span className="font-semibold text-dh-text">Read-only</span>. No
-                comments, likes, or subscriptions.
+                <span className="font-semibold text-dh-text">Read-only</span>.
+                No comments, likes, or subscriptions.
               </span>
             </li>
             <li className="flex gap-2">
               <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-dh-muted/60" />
               <span>
-                <span className="font-semibold text-dh-text">Not marketing</span>
+                <span className="font-semibold text-dh-text">
+                  Not marketing
+                </span>
                 . These notes do not exist to sell.
               </span>
             </li>
@@ -103,7 +105,7 @@ export default function OperatorNotesIndex({
               Latest Notes
             </h2>
             <p className="text-sm text-dh-muted">
-              Reverse chronological. Decisions, signals, postmortems.
+              Reverse chronological. Decisions, observations, postmortems.
             </p>
           </div>
 
@@ -119,9 +121,9 @@ export default function OperatorNotesIndex({
               onClick={() => setFilter("Decision")}
             />
             <Pill
-              label="Signals"
-              active={filter === "Signal"}
-              onClick={() => setFilter("Signal")}
+              label="Observations"
+              active={filter === "Observation"}
+              onClick={() => setFilter("Observation")}
             />
             <Pill
               label="Postmortems"

@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export type OperatorNoteType = "Decision" | "Signal" | "Postmortem";
+export type OperatorNoteType = "Decision" | "Observation" | "Postmortem";
 
 export type NoteCardProps = {
   title: string;
@@ -21,19 +21,7 @@ function formatDate(iso: string) {
   });
 }
 
-function typeBadgeClasses(type: OperatorNoteType) {
-  // Keep this understated; no marketing color explosions.
-  switch (type) {
-    case "Decision":
-      return "border-dh-border bg-white/5 text-dh-text";
-    case "Signal":
-      return "border-dh-border bg-white/5 text-dh-text";
-    case "Postmortem":
-      return "border-dh-border bg-white/5 text-dh-text";
-    default:
-      return "border-dh-border bg-white/5 text-dh-text";
-  }
-}
+const badgeClasses = "border-dh-border bg-white/5 text-dh-text";
 
 export default function NoteCard({ title, date, type, href }: NoteCardProps) {
   const card =
@@ -46,7 +34,7 @@ export default function NoteCard({ title, date, type, href }: NoteCardProps) {
           <span
             className={[
               "inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.16em]",
-              typeBadgeClasses(type),
+              badgeClasses,
             ].join(" ")}
           >
             {type}

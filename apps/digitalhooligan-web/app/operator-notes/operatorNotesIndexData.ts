@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-export type OperatorNoteType = "Decision" | "Signal" | "Postmortem";
+export type OperatorNoteType = "Decision" | "Observation" | "Postmortem";
 
 export type OperatorNoteIndexItem = {
   slug: string;
@@ -16,7 +16,7 @@ export type OperatorNoteIndexItem = {
  * ---
  * title: "..."
  * date: "YYYY-MM-DD"
- * type: "Decision" | "Signal" | "Postmortem"
+ * type: "Decision" | "Observation" | "Postmortem"
  * ---
  */
 function parseFrontmatter(source: string): Partial<OperatorNoteIndexItem> {
@@ -44,7 +44,7 @@ function parseFrontmatter(source: string): Partial<OperatorNoteIndexItem> {
 }
 
 function isValidType(v: unknown): v is OperatorNoteType {
-  return v === "Decision" || v === "Signal" || v === "Postmortem";
+  return v === "Decision" || v === "Observation" || v === "Postmortem";
 }
 
 function isValidISODate(v: unknown): v is string {
@@ -76,7 +76,7 @@ export function getOperatorNotesIndex(): OperatorNoteIndexItem[] {
 
     const title = typeof fm.title === "string" ? fm.title : slug;
     const date = isValidISODate(fm.date) ? fm.date : "1970-01-01";
-    const type = isValidType(fm.type) ? fm.type : "Signal";
+    const type = isValidType(fm.type) ? fm.type : "Observation";
 
     items.push({ slug, title, date, type });
   }
