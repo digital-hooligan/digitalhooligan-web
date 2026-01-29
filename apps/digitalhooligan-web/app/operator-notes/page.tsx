@@ -1,26 +1,29 @@
 import type { Metadata } from "next";
+import OperatorNotesIndex from "./OperatorNotesIndex";
+import { getOperatorNotesIndex } from "./operatorNotesIndex";
 
 export const metadata: Metadata = {
-  title: "Operator Notes — Decisions, Systems, Lessons",
+  title: "Operator Notes — Decisions, Signals, Lessons",
   description:
-    "Operator Notes publishes system design, decision logs, and execution lessons from real work.",
+    "A read-only operational log: decisions, signals, and postmortems from real work.",
   alternates: { canonical: "https://digitalhooligan.io/operator-notes" },
   openGraph: {
     title: "Operator Notes",
     description:
-      "Notes on decisions, systems, and execution. No content marketing fluff.",
+      "Read-only notes on decisions, signals, and postmortems. No content marketing.",
     url: "https://digitalhooligan.io/operator-notes",
     siteName: "Digital Hooligan",
     type: "website",
   },
 };
 
-const panel = "rounded-2xl border border-dh-border bg-dh-panel p-5";
-
 export default function OperatorNotesPage() {
+  const items = getOperatorNotesIndex();
+
   return (
     <main className="min-h-screen bg-dh-carbon px-4 py-12 text-dh-text sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl space-y-10">
+        {/* 1) Header / Orientation */}
         <header className="space-y-3">
           <h1 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
             Operator Notes
@@ -30,17 +33,8 @@ export default function OperatorNotesPage() {
           </p>
         </header>
 
-        <section className={panel}>
-          <p className="text-sm text-dh-muted">Operator Notes document:</p>
-          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-dh-muted">
-            <li>Postmortems</li>
-            <li>Decision logs</li>
-            <li>System learnings</li>
-          </ul>
-          <p className="mt-3 text-sm text-dh-muted">
-            They exist to reduce repeated mistakes — not to chase trends.
-          </p>
-        </section>
+        {/* Sections 2–6 live in the client component (filtering). */}
+        <OperatorNotesIndex items={items} />
       </div>
     </main>
   );
