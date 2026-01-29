@@ -122,7 +122,7 @@ export default function AppsPage() {
             <Link href="/gov" className={linkCard} aria-label="Open Governance">
               <SectionTitle>Governance</SectionTitle>
               <p className="mt-3 text-sm font-semibold text-dh-text">
-                Boundaries and enforcement surfaces
+                Boundaries and review surfaces
               </p>
               <p className="mt-2 text-sm text-dh-muted">
                 Structure that keeps decisions reviewable and constraints real.
@@ -197,7 +197,7 @@ export default function AppsPage() {
             </p>
             <p>
               <span className="font-semibold text-dh-text">Governance</span>{" "}
-              enforces boundaries and review rhythms.
+              keeps boundaries and review rhythms explicit.
             </p>
             <p>
               <span className="font-semibold text-dh-text">Solum</span>{" "}
@@ -221,8 +221,8 @@ export default function AppsPage() {
               </p>
               <ul className="list-disc space-y-2 pl-5 text-sm text-dh-muted">
                 <li>Decisions remain owned by humans.</li>
-                <li>Context must remain legible over time.</li>
-                <li>Constraints are explicit and reviewable.</li>
+                <li>Context stays legible over time.</li>
+                <li>Constraints stay explicit and reviewable.</li>
               </ul>
             </div>
 
@@ -247,7 +247,7 @@ export default function AppsPage() {
                 If you’re here for boundaries
               </Link>
               <p className="text-sm leading-relaxed text-dh-muted">
-                Read how constraints are defined and enforced.
+                Read how constraints are defined and upheld.
               </p>
             </div>
 
