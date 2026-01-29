@@ -71,7 +71,7 @@ export default function OperatorNotesIndex({
                 <span className="font-semibold text-dh-text">
                   Not marketing
                 </span>
-                . These notes do not exist to sell.
+                . These notes are not written for promotion.
               </span>
             </li>
           </ul>
