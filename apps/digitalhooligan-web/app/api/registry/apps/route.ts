@@ -6,37 +6,19 @@ type AppPaths = {
   labs?: string;
 };
 
-type MetricsKeys = {
-  users?: string;
-  revenue?: string;
-  mrr?: string;
-  churn?: string;
-  latency?: string;
-  uptime?: string;
-};
-
 type AppRegistryEntry = {
   id: string;
   slug: string;
   name: string;
   tagline?: string;
-
-  kind: string; // internal, external, bot, etc.
-  lifecycle: string; // idea, prototype, beta, live…
-
+  kind: string;
+  lifecycle: string;
   owner?: string;
   tags?: string[];
-  description?: string;
-
   paths?: AppPaths;
-
   stage?: string;
-
   defaultHealthStatus?: "healthy" | "degraded" | "down" | "unknown" | string;
   defaultHealthNote?: string;
-
-  metricsKeys?: MetricsKeys;
-
   [key: string]: unknown;
 };
 
@@ -49,69 +31,49 @@ const APP_REGISTRY: AppRegistryEntry[] = [
     id: "pennywize",
     slug: "pennywize",
     name: "PennyWize",
-    tagline: "Penny-stock intel with a retro ticker.",
     kind: "internal",
     lifecycle: "idea",
     owner: "Digital Hooligan",
-    tags: ["stocks", "intel", "retro"],
-    stage: "idea",
-    paths: {
-      marketing: "/apps/pennywize",
-      labs: "/labs/app-registry",
-    },
+    tags: ["stocks", "intel"],
+    paths: { marketing: "/apps/pennywize" },
     defaultHealthStatus: "healthy",
-    defaultHealthNote: "Early concept, wiring in telemetry later.",
   },
   {
     id: "dropsignal",
     slug: "dropsignal",
     name: "DropSignal",
-    tagline: "Sneaker & streetwear price-drop radar.",
     kind: "internal",
     lifecycle: "idea",
     owner: "Digital Hooligan",
-    tags: ["sneakers", "streetwear", "alerts"],
-    stage: "idea",
-    paths: {
-      marketing: "/apps/dropsignal",
-      labs: "/labs/app-registry",
-    },
+    tags: ["signals", "alerts"],
+    paths: { marketing: "/apps/dropsignal" },
     defaultHealthStatus: "healthy",
-    defaultHealthNote: "Lab concept, API design in progress.",
   },
   {
     id: "hypewatch",
     slug: "hypewatch",
     name: "HypeWatch",
-    tagline: "Collectibles and trading-card market watcher.",
     kind: "internal",
     lifecycle: "idea",
     owner: "Digital Hooligan",
-    tags: ["collectibles", "cards", "alerts"],
-    stage: "idea",
-    paths: {
-      marketing: "/apps/hypewatch",
-      labs: "/labs/app-registry",
-    },
+    tags: ["collectibles"],
+    paths: { marketing: "/apps/hypewatch" },
     defaultHealthStatus: "healthy",
-    defaultHealthNote: "Lab concept, backlog shaping.",
   },
   {
-    id: "ops-toys",
-    slug: "ops-toys",
+    id: "custos",
+    slug: "ops-toys", // route preserved intentionally
     name: "Custos",
-    tagline: "Internal drawer of dev-ops automation utilities.",
-    kind: "internal",
-    lifecycle: "idea",
+    tagline: "Packaged operator execution kits",
+    kind: "internal-tool",
+    lifecycle: "active",
     owner: "Digital Hooligan",
-    tags: ["internal", "devops", "automation"],
-    stage: "idea",
+    tags: ["operations", "execution", "governance-adjacent"],
     paths: {
-      marketing: "/apps/ops-toys",
-      labs: "/labs/app-registry",
+      marketing: "/ops-toys",
     },
     defaultHealthStatus: "healthy",
-    defaultHealthNote: "Infrastructure helper ideas.",
+    ddefaultHealthNote: "Renamed to Custos; scope unchanged.",
   },
 ];
 
