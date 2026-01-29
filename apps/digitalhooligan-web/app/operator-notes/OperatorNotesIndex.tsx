@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import NoteCard, { type OperatorNoteType } from "@/components/NoteCard";
-import type { OperatorNoteIndexItem } from "./operatorNotesIndex";
+import type { OperatorNoteIndexItem } from "./operatorNotesIndexData";
 
 type Filter = "All" | OperatorNoteType;
 
@@ -61,16 +61,14 @@ export default function OperatorNotesIndex({
             <li className="flex gap-2">
               <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-dh-muted/60" />
               <span>
-                <span className="font-semibold text-dh-text">Read-only</span>.
-                No comments, likes, or subscriptions.
+                <span className="font-semibold text-dh-text">Read-only</span>. No
+                comments, likes, or subscriptions.
               </span>
             </li>
             <li className="flex gap-2">
               <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-dh-muted/60" />
               <span>
-                <span className="font-semibold text-dh-text">
-                  Not marketing
-                </span>
+                <span className="font-semibold text-dh-text">Not marketing</span>
                 . These notes do not exist to sell.
               </span>
             </li>
@@ -97,7 +95,7 @@ export default function OperatorNotesIndex({
         </div>
       </section>
 
-      {/* 3) Latest Notes (Primary Section) */}
+      {/* 3) Latest Notes + 4) Filters */}
       <section className="space-y-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div className="space-y-1">
@@ -109,7 +107,6 @@ export default function OperatorNotesIndex({
             </p>
           </div>
 
-          {/* 4) Categories / Filters */}
           <div className="flex flex-wrap gap-2">
             <Pill
               label="All"
@@ -148,7 +145,6 @@ export default function OperatorNotesIndex({
                 title={n.title}
                 date={n.date}
                 type={n.type}
-                // Index-only for now; no new routes.
                 href={undefined}
               />
             ))}

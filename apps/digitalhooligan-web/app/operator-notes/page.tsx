@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import OperatorNotesIndex from "./OperatorNotesIndex";
-import { getOperatorNotesIndex } from "./operatorNotesIndex";
+import { getOperatorNotesIndex } from "./operatorNotesIndexData";
 
 export const metadata: Metadata = {
   title: "Operator Notes — Decisions, Signals, Lessons",
@@ -23,7 +23,6 @@ export default function OperatorNotesPage() {
   return (
     <main className="min-h-screen bg-dh-carbon px-4 py-12 text-dh-text sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl space-y-10">
-        {/* 1) Header / Orientation */}
         <header className="space-y-3">
           <h1 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
             Operator Notes
@@ -33,7 +32,6 @@ export default function OperatorNotesPage() {
           </p>
         </header>
 
-        {/* Sections 2–6 live in the client component (filtering). */}
         <OperatorNotesIndex items={items} />
       </div>
     </main>
