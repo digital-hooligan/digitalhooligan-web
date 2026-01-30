@@ -44,7 +44,7 @@ export default function PrivacyPage() {
             </h2>
             <p>
               At this stage, Digital Hooligan&apos;s public site is primarily an
-              informational and portfolio-style website. We do not currently run
+              informational and portfolio-style website. We don't currently run
               user accounts or take payments here. However, we may collect:
             </p>
             <ul className="ml-4 list-disc space-y-1">
@@ -102,7 +102,7 @@ export default function PrivacyPage() {
             </p>
             <p>
               As the studio grows, we may adopt privacy-respecting analytics
-              tools that do not rely on invasive tracking. If that changes in a
+              tools that don't rely on invasive tracking. If that changes in a
               material way, this policy will be updated.
             </p>
           </section>
@@ -164,7 +164,7 @@ export default function PrivacyPage() {
             </h2>
             <p>
               This site and the current projects are not directed to children
-              under 13, and we do not knowingly collect personal information
+              under 13, and we don't knowingly collect personal information
               from children under 13.
             </p>
           </section>
