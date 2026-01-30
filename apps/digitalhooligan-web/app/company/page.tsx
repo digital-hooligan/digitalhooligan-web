@@ -229,7 +229,7 @@ export default function CompanyPage() {
                 Governance
               </Link>
               <p className="text-sm leading-relaxed text-dh-muted">
-                Where constraints are enforced and reviewed.
+                Where constraints are upheld and reviewed.
               </p>
             </div>
 

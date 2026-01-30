@@ -49,17 +49,23 @@ export default function PrivacyPage() {
             </p>
             <ul className="ml-4 list-disc space-y-1">
               <li>
-                <span className="font-medium text-dh-text">Basic usage data</span>{" "}
+                <span className="font-medium text-dh-text">
+                  Basic usage data
+                </span>{" "}
                 such as page views, device type, and rough location (city /
                 region) via analytics tools.
               </li>
               <li>
-                <span className="font-medium text-dh-text">Contact information</span>{" "}
+                <span className="font-medium text-dh-text">
+                  Contact information
+                </span>{" "}
                 you voluntarily provide, such as your name, email address, or
                 project details when you reach out.
               </li>
               <li>
-                <span className="font-medium text-dh-text">Log information</span>{" "}
+                <span className="font-medium text-dh-text">
+                  Log information
+                </span>{" "}
                 such as IP address, browser type, and timestamps, which may be
                 generated automatically by our hosting and security providers.
               </li>
@@ -74,7 +80,9 @@ export default function PrivacyPage() {
             <ul className="ml-4 list-disc space-y-1">
               <li>Respond to project and collaboration inquiries.</li>
               <li>Understand how people find and use the site.</li>
-              <li>Improve the design, copy, and performance of our projects.</li>
+              <li>
+                Improve the design, copy, and performance of our projects.
+              </li>
               <li>Maintain the security and reliability of infrastructure.</li>
             </ul>
             <p>
@@ -122,7 +130,7 @@ export default function PrivacyPage() {
             <p>
               We retain personal information only for as long as it is
               reasonably necessary for the purposes described in this policy, or
-              as required by law.
+              as applicable under law.
             </p>
           </section>
 
@@ -139,7 +147,9 @@ export default function PrivacyPage() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="text-base font-semibold text-dh-text">7. Security</h2>
+            <h2 className="text-base font-semibold text-dh-text">
+              7. Security
+            </h2>
             <p>
               Digital Hooligan takes reasonable technical and organizational
               measures to protect the information it handles. However, no method
@@ -165,14 +175,16 @@ export default function PrivacyPage() {
             </h2>
             <p>
               We may update this Privacy Policy from time to time as the
-              business, apps, and legal requirements evolve. When we do, we
-              will change the &quot;Last updated&quot; date at the bottom of
-              this page.
+              business, apps, and legal requirements evolve. When we do, we will
+              change the &quot;Last updated&quot; date at the bottom of this
+              page.
             </p>
           </section>
 
           <section className="space-y-2">
-            <h2 className="text-base font-semibold text-dh-text">10. Contact</h2>
+            <h2 className="text-base font-semibold text-dh-text">
+              10. Contact
+            </h2>
             <p>
               If you have questions about this policy or how Digital Hooligan
               handles data, you can reach out via the contact section on the
