@@ -41,7 +41,7 @@ export default function CustosPage() {
         <section className="grid gap-6 md:grid-cols-2">
           <article className={panel}>
             <h2 className="text-lg font-semibold text-dh-text">
-              What These Kits Do
+              What These Kits Undertake
             </h2>
             <p className="mt-3 text-sm text-dh-muted">
               <span className="text-dh-text font-semibold">
@@ -65,7 +65,7 @@ export default function CustosPage() {
 
           <article className={panel}>
             <h2 className="text-lg font-semibold text-dh-text">
-              What They Explicitly Do Not Do
+              What They Explicitly Cannot Perform
             </h2>
             <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-dh-muted">
               <li>Custos don&apos;t define strategy.</li>
