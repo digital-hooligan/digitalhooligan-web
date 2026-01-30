@@ -3,12 +3,12 @@ import Link from "next/link";
 import Breadcrumb from "@/components/nav/Breadcrumb";
 
 export const metadata: Metadata = {
-  title: "OpsToys Sprints — Decision Acceleration, Not Consulting",
+  title: "Custos Sprints — Decision Acceleration, Not Consulting",
   description:
-    "Fixed-scope OpsToys sprints to structure decisions, execution, and review. Built for operators who need clarity fast.",
+    "Fixed-scope Custos sprints to structure decisions, execution, and review. Built for operators who need clarity fast.",
   alternates: { canonical: "https://digitalhooligan.io/services" },
   openGraph: {
-    title: "OpsToys Sprints",
+    title: "Custos Sprints",
     description:
       "Execution kits delivered through a fixed-scope sprint. Ownership, cadence, and review are made explicit.",
     url: "https://digitalhooligan.io/services",
@@ -145,7 +145,7 @@ export default function ServicesPage() {
 
             <article className={panel}>
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-dh-steel-blue">
-                OpsToys Rollouts
+                Custos Rollouts
               </p>
               <p className="mt-3 text-sm text-dh-muted">
                 Custos is delivered through scoped sprints with declared entry

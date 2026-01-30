@@ -26,7 +26,7 @@ const APPS: AppDefinition[] = [
     imageSrc: "/apps/pennywize.png",
     tagline: "Hunt penny stocks like a maniac, not a fool.",
     description:
-      "Real-time penny stock scrapes, smart updates, and a hooligan-grade dashboard so you don't miss cheap chaos turning into real money.",
+      "Real-time penny stock scrapes, smart notifications, and a hooligan-documented dashboard so you  miss cheap chaos turning into real money.",
     href: "/pennywize",
   },
   {
@@ -35,9 +35,9 @@ const APPS: AppDefinition[] = [
     label: "Signal bot",
     status: "Prototype",
     imageSrc: "/apps/dropsignal.png",
-    tagline: "Spray-paint updates all over your watchlist.",
+    tagline: "Spray-paint notifications all over your watchlist.",
     description:
-      "Price-drop and restock radar for hype releases. Built for people who live in release calendars and push updates.",
+      "Price-drop and restock radar for hype releases. Built for people who live in release calendars and push notifications.",
     href: "/dropsignal",
   },
   {
@@ -71,7 +71,9 @@ const secondaryLink =
   "inline-flex items-center justify-center rounded-full border border-dh-steel-blue/60 bg-dh-steel-blue/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-dh-steel-blue transition hover:bg-dh-steel-blue/15";
 
 export default function AppsShowcase() {
-  const [activeSlug, setActiveSlug] = useState<string>(APPS[0]?.slug ?? "pennywize");
+  const [activeSlug, setActiveSlug] = useState<string>(
+    APPS[0]?.slug ?? "pennywize",
+  );
 
   const activeApp = useMemo(
     () => APPS.find((app) => app.slug === activeSlug) ?? APPS[0],
@@ -79,7 +81,10 @@ export default function AppsShowcase() {
   );
 
   return (
-    <section id="apps" className="scroll-mt-24 border-y border-dh-border bg-dh-carbon">
+    <section
+      id="apps"
+      className="scroll-mt-24 border-y border-dh-border bg-dh-carbon"
+    >
       <Container>
         <div className="py-12 md:py-16">
           {/* Tag */}

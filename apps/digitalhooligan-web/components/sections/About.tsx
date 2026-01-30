@@ -2,7 +2,10 @@ import Container from "../layout/Container";
 
 export default function About() {
   return (
-    <section id="about" className="border-b border-dh-street-gray/40 bg-[#050608]">
+    <section
+      id="about"
+      className="border-b border-dh-street-gray/40 bg-[#050608]"
+    >
       <Container>
         <div className="py-12 md:py-16">
           <div className="space-y-8">
@@ -33,7 +36,8 @@ export default function About() {
                 <span className="font-semibold text-dh-offwhite">
                   defense and government programs
                 </span>
-                , used to requirements, verification, and real-world constraints.
+                , used to requirements, verification, and real-world
+                constraints.
               </p>
 
               <p className="text-sm text-dh-street-gray/80 sm:text-base">
@@ -42,33 +46,41 @@ export default function About() {
                   tool-first apps with a data layer
                 </span>{" "}
                 and a social layer built around what users are watching, buying,
-                and tracking—whether that&apos;s sneakers, collectibles, or stocks.
+                and tracking—whether that&apos;s sneakers, collectibles, or
+                stocks.
               </p>
             </div>
 
             {/* Top pills */}
             <div className="grid gap-3 md:grid-cols-3">
               <div className="space-y-1 rounded-2xl border border-dh-street-gray/60 bg-dh-black/60 p-4">
-                <p className="text-xs font-semibold text-white">Gov &amp; enterprise</p>
+                <p className="text-xs font-semibold text-white">
+                  Gov &amp; enterprise
+                </p>
                 <p className="text-[11px] text-dh-street-gray/80">
-                  NAICS 541511 · SAM.gov registered · SDVOSB / VOSB · SBA 8(a) · built with
-                  paperwork and discipline in mind.
+                  NAICS 541511 · SAM.gov registered · SDVOSB / VOSB · SBA 8(a) ·
+                  built with paperwork and discipline in mind.
                 </p>
               </div>
 
               <div className="space-y-1 rounded-2xl border border-dh-street-gray/60 bg-dh-black/60 p-4">
-                <p className="text-xs font-semibold text-white">Apps &amp; automations</p>
+                <p className="text-xs font-semibold text-white">
+                  Apps &amp; automations
+                </p>
                 <p className="text-[11px] text-dh-street-gray/80">
-                  Price-watching, notifications, dashboards, and ops automation toys that evolve into
-                  real products when they validate themselves.
+                  Price-watching, notifications, dashboards, and ops automation
+                  toys that evolve into real products when they validate
+                  themselves.
                 </p>
               </div>
 
               <div className="space-y-1 rounded-2xl border border-dh-street-gray/60 bg-dh-black/60 p-4">
-                <p className="text-xs font-semibold text-white">Long-term view</p>
+                <p className="text-xs font-semibold text-white">
+                  Long-term view
+                </p>
                 <p className="text-[11px] text-dh-street-gray/80">
-                  Foundation today for future marketplaces, APIs, and B2B/B2G integrations tomorrow—
-                  starting small, built to grow up.
+                  Foundation today for future marketplaces, APIs, and B2B/B2G
+                  integrations tomorrow— starting small, built to grow up.
                 </p>
               </div>
             </div>
@@ -107,7 +119,8 @@ export default function About() {
                   <div>
                     <p className="font-medium text-dh-offwhite">Audience</p>
                     <p>
-                      Sneakerheads, collectors, traders, operators · gov &amp; enterprise teams
+                      Sneakerheads, collectors, traders, operators · gov &amp;
+                      enterprise teams
                     </p>
                   </div>
                 </div>
