@@ -17,8 +17,8 @@ export const SNAPSHOT_STATUS = {
   DRAFT: "draft",
   READY: "ready",
   IN_REVIEW: "in_review",
-  ACCEPTED: "accepted",
-  REJECTED: "rejected",
+  RECORDED: "recorded",
+  CLOSED: "closed",
   ARCHIVED: "archived",
 } as const;
 
@@ -29,8 +29,8 @@ export const SNAPSHOT_STATUS_LABEL: Record<SnapshotStatus, string> = {
   draft: "Draft",
   ready: "Ready",
   in_review: "In Review",
-  accepted: "Accepted",
-  rejected: "Rejected",
+  recorded: "Recorded",
+  closed: "Closed",
   archived: "Archived",
 };
 
@@ -58,7 +58,7 @@ export const ACTIVE_SNAPSHOT_STATUSES: readonly SnapshotStatus[] = [
 ];
 
 export const TERMINAL_SNAPSHOT_STATUSES: readonly SnapshotStatus[] = [
-  SNAPSHOT_STATUS.ACCEPTED,
-  SNAPSHOT_STATUS.REJECTED,
+  SNAPSHOT_STATUS.RECORDED,
+  SNAPSHOT_STATUS.CLOSED,
   SNAPSHOT_STATUS.ARCHIVED,
 ];
