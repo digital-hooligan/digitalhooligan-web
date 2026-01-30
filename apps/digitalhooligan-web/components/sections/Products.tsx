@@ -29,7 +29,7 @@ const APPS: AppConfig[] = [
   {
     id: "dropsignal",
     name: "DropSignal",
-    tag: "Signals • Price drops",
+    tag: "indicators • Price drops",
     blurb:
       "Price-drop and restock radar that surfaces changes quickly—designed for people who live in release calendars and updates. Timing depends on the source inputs available.",
     image: "/images/hero/dh-hero-bear.png",

@@ -5,7 +5,7 @@ import { DecisionState } from "./decisionState";
 export const mockDecisions: DecisionState[] = [
   {
     id: "dec-001",
-    title: "Proceed with Decision State Layer",
+    title: "move forward with Decision State Layer",
     status: "approved",
     rationale:
       "Core infrastructure required before higher-level recommendation logic.",

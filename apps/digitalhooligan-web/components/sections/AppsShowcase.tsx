@@ -32,7 +32,7 @@ const APPS: AppDefinition[] = [
   {
     slug: "dropsignal",
     name: "DropSignal",
-    label: "Signal bot",
+    label: "indicators bot",
     status: "Prototype",
     imageSrc: "/apps/dropsignal.png",
     tagline: "Spray-paint notifications all over your watchlist.",

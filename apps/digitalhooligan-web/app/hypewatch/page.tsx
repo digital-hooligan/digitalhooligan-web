@@ -3,7 +3,7 @@ import Link from "next/link";
 import Breadcrumb from "@/components/nav/Breadcrumb";
 
 export const metadata: Metadata = {
-  title: "HypeWatch — Separating Signal from Noise",
+  title: "HypeWatch — Separating indicators from Noise",
   description:
     "HypeWatch is a Solum lens for examining hype cycles with evidence, uncertainty, and context.",
   alternates: { canonical: "https://digitalhooligan.io/hypewatch" },

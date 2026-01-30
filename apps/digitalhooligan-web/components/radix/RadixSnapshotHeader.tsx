@@ -71,7 +71,7 @@ export function RadixSnapshotHeader(props: { snapshot: OpsSnapshot }) {
         </div>
 
         <div className="rounded-xl border p-3">
-          <div className="text-xs opacity-70">Signals Inbox</div>
+          <div className="text-xs opacity-70">indicators Inbox</div>
           <div className="text-sm font-semibold">{signalsCount}</div>
         </div>
 

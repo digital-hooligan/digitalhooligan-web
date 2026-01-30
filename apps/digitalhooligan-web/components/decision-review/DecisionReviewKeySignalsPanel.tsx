@@ -34,23 +34,23 @@ export default function DecisionReviewKeySignalsPanel({
   return (
     <div className="rounded-lg border border-slate-800 bg-slate-950 px-4 py-4">
       <div className="mb-3 text-xs font-semibold uppercase tracking-wide text-slate-400">
-        Key Signals
+        Key indicators
       </div>
 
       <div className="grid grid-cols-2 gap-4">
-        <Signal label="Status" value={status} />
+        <indicators label="Status" value={status} />
 
-        <Signal
+        <indicators
           label="Review Age"
           value={ageHours === null ? "—" : `${ageHours}h`}
           highlight={ageHours !== null && ageHours > 24 ? "warning" : undefined}
         />
 
-        <Signal label="Audit Events" value={auditEventCount.toString()} />
+        <indicators label="Audit Events" value={auditEventCount.toString()} />
 
-        <Signal label="Exports Sent" value={exportCount.toString()} />
+        <indicators label="Exports Sent" value={exportCount.toString()} />
 
-        <Signal
+        <indicators
           label="State"
           value={isStale ? "Stale" : "Active"}
           highlight={isStale ? "warning" : "ok"}
@@ -60,7 +60,7 @@ export default function DecisionReviewKeySignalsPanel({
   );
 }
 
-function Signal({
+function indicators({
   label,
   value,
   highlight,

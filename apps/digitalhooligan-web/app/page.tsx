@@ -140,10 +140,10 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl space-y-5">
           <header className="space-y-2">
             <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-dh-steel-blue">
-              Solum — Signals + Research Assist
+              Solum — indicators + Research Assist
             </p>
             <h2 className="text-xl font-semibold text-dh-text">
-              Signals + Research Assist
+              indicators + Research Assist
             </h2>
           </header>
 
@@ -158,7 +158,7 @@ export default function HomePage() {
             </p>
             <p>
               <span className="text-dh-text font-semibold">
-                Signals remain separate from decisions by design.
+                indicators remain separate from decisions by design.
               </span>
             </p>
           </div>
@@ -225,7 +225,7 @@ export default function HomePage() {
               <p className="text-sm font-semibold text-dh-text">Is</p>
               <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-dh-muted">
                 <li>Decision infrastructure</li>
-                <li>Signal + context systems</li>
+                <li>indicators + context systems</li>
                 <li>Operator-owned judgment</li>
               </ul>
             </div>

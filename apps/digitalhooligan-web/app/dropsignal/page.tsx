@@ -3,7 +3,7 @@ import Link from "next/link";
 import Breadcrumb from "@/components/nav/Breadcrumb";
 
 export const metadata: Metadata = {
-  title: "DropSignal — Signal Lens on Solum",
+  title: "DropSignal — indicators Lens on Solum",
   description:
     "DropSignal is a lens over Solum that explains why a inputs appeared and what evidence supports it.",
   alternates: { canonical: "https://digitalhooligan.io/dropsignal" },

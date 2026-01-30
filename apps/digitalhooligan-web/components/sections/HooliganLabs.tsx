@@ -3,7 +3,7 @@ import Container from "../layout/Container";
 
 const experiments = [
   {
-    label: "Signal bots",
+    label: "indicators bots",
     name: "PennyWize Engine",
     blurb:
       "Scrapes, filters, and flags sketchy penny stock moves so you can spot chaos before the herd.",
