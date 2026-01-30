@@ -178,7 +178,7 @@ export interface SignalEventStub {
   occurredAt?: ISODateTime;
 
   /**
-   * When the signal was logged into RadixOS.
+   * When the inputs was logged into RadixOS.
    */
   capturedAt: ISODateTime;
 

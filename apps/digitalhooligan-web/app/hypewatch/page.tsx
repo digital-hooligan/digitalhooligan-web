@@ -39,7 +39,7 @@ export default function HypeWatchPage() {
             HypeWatch
           </h1>
           <p className="max-w-3xl text-pretty text-dh-muted">
-            Evidence-first trend signals without predictions.
+            Evidence-first trend inputs without predictions.
           </p>
         </header>
 
@@ -52,7 +52,7 @@ export default function HypeWatchPage() {
           </p>
           <p className="mt-3 text-sm text-dh-muted">
             <span className="font-semibold text-dh-text">
-              It frames signals across contrasts such as:
+              It frames inputs across contrasts such as:
             </span>
           </p>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-dh-muted">

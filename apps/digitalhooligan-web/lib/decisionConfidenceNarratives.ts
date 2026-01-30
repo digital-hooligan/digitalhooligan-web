@@ -34,7 +34,7 @@ export function generateConfidenceNarrative(params: {
   // Extract drivers from evidence
   for (const item of evidence) {
     if (item.status === "used") {
-      keyDrivers.push(`${item.signal} (${item.source})`);
+      keyDrivers.push(`${item.inputs} (${item.source})`);
     }
   }
 
@@ -54,9 +54,9 @@ export function generateConfidenceNarrative(params: {
   }
 
   if (trend === "up") {
-    summaryParts.push("due to strengthening signals");
+    summaryParts.push("due to strengthening inputs");
   } else if (trend === "down") {
-    summaryParts.push("due to weakening or stale signals");
+    summaryParts.push("due to weakening or stale inputs");
   }
 
   return {

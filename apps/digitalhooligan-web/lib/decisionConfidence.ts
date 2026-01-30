@@ -2,7 +2,7 @@ export interface ConfidenceSnapshot {
   id: string;
   inputId: string;
   weight: number; // 0–1 importance
-  value: number; // 0–1 signal strength
+  value: number; // 0–1 inputs strength
   observedAt: string; // ISO timestamp
 }
 

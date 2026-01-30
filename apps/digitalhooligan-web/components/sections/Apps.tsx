@@ -22,12 +22,12 @@ const apps: AppCard[] = [
   },
   {
     name: "DropSignal",
-    tagline: "Sneaker & streetwear price-drop radar with assist-mode alerts.",
+    tagline: "Sneaker & streetwear price-drop radar with assist-mode notifications.",
     niche: "Sneakerheads · streetwear · drops · restocks",
     status: "Alerts first, add-to-cart flows later",
     href: "/dropsignal",
     primaryCta: "View DropSignal",
-    phase: "Phase 1: bot alerts · Phase 2: web app · Phase 3: mobile",
+    phase: "Phase 1: bot notifications · Phase 2: web app · Phase 3: mobile",
   },
   {
     name: "HypeWatch",

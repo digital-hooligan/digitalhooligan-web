@@ -15,7 +15,7 @@ const experiments: Experiment[] = [
     track: "Penny stocks & data",
     status: "In design / early build",
     description:
-      "Scrapes, filters, and flags sketchy tickers — watchlists, alerts, and a future social layer.",
+      "Scrapes, filters, and flags sketchy tickers — watchlists, notifications, and a future social layer.",
     href: "/pennywize",
   },
   {
@@ -23,7 +23,7 @@ const experiments: Experiment[] = [
     track: "Sneakers & streetwear",
     status: "Concept + initial systems",
     description:
-      "Price-drop and restock radar with assist-mode alerts first, grown-up flows later.",
+      "Price-drop and restock radar with assist-mode notifications first, grown-up flows later.",
     href: "/dropsignal",
   },
   {

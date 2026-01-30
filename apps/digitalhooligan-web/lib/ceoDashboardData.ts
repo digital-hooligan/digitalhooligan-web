@@ -113,11 +113,11 @@ export const mockProducts: Product[] = [
         code: "PW",
         name: "PennyWize",
         description:
-            "Penny stock intel + alerts with future social layer around the data.",
+            "Penny stock intel + notifications with future social layer around the data.",
         stage: "BUILDING",
         health: "GREEN",
         currentFocus: "Landing page + data model",
-        nextStep: "Scraper prototype + alert pipeline"
+        nextStep: "Scraper prototype + notifications pipeline"
     },
     {
         id: "dropsignal",
@@ -128,7 +128,7 @@ export const mockProducts: Product[] = [
         stage: "BUILDING",
         health: "YELLOW",
         currentFocus: "Retailer integrations + roadmap copy",
-        nextStep: "MVP alert rules for top retailers"
+        nextStep: "MVP notifications rules for top retailers"
     },
     {
         id: "hypewatch",
@@ -185,7 +185,7 @@ export const mockTasks: Task[] = [
         type: "PRODUCT",
         status: "THIS_WEEK",
         dueDate: "2025-12-07",
-        notes: "Focus on scraper + alerts; social later."
+        notes: "Focus on scraper + notifications; social later."
     },
     {
         id: "t-5",

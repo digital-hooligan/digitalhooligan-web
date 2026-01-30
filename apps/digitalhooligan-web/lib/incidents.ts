@@ -101,7 +101,7 @@ export function getStubIncidents(): Incident[] {
             updatedAt: hoursAgo(0.25),
             detectedBy: "monitoring",
             impactSummary:
-                "Price-drop alerts to a subset of users are delayed or not delivered.",
+                "Price-drop notifications to a subset of users are delayed or not delivered.",
             customerImpact: "major",
             links: [
                 {

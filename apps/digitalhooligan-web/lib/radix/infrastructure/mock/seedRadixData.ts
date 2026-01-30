@@ -25,7 +25,7 @@ export function seedRadixData(nowISO: string): {
   pulseEntries: PulseMetricEntry[];
   rituals: RitualEntry[];
   workModes: WorkModeState[];
-  signals: SignalEventStub[];
+  inputs: SignalEventStub[];
 } {
   return {
     decisions: [
@@ -73,7 +73,7 @@ export function seedRadixData(nowISO: string): {
         note: "Starting in Owner mode for execution planning.",
       },
     ],
-    signals: [
+    inputs: [
       {
         id: "sig_001",
         category: SignalCategory.System,

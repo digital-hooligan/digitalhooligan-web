@@ -55,7 +55,7 @@ export default function TermsPage() {
             </h2>
             <p>
               Some experiments and future apps (such as PennyWize) may involve
-              financial data, stock information, or market signals. Any such
+              financial data, stock information, or market inputs. Any such
               information is provided{" "}
               <span className="font-semibold text-dh-text">
                 for informational and experimental purposes only

@@ -63,8 +63,8 @@ export function selectRecentRituals(rituals: RitualEntry[], limit = 5): RitualEn
     .slice(0, limit);
 }
 
-export function selectRecentSignals(signals: SignalEventStub[], limit = 10): SignalEventStub[] {
-  return signals
+export function selectRecentSignals(inputs: SignalEventStub[], limit = 10): SignalEventStub[] {
+  return inputs
     .slice()
     .sort((a, b) => (a.capturedAt < b.capturedAt ? 1 : -1))
     .slice(0, limit);

@@ -24,7 +24,7 @@ const store = {
   pulseEntries: [...seeded.pulseEntries] as PulseMetricEntry[],
   rituals: [...seeded.rituals] as RitualEntry[],
   workModes: [...seeded.workModes] as WorkModeState[],
-  signals: [...seeded.signals] as SignalEventStub[],
+  inputs: [...seeded.inputs] as SignalEventStub[],
 };
 
 function updateDecision(decisionId: EntityId, patch: Partial<DecisionEntry>) {
@@ -111,10 +111,10 @@ export function createInMemoryRadixRepository(): RadixRepository {
     },
 
     async listSignals() {
-      return [...store.signals];
+      return [...store.inputs];
     },
     async addSignal(entry) {
-      store.signals = [...store.signals, entry];
+      store.inputs = [...store.inputs, entry];
     },
   };
 }

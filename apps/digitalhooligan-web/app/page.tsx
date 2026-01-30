@@ -149,7 +149,7 @@ export default function HomePage() {
 
           <div className="max-w-4xl space-y-3 text-sm text-dh-muted sm:text-base">
             <p>
-              Solum surfaces signals and evidence that support decision-making
+              Solum surfaces inputs and evidence that support decision-making
               without telling you what to do.
             </p>
             <p>
@@ -165,7 +165,7 @@ export default function HomePage() {
 
           <div className="pt-2">
             <Link href="/dropsignal" className={neutralCta}>
-              View signal lenses →
+              View inputs lenses →
             </Link>
           </div>
         </div>

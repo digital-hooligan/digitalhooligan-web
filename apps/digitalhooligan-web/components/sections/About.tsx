@@ -59,7 +59,7 @@ export default function About() {
               <div className="space-y-1 rounded-2xl border border-dh-street-gray/60 bg-dh-black/60 p-4">
                 <p className="text-xs font-semibold text-white">Apps &amp; automations</p>
                 <p className="text-[11px] text-dh-street-gray/80">
-                  Price-watching, alerts, dashboards, and ops automation toys that evolve into
+                  Price-watching, notifications, dashboards, and ops automation toys that evolve into
                   real products when they prove themselves.
                 </p>
               </div>
