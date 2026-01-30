@@ -3,6 +3,8 @@ import path from "node:path";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+export const runtime = "nodejs";
+
 type OperatorNoteType = "Decision" | "Observation" | "Postmortem";
 
 function isValidType(v: unknown): v is OperatorNoteType {
@@ -55,6 +57,7 @@ function parseFrontmatter(source: string): {
 }
 
 function notesDirAbs() {
+  // In the deployed app, cwd is apps/digitalhooligan-web
   return path.join(process.cwd(), "app", "operator-notes", "_notes");
 }
 
@@ -76,9 +79,11 @@ export async function generateStaticParams(): Promise<{ slug: string }[]> {
 export default async function OperatorNoteReaderPage({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  // Next may provide params as a Promise depending on version/runtime.
+  params: { slug: string } | Promise<{ slug: string }>;
 }) {
-  const { slug } = await params;
+  const resolved = await Promise.resolve(params);
+  const slug = resolved?.slug;
 
   // Basic slug safety (no traversal)
   if (!slug || slug.includes("..") || slug.includes("/") || slug.includes("\\")) {
@@ -136,7 +141,6 @@ export default async function OperatorNoteReaderPage({
           </div>
         </div>
 
-        {/* Plain-text rendering to avoid MDX build/tooling changes */}
         <article className="rounded-2xl border border-dh-border bg-dh-panel p-5">
           <pre className="whitespace-pre-wrap break-words text-sm leading-relaxed text-dh-text">
             {fm.body.trim()}
