@@ -45,7 +45,7 @@ const APP_REGISTRY: AppRegistryEntry[] = [
     kind: "internal",
     lifecycle: "idea",
     owner: "Digital Hooligan",
-    tags: ["signals", "alerts"],
+    tags: ["observations", "updates"],
     paths: { marketing: "/apps/dropsignal" },
     defaultHealthStatus: "healthy",
   },

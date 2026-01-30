@@ -144,7 +144,7 @@ export default function PrivacyPage() {
               Digital Hooligan takes reasonable technical and organizational
               measures to protect the information it handles. However, no method
               of transmission or storage is completely risk-free, and we cannot
-              guarantee absolute security.
+              cannot promise absolute security.
             </p>
           </section>
 

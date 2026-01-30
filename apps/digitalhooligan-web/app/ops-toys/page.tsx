@@ -88,7 +88,7 @@ export default function CustosPage() {
               <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-dh-muted">
                 <li>Single workflow</li>
                 <li>Minimal integrations</li>
-                <li>Scope-bounded deployment (no time guarantee)</li>
+                <li>Scope-bounded deployment (no timeline promise)</li>
               </ul>
             </div>
 

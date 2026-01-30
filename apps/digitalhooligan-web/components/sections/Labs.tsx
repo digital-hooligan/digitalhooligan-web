@@ -64,7 +64,7 @@ export default function Labs() {
               </h2>
               <p className="mt-2 text-sm text-dh-street-gray/80 md:text-base">
                 Labs is the sandbox: bots, scrapers, dashboards, and prototypes.
-                When something proves itself, it graduates into a hardened app.
+                When something holds up, it graduates into a hardened app.
               </p>
             </div>
 

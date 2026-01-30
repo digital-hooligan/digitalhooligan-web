@@ -56,7 +56,7 @@ export async function GET() {
             id: "exp_pennywize_feed_v1",
             name: "PennyWize market feed v1",
             description:
-                "First-pass market feed that pulls basic quotes + news to prove out the signal surface.",
+                "First-pass market feed that pulls basic quotes + news to validate the indicator surface.",
             appId: "pennywize",
             appName: null,
             status: "in_progress",
@@ -68,15 +68,15 @@ export async function GET() {
         },
         {
             id: "exp_dropsignal_assist_mode",
-            name: "DropSignal assist-mode alerts",
+            name: "DropSignal assist-mode updates",
             description:
-                "Assist-mode alerts for sneaker / streetwear drops using external sites and manual curation.",
+                "Assist-mode updates for sneaker / streetwear drops using external sites and manual curation.",
             appId: "dropsignal",
             appName: null,
             status: "idea",
             priority: "medium",
             owner: "Tez",
-            tags: ["dropsignal", "assist-mode", "alerts"],
+            tags: ["dropsignal", "assist-mode", "updates"],
             createdAt: "2025-12-05T15:30:00.000Z",
             targetDate: "2026-01-10",
         },

@@ -61,7 +61,7 @@ export default function HypeWatchPage() {
             <li>Documented vs. speculative</li>
           </ul>
           <p className="mt-3 text-sm text-dh-muted">
-            Signals ≠ hype. Context always matters.
+            Indicators ≠ hype. Context often matters.
           </p>
         </section>
 

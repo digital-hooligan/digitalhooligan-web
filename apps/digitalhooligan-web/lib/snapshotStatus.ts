@@ -35,7 +35,7 @@ export const SNAPSHOT_STATUS_LABEL: Record<SnapshotStatus, string> = {
 };
 
 /**
- * Defensive helper — ensures unknown values never crash UI.
+ * Defensive helper — so unknown values never crash UI.
  * Falls back to raw value for visibility.
  */
 export function getSnapshotStatusLabel(

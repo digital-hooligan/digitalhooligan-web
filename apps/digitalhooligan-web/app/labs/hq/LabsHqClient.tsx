@@ -173,7 +173,7 @@ export function LabsHqClient() {
                 Tone &amp; Boundaries
               </div>
               <p className="mt-2 leading-6 text-neutral-300">
-                Direct, calm authority. No hype. No guarantees. Launch HQ helps
+                Direct, calm authority. No hype. No promises. Launch HQ helps
                 you ship better—not by promising timelines, but by making work
                 visible and reviewable.
               </p>
@@ -368,7 +368,7 @@ export function LabsHqClient() {
             <ul className="mt-4 space-y-3 text-sm leading-6 text-neutral-300">
               <li>
                 - Launch HQ provides structure, cadence, and visibility - not
-                guarantees of revenue, timelines, or performance.
+                promises of revenue, timelines, or performance.
               </li>
               <li>
                 - Results depend on inputs, discipline, and decision quality.
@@ -445,7 +445,7 @@ export function LabsHqClient() {
               </form>
 
               <p className="mt-3 text-xs leading-5 text-neutral-500">
-                No hype. No guarantees.
+                No hype. No promises.
               </p>
             </div>
 
@@ -487,7 +487,7 @@ export function LabsHqClient() {
           <div className="text-sm font-medium text-neutral-100">Launch HQ</div>
           <p className="mt-2 max-w-3xl text-xs leading-5 text-neutral-500">
             Launch HQ provides structure, cadence, and visibility - not
-            guarantees of revenue, timelines, or performance. Public examples
+            promises of revenue, timelines, or performance. Public examples
             are sanitized, permissioned, or synthetic.
           </p>
 

@@ -26,7 +26,7 @@ const APPS: AppDefinition[] = [
     imageSrc: "/apps/pennywize.png",
     tagline: "Hunt penny stocks like a maniac, not a fool.",
     description:
-      "Real-time penny stock scrapes, smart notifications, and a hooligan-approved dashboard so you never miss cheap chaos turning into real money.",
+      "Real-time penny stock scrapes, smart updates, and a hooligan-grade dashboard so you don't miss cheap chaos turning into real money.",
     href: "/pennywize",
   },
   {
@@ -35,9 +35,9 @@ const APPS: AppDefinition[] = [
     label: "Signal bot",
     status: "Prototype",
     imageSrc: "/apps/dropsignal.png",
-    tagline: "Spray-paint notifications all over your watchlist.",
+    tagline: "Spray-paint updates all over your watchlist.",
     description:
-      "Price-drop and restock radar for hype releases. Built for people who live in release calendars and push notifications.",
+      "Price-drop and restock radar for hype releases. Built for people who live in release calendars and push updates.",
     href: "/dropsignal",
   },
   {
@@ -59,7 +59,7 @@ const APPS: AppDefinition[] = [
     imageSrc: "/apps/hooligan-labs.png",
     tagline: "Where the dangerous ideas get built first.",
     description:
-      "Small experiments, scrapers, and bots that graduate into full apps once they prove they can survive outside the lab.",
+      "Small experiments, scrapers, and bots that graduate into full apps once they validate they can survive outside the lab.",
     href: "/ops-toys",
   },
 ];

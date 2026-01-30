@@ -74,7 +74,7 @@ export default function Apps() {
                 <span className="font-medium text-dh-offwhite">
                   tool-first bot
                 </span>{" "}
-                or dashboard. If it proves useful, it graduates into a focused{" "}
+                or dashboard. If it holds up, it graduates into a focused{" "}
                 <span className="font-medium text-dh-offwhite">web app</span> —
                 and eventually mobile.
               </p>

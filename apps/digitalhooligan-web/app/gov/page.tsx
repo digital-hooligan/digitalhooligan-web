@@ -67,7 +67,7 @@ export default function GovernancePage() {
           <SectionTitle>What governance does here</SectionTitle>
           <div className="mt-3 grid gap-6 sm:grid-cols-2">
             <ul className="list-disc space-y-2 pl-5 text-sm text-dh-muted">
-              <li>Defines ownership (who can decide, who must review).</li>
+              <li>Defines ownership (who can decide, who needs to review).</li>
               <li>
                 Makes scope edges explicit (in / out, plus change control).
               </li>
@@ -106,7 +106,7 @@ export default function GovernancePage() {
               </p>
               <p className="text-sm text-dh-muted">
                 Boundary-first delivery: what’s included, what’s excluded, and
-                how changes get approved.
+                how changes get confirmed.
               </p>
             </div>
           </div>

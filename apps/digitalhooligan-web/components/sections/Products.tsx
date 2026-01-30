@@ -21,7 +21,7 @@ const APPS: AppConfig[] = [
     name: "PennyWize",
     tag: "Finance • Micro-markets",
     blurb:
-      "Real-time penny stock notifications, micro-market intelligence, and pattern detection so you never miss the weird moves.",
+      "Real-time penny stock updates, micro-market intelligence, and pattern detection so you don't miss the weird moves.",
     image: "/images/hero/dh-hero-bear.png",
     href: "/pennywize",
     cta: "View details →",
@@ -31,7 +31,7 @@ const APPS: AppConfig[] = [
     name: "DropSignal",
     tag: "Signals • Price drops",
     blurb:
-      "Price-drop and restock radar that surfaces changes quickly—designed for people who live in release calendars and notifications. Timing depends on the source inputs available.",
+      "Price-drop and restock radar that surfaces changes quickly—designed for people who live in release calendars and updates. Timing depends on the source inputs available.",
     image: "/images/hero/dh-hero-bear.png",
     href: "/dropsignal",
     cta: "View details →",

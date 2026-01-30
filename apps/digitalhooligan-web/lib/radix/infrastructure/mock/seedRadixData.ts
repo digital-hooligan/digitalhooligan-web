@@ -78,7 +78,7 @@ export function seedRadixData(nowISO: string): {
         id: "sig_001",
         category: SignalCategory.System,
         title: "RadixOS v1 spec frozen",
-        detail: "Implementation authorized; keep v1 single-user and derived snapshot non-persisted.",
+        detail: "Implementation enabled; keep v1 single-user and derived snapshot non-persisted.",
         capturedAt: nowISO,
         actor: ACTOR,
         audit: audit(nowISO),

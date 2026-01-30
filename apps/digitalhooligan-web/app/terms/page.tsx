@@ -72,7 +72,7 @@ export default function TermsPage() {
 
           <section className="space-y-2">
             <h2 className="text-base font-semibold text-dh-text">
-              3. Early-stage nature and no guarantees
+              3. Early-stage nature and no warranties
             </h2>
             <p>
               Many tools and experiments, including Hooligan Labs projects like

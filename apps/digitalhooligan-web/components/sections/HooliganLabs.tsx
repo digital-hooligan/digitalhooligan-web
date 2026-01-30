@@ -67,7 +67,7 @@ export default function HooliganLabs() {
 
             <p className="text-sm text-dh-muted md:text-base">
               This is the sandbox where Digital Hooligan prototypes scrapers,
-              dashboards, and backend services. If something proves itself here,
+              dashboards, and backend services. If something validates itself here,
               it graduates into a full app or a stable API you can build on.
             </p>
           </div>

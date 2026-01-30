@@ -17,7 +17,7 @@ export default function StreetCred() {
             <p className="max-w-md text-sm text-dh-street-gray/80">
               Digital Hooligan pulls from years of engineering and test work in
               defense, government, and enterprise environments—requirements,
-              traceability, and “did we prove it?” included.
+              traceability, and “did we validate it?” included.
             </p>
           </div>
 
