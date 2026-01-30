@@ -241,7 +241,7 @@ export function LabsHqClient() {
       <SectionShell
         id="system-overview"
         eyebrow="How it works"
-        title={`Launch HQ isn't another project tracker - it's your launch coordination layer, built to help small teams move with momentum and fewer decision bottlenecks.`}
+        title={`Launch HQ isn't another project tracker - it&apos;s your launch coordination layer, built to help small teams move with momentum and fewer decision bottlenecks.`}
         description="How it works:"
       >
         <div className="grid gap-4 md:grid-cols-3">
@@ -409,7 +409,7 @@ export function LabsHqClient() {
       {/* SECTION 6 — Closing CTA */}
       <SectionShell
         eyebrow="Closing"
-        title="You don't need another app. You need an operating system."
+        title="You don't  need another app. You need an operating system."
       >
         <div className="rounded-2xl border border-neutral-900 bg-neutral-950/40 p-6">
           <div id="request-access" className="grid gap-6 md:grid-cols-2">
@@ -486,9 +486,9 @@ export function LabsHqClient() {
         <div className="mx-auto max-w-6xl px-4 md:px-6 lg:px-8">
           <div className="text-sm font-medium text-neutral-100">Launch HQ</div>
           <p className="mt-2 max-w-3xl text-xs leading-5 text-neutral-500">
-            Launch HQ provides structure, cadence, and visibility - not
-            promises of revenue, timelines, or performance. Public examples
-            are sanitized, permissioned, or synthetic.
+            Launch HQ provides structure, cadence, and visibility - not promises
+            of revenue, timelines, or performance. Public examples are
+            sanitized, permissioned, or synthetic.
           </p>
 
           <div className="mt-6 flex flex-wrap gap-4 text-xs text-neutral-500">
