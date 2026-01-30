@@ -39,7 +39,7 @@ export default function DropSignalPage() {
             DropSignal
           </h1>
           <p className="max-w-3xl text-pretty text-dh-muted">
-            A lens for surfacing product drops with evidence and official links.
+            A lens for surfacing product drops with evidence and primary links.
           </p>
         </header>
 
