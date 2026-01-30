@@ -21,13 +21,9 @@ export default function DecisionReviewKeySignalsPanel({
 
   useEffect(() => {
     const id = setTimeout(() => {
-      const createdMs = new Date(createdAt).getTime();
-      if (Number.isNaN(createdMs)) {
-        setAgeHours(null);
-        return;
-      }
-
-      const hours = Math.floor((Date.now() - createdMs) / (1000 * 60 * 60));
+      const hours = Math.floor(
+        (Date.now() - new Date(createdAt).getTime()) / (1000 * 60 * 60)
+      );
       setAgeHours(hours);
     }, 0);
 
@@ -37,23 +33,23 @@ export default function DecisionReviewKeySignalsPanel({
   return (
     <div className="rounded-lg border border-slate-800 bg-slate-950 px-4 py-4">
       <div className="mb-3 text-xs font-semibold uppercase tracking-wide text-slate-400">
-        Key indicators
+        Key metrics
       </div>
 
       <div className="grid grid-cols-2 gap-4">
-        <Indicator label="Status" value={status} />
+        <Indicators label="Status" value={status} />
 
-        <Indicator
-          label="Review Age"
+        <Indicators
+          label="Review age"
           value={ageHours === null ? "—" : `${ageHours}h`}
           highlight={ageHours !== null && ageHours > 24 ? "warning" : undefined}
         />
 
-        <Indicator label="Audit Events" value={auditEventCount.toString()} />
+        <Indicators label="Audit events" value={auditEventCount.toString()} />
 
-        <Indicator label="Exports Sent" value={exportCount.toString()} />
+        <Indicators label="Exports sent" value={exportCount.toString()} />
 
-        <Indicator
+        <Indicators
           label="State"
           value={isStale ? "Stale" : "Active"}
           highlight={isStale ? "warning" : "ok"}
@@ -63,7 +59,7 @@ export default function DecisionReviewKeySignalsPanel({
   );
 }
 
-function Indicator({
+function Indicators({
   label,
   value,
   highlight,
@@ -76,8 +72,8 @@ function Indicator({
     highlight === "warning"
       ? "text-amber-400"
       : highlight === "ok"
-        ? "text-emerald-400"
-        : "text-slate-200";
+      ? "text-emerald-400"
+      : "text-slate-200";
 
   return (
     <div className="space-y-0.5">
