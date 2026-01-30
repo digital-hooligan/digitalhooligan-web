@@ -39,7 +39,7 @@ export const SNAPSHOT_STATUS_LABEL: Record<SnapshotStatus, string> = {
  * Falls back to raw value for visibility.
  */
 export function getSnapshotStatusLabel(
-  status: SnapshotStatus | string | undefined
+  status: SnapshotStatus | string | undefined,
 ): string {
   if (!status) return "Unknown";
 
