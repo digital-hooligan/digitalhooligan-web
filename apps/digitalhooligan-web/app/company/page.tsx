@@ -93,7 +93,7 @@ export default function CompanyPage() {
             items={[
               {
                 title: "Decisions stay owned",
-                body: "Responsibility is not delegated to abstractions. Systems support judgment; they do not replace it.",
+                body: "Responsibility is not delegated to abstractions. Systems support judgment; they don't replace it.",
               },
               {
                 title: "Context is preserved",
@@ -105,7 +105,7 @@ export default function CompanyPage() {
               },
               {
                 title: "No dashboard theater",
-                body: "Visibility is not the same as responsibility. Metrics can inform, but they do not absolve.",
+                body: "Visibility is not the same as responsibility. Metrics can inform, but they don't absolve.",
               },
             ]}
           />

@@ -29,7 +29,7 @@ export default function TermsPage() {
           </p>
           <p className="text-xs text-dh-muted/80">
             By accessing or using this site, you agree to these Terms. If you do
-            not agree, please do not use the site.
+            not agree, please don't use the site.
           </p>
         </div>
       </section>
@@ -111,7 +111,7 @@ export default function TermsPage() {
             </h2>
             <p>
               The site may link to or integrate with third-party websites,
-              services, APIs, or retailers. We do not control and are not
+              services, APIs, or retailers. We don't control and are not
               responsible for their content, policies, or availability. Your use
               of third-party services is at your own risk and may be governed by
               separate terms.

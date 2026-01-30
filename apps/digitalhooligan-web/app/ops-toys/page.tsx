@@ -68,9 +68,9 @@ export default function CustosPage() {
               What They Explicitly Do Not Do
             </h2>
             <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-dh-muted">
-              <li>Custos do not define strategy.</li>
-              <li>They do not replace judgment.</li>
-              <li>They do not function as systems of record.</li>
+              <li>Custos don't define strategy.</li>
+              <li>They don't replace judgment.</li>
+              <li>They don't function as systems of record.</li>
             </ul>
           </article>
         </section>

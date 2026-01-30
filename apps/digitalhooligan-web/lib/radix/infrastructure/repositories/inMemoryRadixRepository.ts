@@ -56,7 +56,7 @@ export function createInMemoryRadixRepository(): RadixRepository {
     async activateDecision(decisionId: EntityId, activatedAtISO: string) {
       const d = store.decisions.find((x) => x.id === decisionId);
       if (!d) return;
-      // v1: truthful update only; do not override if already activated/closed
+      // v1: truthful update only; don't override if already activated/closed
       if (d.closedAt) return;
       if (d.activatedAt) return;
 
@@ -66,7 +66,7 @@ export function createInMemoryRadixRepository(): RadixRepository {
     async closeDecision(decisionId: EntityId, closedAtISO: string) {
       const d = store.decisions.find((x) => x.id === decisionId);
       if (!d) return;
-      // v1: truthful update only; do not override if already closed
+      // v1: truthful update only; don't override if already closed
       if (d.closedAt) return;
 
       updateDecision(decisionId, { closedAt: closedAtISO });
