@@ -2,13 +2,14 @@ import Link from "next/link";
 import Image from "next/image";
 
 const NAV_ITEMS = [
+  { href: "/apps", label: "Systems" },
   { href: "/services", label: "Services" },
-  { href: "/apps", label: "Apps" },
   { href: "/ops-toys", label: "Custos" },
-  { href: "/company", label: "Company" },
-  { href: "/gov", label: "Gov" },
+  { href: "/radixos", label: "RadixOS" },
+  { href: "/gov", label: "Governance" },
   { href: "/labs", label: "Labs" },
-  { href: "/operator-notes", label: "Operator Notes (Writing)" },
+  { href: "/company", label: "Company" },
+  { href: "/operator-notes", label: "Operator Notes" },
 ];
 
 const LOGO_SRC = "/brand/digital_hooligan_logo_square.png";

@@ -5,14 +5,14 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 
 const PUBLIC_NAV_ITEMS = [
+  { label: "Systems", href: "/apps" },
   { label: "Services", href: "/services" },
-  { label: "Apps", href: "/apps" },
   { label: "Custos", href: "/ops-toys" },
-  { label: "Company", href: "/company" },
-  { label: "Gov", href: "/gov" },
-  { label: "Labs", href: "/labs" },
-  { label: "Operator Notes (Writing)", href: "/operator-notes" },
   { label: "RadixOS", href: "/radixos" },
+  { label: "Governance", href: "/gov" },
+  { label: "Labs", href: "/labs" },
+  { label: "Company", href: "/company" },
+  { label: "Operator Notes", href: "/operator-notes" },
 ];
 
 // Hide global public nav on internal/admin-ish surfaces (allowed; not public links)
