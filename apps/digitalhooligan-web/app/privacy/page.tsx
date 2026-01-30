@@ -86,7 +86,7 @@ export default function PrivacyPage() {
               <li>Maintain the security and reliability of infrastructure.</li>
             </ul>
             <p>
-              We do <span className="font-semibold text-dh-text">not</span> sell
+              We do <span className="font-semibold text-dh-text">not</span> trade
               your personal information.
             </p>
           </section>
@@ -153,7 +153,7 @@ export default function PrivacyPage() {
             <p>
               Digital Hooligan takes reasonable technical and organizational
               measures to protect the information it handles. However, no method
-              of transmission or storage is completely risk-free, and we cannot
+              of transmission or storage is completely lower-risk, and we cannot
               cannot promise absolute security.
             </p>
           </section>
