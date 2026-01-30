@@ -101,7 +101,7 @@ export function getStubIncidents(): Incident[] {
             updatedAt: hoursAgo(0.25),
             detectedBy: "monitoring",
             impactSummary:
-                "Price-drop alerts to a subset of users are delayed or not delivered.",
+                "Price-drop notifications to a subset of users are delayed or not delivered.",
             customerImpact: "major",
             links: [
                 {
@@ -137,7 +137,7 @@ export function getStubIncidents(): Incident[] {
         {
             id: "INC-OPS-001",
             appId: "ops-toys",
-            appName: "Ops Toys",
+            appName: "Custos",
             title: "Slow job execution in sandbox environment",
             description:
                 "Sandbox jobs for internal automation tools running 3–4x slower than baseline.",

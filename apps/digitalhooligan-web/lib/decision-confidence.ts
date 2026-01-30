@@ -1,5 +1,5 @@
 export type ConfidenceSource =
-  | "signal"
+  | "inputs"
   | "metric"
   | "assumption"
   | "human"

@@ -3,14 +3,14 @@ import Link from "next/link";
 import Breadcrumb from "@/components/nav/Breadcrumb";
 
 export const metadata: Metadata = {
-  title: "DropSignal — Signal Lens on Solum",
+  title: "DropSignal — indicators Lens on Solum",
   description:
-    "DropSignal is a lens over Solum that explains why a signal appeared and what evidence supports it.",
+    "DropSignal is a lens over Solum that explains why a inputs appeared and what evidence supports it.",
   alternates: { canonical: "https://digitalhooligan.io/dropsignal" },
   openGraph: {
     title: "DropSignal (Solum Lens)",
     description:
-      "A signal lens built on Solum. Evidence-first, non-advisory, and explicitly bounded.",
+      "A inputs lens built on Solum. Evidence-first, non-advisory, and explicitly bounded.",
     url: "https://digitalhooligan.io/dropsignal",
     siteName: "Digital Hooligan",
     type: "website",
@@ -39,7 +39,7 @@ export default function DropSignalPage() {
             DropSignal
           </h1>
           <p className="max-w-3xl text-pretty text-dh-muted">
-            A lens for surfacing product drops with evidence and official links.
+            A lens for surfacing product drops with evidence and primary links.
           </p>
         </header>
 
@@ -49,7 +49,7 @@ export default function DropSignalPage() {
           </h2>
           <p className="mt-3 text-sm text-dh-muted">DropSignal surfaces:</p>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-dh-muted">
-            <li>Release signals</li>
+            <li>Release inputs</li>
             <li>Timing context</li>
             <li>Verified source links</li>
           </ul>
@@ -65,11 +65,11 @@ export default function DropSignalPage() {
             Powered by Solum
           </h2>
           <p className="mt-3 text-sm text-dh-muted">
-            DropSignal is powered by Solum’s signal and evidence spine.
+            DropSignal is powered by Solum’s inputs and evidence spine.
           </p>
           <p className="mt-3 text-sm text-dh-muted">
             <span className="font-semibold text-dh-text">
-              This lens surfaces signals and evidence. It does not tell you what
+              This lens surfaces inputs and evidence. It does not tell you what
               to do.
             </span>
           </p>

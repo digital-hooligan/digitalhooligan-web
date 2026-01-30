@@ -5,12 +5,12 @@ import Breadcrumb from "@/components/nav/Breadcrumb";
 export const metadata: Metadata = {
   title: "Decision Infrastructure for Operators — Digital Hooligan",
   description:
-    "Digital Hooligan designs decision infrastructure for operators. OpsToys sprints, RadixOS governance, and evidence-first execution.",
+    "Digital Hooligan designs decision infrastructure for operators. Custos sprints, RadixOS governance, and evidence-first execution.",
   alternates: { canonical: "https://digitalhooligan.io/" },
   openGraph: {
     title: "Decision Infrastructure for Operators",
     description:
-      "A decision infrastructure company for operators. Enter through OpsToys. Govern work with RadixOS. Evidence over vibes.",
+      "A decision infrastructure company for operators. Enter through Custos. Govern work with RadixOS. Evidence over vibes.",
     url: "https://digitalhooligan.io/",
     siteName: "Digital Hooligan",
     type: "website",
@@ -74,7 +74,7 @@ export default function HomePage() {
               <p className="mt-2 text-sm text-dh-muted">
                 Focused kits that slot into existing workflows.
               </p>
-              <p className="mt-3 text-sm text-dh-steel-blue">Go to OpsToys →</p>
+              <p className="mt-3 text-sm text-dh-steel-blue">Go to Custos →</p>
             </Link>
 
             <Link href="/operator-notes" className={tile}>
@@ -140,16 +140,16 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl space-y-5">
           <header className="space-y-2">
             <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-dh-steel-blue">
-              Solum — Signals + Research Assist
+              Solum — indicators + Research Assist
             </p>
             <h2 className="text-xl font-semibold text-dh-text">
-              Signals + Research Assist
+              indicators + Research Assist
             </h2>
           </header>
 
           <div className="max-w-4xl space-y-3 text-sm text-dh-muted sm:text-base">
             <p>
-              Solum surfaces signals and evidence that support decision-making
+              Solum surfaces inputs and evidence that support decision-making
               without telling you what to do.
             </p>
             <p>
@@ -158,25 +158,25 @@ export default function HomePage() {
             </p>
             <p>
               <span className="text-dh-text font-semibold">
-                Signals remain separate from decisions by design.
+                indicators remain separate from decisions by design.
               </span>
             </p>
           </div>
 
           <div className="pt-2">
             <Link href="/dropsignal" className={neutralCta}>
-              View signal lenses →
+              View inputs lenses →
             </Link>
           </div>
         </div>
       </section>
 
-      {/* OpsToys */}
+      {/* Custos */}
       <section className="border-b border-dh-border bg-dh-carbon px-4 py-12 sm:px-6 md:py-16 lg:px-8">
         <div className="mx-auto max-w-6xl space-y-5">
           <header className="space-y-2">
             <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-dh-steel-blue">
-              OpsToys — Packaged Operator Kits
+              Custos — Packaged Operator Kits
             </p>
             <h2 className="text-xl font-semibold text-dh-text">
               Packaged Operator Kits
@@ -185,7 +185,7 @@ export default function HomePage() {
 
           <div className="max-w-4xl space-y-3 text-sm text-dh-muted sm:text-base">
             <p>
-              OpsToys are focused execution kits — runbooks, utilities, and
+              Custos are focused execution kits — runbooks, utilities, and
               sprintable systems —{" "}
               <span className="text-dh-text font-semibold">
                 designed to address common sources of operational drag
@@ -200,7 +200,7 @@ export default function HomePage() {
 
           <div className="pt-2">
             <Link href="/ops-toys" className={neutralCta}>
-              See OpsToys →
+              See Custos →
             </Link>
           </div>
         </div>
@@ -225,7 +225,7 @@ export default function HomePage() {
               <p className="text-sm font-semibold text-dh-text">Is</p>
               <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-dh-muted">
                 <li>Decision infrastructure</li>
-                <li>Signal + context systems</li>
+                <li>indicators + context systems</li>
                 <li>Operator-owned judgment</li>
               </ul>
             </div>

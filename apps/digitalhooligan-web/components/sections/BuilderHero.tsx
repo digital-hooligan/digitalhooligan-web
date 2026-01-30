@@ -10,7 +10,7 @@ const SKILLS = [
   "Full-stack Engineering",
   "ICAM / Security",
   "Real-time Systems",
-  "Fintech & Alerts",
+  "Fintech & notifications",
   "Automation / Bots",
 ];
 

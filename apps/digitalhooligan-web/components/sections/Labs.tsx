@@ -15,7 +15,7 @@ const experiments: Experiment[] = [
     track: "Penny stocks & data",
     status: "In design / early build",
     description:
-      "Scrapes, filters, and flags sketchy tickers — watchlists, alerts, and a future social layer.",
+      "Scrapes, filters, and flags sketchy tickers — watchlists, notifications, and a future social layer.",
     href: "/pennywize",
   },
   {
@@ -23,7 +23,7 @@ const experiments: Experiment[] = [
     track: "Sneakers & streetwear",
     status: "Concept + initial systems",
     description:
-      "Price-drop and restock radar with assist-mode alerts first, grown-up flows later.",
+      "Price-drop and restock radar with assist-mode notifications first, grown-up flows later.",
     href: "/dropsignal",
   },
   {
@@ -35,7 +35,7 @@ const experiments: Experiment[] = [
     href: "/hypewatch",
   },
   {
-    name: "Ops Toys",
+    name: "Custos",
     track: "Ops & automation",
     status: "In development",
     description:
@@ -46,7 +46,10 @@ const experiments: Experiment[] = [
 
 export default function Labs() {
   return (
-    <section id="labs" className="border-b border-dh-street-gray/40 bg-dh-black">
+    <section
+      id="labs"
+      className="border-b border-dh-street-gray/40 bg-dh-black"
+    >
       <Container>
         <div className="py-16 md:py-20">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -61,7 +64,7 @@ export default function Labs() {
               </h2>
               <p className="mt-2 text-sm text-dh-street-gray/80 md:text-base">
                 Labs is the sandbox: bots, scrapers, dashboards, and prototypes.
-                When something proves itself, it graduates into a hardened app.
+                When something holds up, it graduates into a hardened app.
               </p>
             </div>
 
@@ -96,7 +99,9 @@ export default function Labs() {
                     </span>
                   </div>
 
-                  <p className="text-sm text-dh-street-gray/80">{exp.description}</p>
+                  <p className="text-sm text-dh-street-gray/80">
+                    {exp.description}
+                  </p>
 
                   <Link
                     href={exp.href}

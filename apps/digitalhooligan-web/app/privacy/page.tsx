@@ -44,22 +44,28 @@ export default function PrivacyPage() {
             </h2>
             <p>
               At this stage, Digital Hooligan&apos;s public site is primarily an
-              informational and portfolio-style website. We do not currently run
-              user accounts or take payments here. However, we may collect:
+              informational and portfolio-style website. We don&apos;t currently
+              run user accounts or take payments here. However, we may collect:
             </p>
             <ul className="ml-4 list-disc space-y-1">
               <li>
-                <span className="font-medium text-dh-text">Basic usage data</span>{" "}
+                <span className="font-medium text-dh-text">
+                  Basic usage data
+                </span>{" "}
                 such as page views, device type, and rough location (city /
                 region) via analytics tools.
               </li>
               <li>
-                <span className="font-medium text-dh-text">Contact information</span>{" "}
+                <span className="font-medium text-dh-text">
+                  Contact information
+                </span>{" "}
                 you voluntarily provide, such as your name, email address, or
                 project details when you reach out.
               </li>
               <li>
-                <span className="font-medium text-dh-text">Log information</span>{" "}
+                <span className="font-medium text-dh-text">
+                  Log information
+                </span>{" "}
                 such as IP address, browser type, and timestamps, which may be
                 generated automatically by our hosting and security providers.
               </li>
@@ -74,12 +80,14 @@ export default function PrivacyPage() {
             <ul className="ml-4 list-disc space-y-1">
               <li>Respond to project and collaboration inquiries.</li>
               <li>Understand how people find and use the site.</li>
-              <li>Improve the design, copy, and performance of our projects.</li>
+              <li>
+                Improve the design, copy, and performance of our projects.
+              </li>
               <li>Maintain the security and reliability of infrastructure.</li>
             </ul>
             <p>
-              We do <span className="font-semibold text-dh-text">not</span> sell
-              your personal information.
+              We do <span className="font-semibold text-dh-text">not</span>{" "}
+              trade your personal information.
             </p>
           </section>
 
@@ -94,8 +102,8 @@ export default function PrivacyPage() {
             </p>
             <p>
               As the studio grows, we may adopt privacy-respecting analytics
-              tools that do not rely on invasive tracking. If that changes in a
-              material way, this policy will be updated.
+              tools that don&apos;t rely on invasive tracking. If that changes
+              in a material way, this policy will be updated.
             </p>
           </section>
 
@@ -122,7 +130,7 @@ export default function PrivacyPage() {
             <p>
               We retain personal information only for as long as it is
               reasonably necessary for the purposes described in this policy, or
-              as required by law.
+              as applicable under law.
             </p>
           </section>
 
@@ -139,12 +147,14 @@ export default function PrivacyPage() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="text-base font-semibold text-dh-text">7. Security</h2>
+            <h2 className="text-base font-semibold text-dh-text">
+              7. Security
+            </h2>
             <p>
               Digital Hooligan takes reasonable technical and organizational
               measures to protect the information it handles. However, no method
-              of transmission or storage is completely risk-free, and we cannot
-              guarantee absolute security.
+              of transmission or storage is completely lower-risk, and we cannot
+              cannot promise absolute security.
             </p>
           </section>
 
@@ -154,7 +164,7 @@ export default function PrivacyPage() {
             </h2>
             <p>
               This site and the current projects are not directed to children
-              under 13, and we do not knowingly collect personal information
+              under 13, and we don&apos;t knowingly collect personal information
               from children under 13.
             </p>
           </section>
@@ -165,14 +175,16 @@ export default function PrivacyPage() {
             </h2>
             <p>
               We may update this Privacy Policy from time to time as the
-              business, apps, and legal requirements evolve. When we do, we
-              will change the &quot;Last updated&quot; date at the bottom of
-              this page.
+              business, apps, and legal requirements evolve. When we do, we will
+              change the &quot;Last updated&quot; date at the bottom of this
+              page.
             </p>
           </section>
 
           <section className="space-y-2">
-            <h2 className="text-base font-semibold text-dh-text">10. Contact</h2>
+            <h2 className="text-base font-semibold text-dh-text">
+              10. Contact
+            </h2>
             <p>
               If you have questions about this policy or how Digital Hooligan
               handles data, you can reach out via the contact section on the

@@ -35,7 +35,7 @@ export async function GET() {
             id: "ai_app_summary",
             path: "/api/ai/app-summary",
             description:
-                "Summarises a single app (PennyWize, DropSignal, HypeWatch, Ops Toys) based on registry + wiring.",
+                "Summarises a single app (PennyWize, DropSignal, HypeWatch, Custos) based on registry + wiring.",
             status: "ok",
         },
         {

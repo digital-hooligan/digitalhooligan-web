@@ -20,7 +20,6 @@ export default function Hero() {
 
       <Container>
         <div className="relative flex flex-col gap-12 py-16 md:py-20 lg:flex-row lg:items-center lg:py-24">
-          {/* Left: main copy */}
           <div className="flex-1 space-y-6">
             <p className="inline-flex items-center rounded-full border border-dh-electric-mint/40 bg-dh-deep-void/60 px-3 py-1 text-[11px] font-mono uppercase tracking-[0.22em] text-dh-electric-mint">
               Digital Hooligan LLC · Hooligan Labs
@@ -39,12 +38,11 @@ export default function Hero() {
                 tool-first apps with a social layer
               </span>{" "}
               around the data: price-watching for sneakers and collectibles,
-              penny-stock scrapers, ops automation toys, and internal dashboards
-              for operators, founders, and gov/enterprise teams.
+              penny-stock scrapers, automation utilities, and internal
+              dashboards for operators, founders, and gov/enterprise teams.
             </p>
 
             <div className="flex flex-wrap gap-3">
-              {/* Conversion = red */}
               <a
                 href="/contact"
                 className="inline-flex items-center justify-center rounded-full bg-dh-rebel-red px-5 py-2.5 text-sm font-semibold text-black shadow shadow-dh-rebel-red/30 transition hover:opacity-90"
@@ -52,7 +50,6 @@ export default function Hero() {
                 Start a conversation
               </a>
 
-              {/* Secondary = steel blue */}
               <a
                 href="/labs"
                 className="inline-flex items-center justify-center rounded-full border border-dh-electric-mint/70 bg-dh-electric-mint/10 px-5 py-2.5 text-sm font-medium text-dh-electric-mint transition hover:bg-dh-electric-mint/20"
@@ -75,7 +72,6 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right: highlight cards */}
           <div className="flex-1">
             <div className="mx-auto grid max-w-md gap-4 sm:grid-cols-2 sm:gap-5">
               {highlights.map((item) => (
@@ -101,7 +97,7 @@ export default function Hero() {
                 </p>
                 <p className="mt-1 text-dh-street-gray/80">
                   <span className="font-medium text-dh-offwhite">
-                    PennyWize, DropSignal, HypeWatch, Ops Toys
+                    PennyWize, DropSignal, HypeWatch, Custos
                   </span>{" "}
                   start as bots & dashboards, graduating to web + mobile once
                   they earn it.

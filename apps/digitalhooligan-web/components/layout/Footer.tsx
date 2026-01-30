@@ -69,7 +69,7 @@ export default function Footer() {
                     href="/ops-toys"
                     className="transition-colors hover:text-dh-steel-blue"
                   >
-                    OpsToys
+                    Custos
                   </Link>
                 </li>
                 <li>
@@ -161,7 +161,7 @@ export default function Footer() {
             </p>
             <p>
               Scope is fixed to the selected tier’s defined deliverables. Any
-              work outside scope is quoted and approved in writing as an add-on
+              work outside scope is quoted and confirmed in writing as an add-on
               or change order before work proceeds.
             </p>
             <p>

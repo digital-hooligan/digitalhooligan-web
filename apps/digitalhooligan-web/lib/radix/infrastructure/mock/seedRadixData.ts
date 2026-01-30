@@ -25,7 +25,7 @@ export function seedRadixData(nowISO: string): {
   pulseEntries: PulseMetricEntry[];
   rituals: RitualEntry[];
   workModes: WorkModeState[];
-  signals: SignalEventStub[];
+  inputs: SignalEventStub[];
 } {
   return {
     decisions: [
@@ -73,12 +73,12 @@ export function seedRadixData(nowISO: string): {
         note: "Starting in Owner mode for execution planning.",
       },
     ],
-    signals: [
+    inputs: [
       {
         id: "sig_001",
         category: SignalCategory.System,
         title: "RadixOS v1 spec frozen",
-        detail: "Implementation authorized; keep v1 single-user and derived snapshot non-persisted.",
+        detail: "Implementation enabled; keep v1 single-user and derived snapshot non-persisted.",
         capturedAt: nowISO,
         actor: ACTOR,
         audit: audit(nowISO),

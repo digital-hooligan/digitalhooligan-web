@@ -3,7 +3,7 @@ import Link from "next/link";
 import Breadcrumb from "@/components/nav/Breadcrumb";
 
 export const metadata: Metadata = {
-  title: "HypeWatch — Separating Signal from Noise",
+  title: "HypeWatch — Separating indicators from Noise",
   description:
     "HypeWatch is a Solum lens for examining hype cycles with evidence, uncertainty, and context.",
   alternates: { canonical: "https://digitalhooligan.io/hypewatch" },
@@ -39,7 +39,7 @@ export default function HypeWatchPage() {
             HypeWatch
           </h1>
           <p className="max-w-3xl text-pretty text-dh-muted">
-            Evidence-first trend signals without predictions.
+            Evidence-first trend inputs without predictions.
           </p>
         </header>
 
@@ -52,7 +52,7 @@ export default function HypeWatchPage() {
           </p>
           <p className="mt-3 text-sm text-dh-muted">
             <span className="font-semibold text-dh-text">
-              It frames signals across contrasts such as:
+              It frames inputs across contrasts such as:
             </span>
           </p>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-dh-muted">
@@ -61,7 +61,7 @@ export default function HypeWatchPage() {
             <li>Documented vs. speculative</li>
           </ul>
           <p className="mt-3 text-sm text-dh-muted">
-            Signals ≠ hype. Context always matters.
+            Indicators ≠ hype. Context often matters.
           </p>
         </section>
 

@@ -41,7 +41,7 @@ export async function GET() {
             summary:
                 "Get one of the core apps to a simple but coherent MVP so you can show real demos and tighten the story.",
             items: [
-                "Lock a tiny MVP scope for PennyWize (inputs, alerts, 1–2 outputs).",
+                "Lock a tiny MVP scope for PennyWize (inputs, updates, 1–2 outputs).",
                 "Write down 3 concrete DropSignal assist-mode scenarios you want to support first.",
                 "Sketch how user feeds / social later plug into those flows instead of building them now.",
             ],

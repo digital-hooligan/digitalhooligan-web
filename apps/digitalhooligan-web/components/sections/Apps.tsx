@@ -22,16 +22,17 @@ const apps: AppCard[] = [
   },
   {
     name: "DropSignal",
-    tagline: "Sneaker & streetwear price-drop radar with assist-mode alerts.",
+    tagline: "Sneaker & streetwear price-drop radar with assist-mode notifications.",
     niche: "Sneakerheads · streetwear · drops · restocks",
-    status: "Alerts first, add-to-cart flows later",
+    status: "notifications first, add-to-cart flows later",
     href: "/dropsignal",
     primaryCta: "View DropSignal",
-    phase: "Phase 1: bot alerts · Phase 2: web app · Phase 3: mobile",
+    phase: "Phase 1: bot notifications · Phase 2: web app · Phase 3: mobile",
   },
   {
     name: "HypeWatch",
-    tagline: "Collectible price watcher for cards, figures, mags & flex pieces.",
+    tagline:
+      "Collectible price watcher for cards, figures, mags & flex pieces.",
     niche: "Collectibles · slabs · figures · watches & display toys",
     status: "Starts inside Labs, then graduates",
     href: "/hypewatch",
@@ -39,19 +40,23 @@ const apps: AppCard[] = [
     phase: "Phase 0: Labs experiment · Phase 1: web · Phase 2: mobile",
   },
   {
-    name: "Ops Toys",
-    tagline: "Automation toys for infra, logging, deployments & dev workflow.",
+    name: "Custos",
+    tagline:
+      "Automation utilities for infra, logging, deployments & dev workflow.",
     niche: "DevOps · SRE · internal tools & dashboards",
     status: "Shipping starter utilities",
     href: "/ops-toys",
-    primaryCta: "View Ops Toys",
+    primaryCta: "View Custos",
     phase: "Phase 0: internal use · Phase 1: curated public tools",
   },
 ];
 
 export default function Apps() {
   return (
-    <section id="apps" className="border-b border-dh-street-gray/40 bg-[#050608]">
+    <section
+      id="apps"
+      className="border-b border-dh-street-gray/40 bg-[#050608]"
+    >
       <Container>
         <div className="py-16 md:py-20">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -69,7 +74,7 @@ export default function Apps() {
                 <span className="font-medium text-dh-offwhite">
                   tool-first bot
                 </span>{" "}
-                or dashboard. If it proves useful, it graduates into a focused{" "}
+                or dashboard. If it holds up, it graduates into a focused{" "}
                 <span className="font-medium text-dh-offwhite">web app</span> —
                 and eventually mobile.
               </p>
@@ -95,21 +100,31 @@ export default function Apps() {
                       <span className="h-1.5 w-1.5 rounded-full bg-dh-electric-mint" />
                       Hooligan Labs · App
                     </div>
-                    <h3 className="text-lg font-semibold text-white">{app.name}</h3>
-                    <p className="text-sm text-dh-street-gray/80">{app.tagline}</p>
+                    <h3 className="text-lg font-semibold text-white">
+                      {app.name}
+                    </h3>
+                    <p className="text-sm text-dh-street-gray/80">
+                      {app.tagline}
+                    </p>
                   </header>
 
                   <div className="space-y-2 text-xs text-dh-street-gray/80">
                     <p>
-                      <span className="font-semibold text-dh-offwhite">Niche:</span>{" "}
+                      <span className="font-semibold text-dh-offwhite">
+                        Niche:
+                      </span>{" "}
                       {app.niche}
                     </p>
                     <p>
-                      <span className="font-semibold text-dh-offwhite">Roadmap:</span>{" "}
+                      <span className="font-semibold text-dh-offwhite">
+                        Roadmap:
+                      </span>{" "}
                       {app.phase}
                     </p>
                     <p>
-                      <span className="font-semibold text-dh-offwhite">Status:</span>{" "}
+                      <span className="font-semibold text-dh-offwhite">
+                        Status:
+                      </span>{" "}
                       {app.status}
                     </p>
                   </div>

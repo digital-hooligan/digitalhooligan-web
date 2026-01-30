@@ -31,7 +31,7 @@ const PRODUCTS: Product[] = [
     name: "dropsignal",
     short: "Sneaker price-drop radar",
     description:
-      "dropsignal tracks drops across marketplaces, flags underpriced pairs, and helps you react quickly when signals appear (no time guarantee).",
+      "dropsignal tracks drops across marketplaces, flags underpriced pairs, and helps you react quickly when inputs appear (no timeline promise).",
     image: "/products/pennywize.png",
     ring: 1,
     angle: 210,

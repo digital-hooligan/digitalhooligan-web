@@ -1,23 +1,20 @@
-// apps/digitalhooligan-web/lib/decision/mockDecisions.ts
-
-import { DecisionState } from "./decisionState";
+import type { DecisionState } from "./decisionState";
 
 export const mockDecisions: DecisionState[] = [
   {
     id: "dec-001",
-    title: "Proceed with Decision State Layer",
-    status: "approved",
-    rationale:
-      "Core infrastructure required before higher-level recommendation logic.",
+    title: "Decision state layer: initial pass",
+    status: "in-review",
+    rationale: "Baseline workflow wiring for review and follow-ups.",
     blockers: [],
     lastUpdated: new Date().toISOString(),
   },
   {
     id: "dec-002",
-    title: "Expand CEO Dashboard KPIs",
-    status: "needs-input",
-    rationale: "Awaiting clarity on which metrics matter most short-term.",
-    blockers: ["Finalize KPI list", "Confirm data sources"],
+    title: "CEO dashboard KPIs: draft list",
+    status: "draft",
+    rationale: "Collecting which metrics matter for the next iteration.",
+    blockers: ["KPI list", "Data sources"],
     lastUpdated: new Date().toISOString(),
   },
 ];

@@ -23,7 +23,7 @@ const APPS: AppMeta[] = [
   {
     id: "dropsignal",
     name: "DropSignal",
-    tag: "Sneaker drop alerts",
+    tag: "Sneaker drop notifications",
     blurb:
       "Tracks restocks and price drops so you can snipe pairs while everyone else is still scrolling.",
     imageSrc: "/apps/dropsignal.png",

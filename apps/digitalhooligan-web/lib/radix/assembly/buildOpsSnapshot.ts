@@ -23,7 +23,7 @@ export function buildOpsSnapshot(input: {
   pulseEntries: PulseMetricEntry[];
   rituals: RitualEntry[];
   workModes: WorkModeState[];
-  signals: SignalEventStub[];
+  inputs: SignalEventStub[];
 }): OpsSnapshot {
   const latestPulse = selectLatestPulse(input.pulseEntries);
 
@@ -34,7 +34,7 @@ export function buildOpsSnapshot(input: {
     recentDecisions: selectRecentDecisions(input.decisions),
     latestPulse,
     recentRituals: selectRecentRituals(input.rituals),
-    recentSignals: selectRecentSignals(input.signals),
+    recentSignals: selectRecentSignals(input.inputs),
     missingData: buildMissingData(latestPulse),
   };
 }

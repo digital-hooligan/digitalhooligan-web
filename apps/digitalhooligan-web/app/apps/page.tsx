@@ -3,7 +3,7 @@ import Link from "next/link";
 import Breadcrumb from "@/components/nav/Breadcrumb";
 
 export const metadata: Metadata = {
-  title: "Systems Map — RadixOS, Solum, OpsToys",
+  title: "Systems Map — RadixOS, Solum, Custos",
   description:
     "A reference map of Digital Hooligan systems: what each is, what it governs, and the boundaries between them.",
   alternates: {
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Systems Map",
     description:
-      "RadixOS for decisions. Solum for evidence and context. OpsToys for execution. Clear boundaries, no platform hype.",
+      "RadixOS for decisions. Solum for evidence and context. Custos for execution. Clear boundaries, no platform hype.",
     url: "https://digitalhooligan.io/apps",
     type: "website",
   },
@@ -151,9 +151,9 @@ export default function AppsPage() {
             <Link
               href="/ops-toys"
               className={linkCard}
-              aria-label="Open OpsToys"
+              aria-label="Open Custos"
             >
-              <SectionTitle>OpsToys</SectionTitle>
+              <SectionTitle>Custos</SectionTitle>
               <p className="mt-3 text-sm font-semibold text-dh-text">
                 Packaged operator kits for execution
               </p>
@@ -204,7 +204,7 @@ export default function AppsPage() {
               preserves evidence and context that decisions depend on.
             </p>
             <p>
-              <span className="font-semibold text-dh-text">OpsToys</span>{" "}
+              <span className="font-semibold text-dh-text">Custos</span>{" "}
               packages execution without changing the underlying constraints.
             </p>
           </div>
@@ -306,9 +306,9 @@ export default function AppsPage() {
             <Link
               href="/ops-toys"
               className={linkCard}
-              aria-label="Open OpsToys"
+              aria-label="Open Custos"
             >
-              <p className="text-sm font-semibold text-dh-text">OpsToys</p>
+              <p className="text-sm font-semibold text-dh-text">Custos</p>
               <p className="mt-2 text-sm text-dh-muted">
                 Packaged operator kits designed for scoped rollouts.
               </p>

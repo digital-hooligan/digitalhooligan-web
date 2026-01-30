@@ -76,8 +76,8 @@ export default function CompanyPage() {
           <p className="mt-4 text-sm text-dh-muted">We believe:</p>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-dh-muted">
             <li>Humans own decisions</li>
-            <li>Systems should preserve context</li>
-            <li>Accountability should survive hindsight</li>
+            <li>Systems aims to preserve context</li>
+            <li>Accountability aims to survive hindsight</li>
           </ul>
 
           <p className="mt-4 max-w-3xl text-sm leading-relaxed text-dh-muted">
@@ -93,19 +93,19 @@ export default function CompanyPage() {
             items={[
               {
                 title: "Decisions stay owned",
-                body: "Responsibility is not delegated to abstractions. Systems support judgment; they do not replace it.",
+                body: "Responsibility is not delegated to abstractions. Systems support judgment; they don&apos;t replace it.",
               },
               {
                 title: "Context is preserved",
-                body: "The record must survive time, personnel change, and hindsight without collapsing into slogans.",
+                body: "The record needs to survive time, personnel change, and hindsight without collapsing into slogans.",
               },
               {
                 title: "Accountability survives hindsight",
-                body: "What mattered at the time must remain legible later, even when outcomes are inconvenient.",
+                body: "What mattered at the time needs to remain legible later, even when outcomes are inconvenient.",
               },
               {
                 title: "No dashboard theater",
-                body: "Visibility is not the same as responsibility. Metrics can inform, but they do not absolve.",
+                body: "Visibility is not the same as responsibility. Metrics can inform, but they don&apos;t absolve.",
               },
             ]}
           />
@@ -123,7 +123,7 @@ export default function CompanyPage() {
               },
               {
                 title: "Durability",
-                body: "The work should remain maintainable, explainable, and stable beyond the initial push.",
+                body: "The work aims to remain maintainable, explainable, and stable beyond the initial push.",
               },
               {
                 title: "Evidence over vibes",
@@ -131,7 +131,7 @@ export default function CompanyPage() {
               },
               {
                 title: "Ownership",
-                body: "The operating model should make it obvious who decided, who executed, and what changed.",
+                body: "The operating model aims to make it obvious who decided, who executed, and what changed.",
               },
             ]}
           />
@@ -229,7 +229,7 @@ export default function CompanyPage() {
                 Governance
               </Link>
               <p className="text-sm leading-relaxed text-dh-muted">
-                Where constraints are enforced and reviewed.
+                Where constraints are upheld and reviewed.
               </p>
             </div>
 

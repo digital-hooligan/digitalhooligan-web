@@ -21,14 +21,14 @@ export interface AuditFields {
   createdBy: ActorRef;
   /**
    * Append-only preference: avoid updates where possible.
-   * If used, it must be truthful and auditable.
+   * If used, it is expected to be truthful and auditable.
    */
   updatedAt?: ISODateTime;
   updatedBy?: ActorRef;
 }
 
 /**
- * Status values should be stable, fixed vocabulary.
+ * Status values are intended to be stable, fixed vocabulary.
  * status is DERIVED from timestamps in Assembly.
  */
 export enum DecisionStatus {
@@ -178,7 +178,7 @@ export interface SignalEventStub {
   occurredAt?: ISODateTime;
 
   /**
-   * When the signal was logged into RadixOS.
+   * When the inputs was logged into RadixOS.
    */
   capturedAt: ISODateTime;
 

@@ -17,8 +17,8 @@ export const SNAPSHOT_STATUS = {
   DRAFT: "draft",
   READY: "ready",
   IN_REVIEW: "in_review",
-  APPROVED: "approved",
-  REJECTED: "rejected",
+  RECORDED: "recorded",
+  CLOSED: "closed",
   ARCHIVED: "archived",
 } as const;
 
@@ -29,17 +29,17 @@ export const SNAPSHOT_STATUS_LABEL: Record<SnapshotStatus, string> = {
   draft: "Draft",
   ready: "Ready",
   in_review: "In Review",
-  approved: "Approved",
-  rejected: "Rejected",
+  recorded: "Recorded",
+  closed: "Closed",
   archived: "Archived",
 };
 
 /**
- * Defensive helper — ensures unknown values never crash UI.
+ * Defensive helper — so unknown values won't crash UI.
  * Falls back to raw value for visibility.
  */
 export function getSnapshotStatusLabel(
-  status: SnapshotStatus | string | undefined
+  status: SnapshotStatus | string | undefined,
 ): string {
   if (!status) return "Unknown";
 
@@ -58,7 +58,7 @@ export const ACTIVE_SNAPSHOT_STATUSES: readonly SnapshotStatus[] = [
 ];
 
 export const TERMINAL_SNAPSHOT_STATUSES: readonly SnapshotStatus[] = [
-  SNAPSHOT_STATUS.APPROVED,
-  SNAPSHOT_STATUS.REJECTED,
+  SNAPSHOT_STATUS.RECORDED,
+  SNAPSHOT_STATUS.CLOSED,
   SNAPSHOT_STATUS.ARCHIVED,
 ];

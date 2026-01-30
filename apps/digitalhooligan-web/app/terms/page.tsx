@@ -29,7 +29,7 @@ export default function TermsPage() {
           </p>
           <p className="text-xs text-dh-muted/80">
             By accessing or using this site, you agree to these Terms. If you do
-            not agree, please do not use the site.
+            not agree, please don&apos;t use the site.
           </p>
         </div>
       </section>
@@ -44,7 +44,7 @@ export default function TermsPage() {
               This site is currently focused on sharing information about
               Digital Hooligan, showcasing early products, and providing a way
               to get in touch. You agree to use the site only for lawful
-              purposes and in a way that does not harm the site, services, or
+              purposes and in a way that will not harm the site, services, or
               other users.
             </p>
           </section>
@@ -55,28 +55,28 @@ export default function TermsPage() {
             </h2>
             <p>
               Some experiments and future apps (such as PennyWize) may involve
-              financial data, stock information, or market signals. Any such
+              financial data, stock information, or market inputs. Any such
               information is provided{" "}
               <span className="font-semibold text-dh-text">
                 for informational and experimental purposes only
               </span>{" "}
-              and does not constitute financial, investment, trading, or legal
-              advice.
+              and this information is not financial, investment, trading, or
+              legal advice.
             </p>
             <p>
               You are solely responsible for any decisions you make based on
-              information from Digital Hooligan projects. Always do your own
-              research and, where appropriate, consult a qualified professional.
+              information from Digital Hooligan projects. Use your own judgment
+              and, where appropriate, consult a qualified professional.
             </p>
           </section>
 
           <section className="space-y-2">
             <h2 className="text-base font-semibold text-dh-text">
-              3. Early-stage nature and no guarantees
+              3. Early-stage nature and no warranties
             </h2>
             <p>
               Many tools and experiments, including Hooligan Labs projects like
-              PennyWize, DropSignal, HypeWatch, and Ops Toys, are early-stage and
+              PennyWize, DropSignal, HypeWatch, and Custos, are early-stage and
               may change, break, or be discontinued at any time.
             </p>
             <p>
@@ -111,7 +111,7 @@ export default function TermsPage() {
             </h2>
             <p>
               The site may link to or integrate with third-party websites,
-              services, APIs, or retailers. We do not control and are not
+              services, APIs, or retailers. We don&apos;t control and are not
               responsible for their content, policies, or availability. Your use
               of third-party services is at your own risk and may be governed by
               separate terms.
@@ -153,10 +153,10 @@ export default function TermsPage() {
             </h2>
             <p>
               We may update these Terms from time to time as the business and
-              products evolve. When we do, we will update the &quot;Last
-              updated&quot; date at the bottom of this page. Your continued use
-              of the site after changes are posted means you accept the updated
-              Terms.
+              products evolve. When updates are decided, we will update the
+              &quot;Last updated&quot; date at the bottom of this page. Your
+              continued use of the site after changes are posted means you
+              accept the updated Terms.
             </p>
           </section>
 

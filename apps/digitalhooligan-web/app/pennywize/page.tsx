@@ -38,7 +38,7 @@ export default function PennyWizePage() {
             Why It Was Replaced
           </h2>
           <p className="mt-3 text-sm text-dh-muted">
-            PennyWize introduced early signal concepts that now live inside
+            PennyWize introduced early inputs concepts that now live inside
             Solum.
           </p>
           <p className="mt-3 text-sm text-dh-muted">

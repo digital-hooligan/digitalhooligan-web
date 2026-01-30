@@ -21,28 +21,28 @@ const APPS: AppConfig[] = [
     name: "PennyWize",
     tag: "Finance • Micro-markets",
     blurb:
-      "Real-time penny stock alerts, micro-market intelligence, and pattern detection so you never miss the weird moves.",
-    image: "/images/hero/dh-hero-bear.png", // TODO: swap to real PennyWize art
+      "Real-time penny stock updates, micro-market intelligence, and pattern detection so you don't miss the weird moves.",
+    image: "/images/hero/dh-hero-bear.png",
     href: "/pennywize",
     cta: "View details →",
   },
   {
     id: "dropsignal",
     name: "DropSignal",
-    tag: "Signals • Price drops",
+    tag: "indicators • Price drops",
     blurb:
-      "Price-drop and restock radar that surfaces changes quickly—designed for people who live in release calendars and alerts. Timing depends on the source signals available.",
-    image: "/images/hero/dh-hero-bear.png", // TODO: swap to real DropSignal art
+      "Price-drop and restock radar that surfaces changes quickly—designed for people who live in release calendars and updates. Timing depends on the source inputs available.",
+    image: "/images/hero/dh-hero-bear.png",
     href: "/dropsignal",
     cta: "View details →",
   },
   {
     id: "opstoys",
-    name: "Ops Toys",
+    name: "Custos",
     tag: "Ops • Automation drawer",
     blurb:
       "Tiny utilities for infra, logging, and dev workflow—built as a tool drawer, not another monolithic platform.",
-    image: "/images/hero/dh-hero-bear.png", // TODO: swap to real Ops Toys art
+    image: "/images/hero/dh-hero-bear.png", // TODO: swap to real Custos art
     href: "/ops-toys",
     cta: "View details →",
   },
@@ -66,7 +66,6 @@ export default function Products() {
     <section className="border-t border-dh-border bg-dh-carbon">
       <Container>
         <div className="py-16 lg:py-20">
-          {/* label */}
           <div
             className={[
               chipBase,
@@ -77,7 +76,6 @@ export default function Products() {
             <span>The Hooligan Stack</span>
           </div>
 
-          {/* top detail panel */}
           <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-stretch">
             <div className="flex flex-col justify-between space-y-4 rounded-3xl border border-dh-border bg-dh-panel p-6 shadow-[0_24px_60px_rgba(0,0,0,0.55)]">
               <div className="space-y-3">
@@ -109,7 +107,6 @@ export default function Products() {
             </div>
           </div>
 
-          {/* app icons grid */}
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {APPS.map((app) => {
               const isActive = app.id === activeId;

@@ -6,5 +6,7 @@ import { NextResponse } from "next/server";
  * Keep middleware minimal to avoid accidental reintroduction of cockpit gating logic.
  */
 export function middleware(_request: NextRequest) {
+  void _request;
+
   return NextResponse.next();
 }

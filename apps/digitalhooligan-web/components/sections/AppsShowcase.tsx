@@ -26,16 +26,16 @@ const APPS: AppDefinition[] = [
     imageSrc: "/apps/pennywize.png",
     tagline: "Hunt penny stocks like a maniac, not a fool.",
     description:
-      "Real-time penny stock scrapes, smart alerts, and a hooligan-approved dashboard so you never miss cheap chaos turning into real money.",
+      "Real-time penny stock scrapes, smart notifications, and a hooligan-documented dashboard so you  miss cheap chaos turning into real money.",
     href: "/pennywize",
   },
   {
     slug: "dropsignal",
     name: "DropSignal",
-    label: "Signal bot",
+    label: "indicators bot",
     status: "Prototype",
     imageSrc: "/apps/dropsignal.png",
-    tagline: "Spray-paint alerts all over your watchlist.",
+    tagline: "Spray-paint notifications all over your watchlist.",
     description:
       "Price-drop and restock radar for hype releases. Built for people who live in release calendars and push notifications.",
     href: "/dropsignal",
@@ -59,7 +59,7 @@ const APPS: AppDefinition[] = [
     imageSrc: "/apps/hooligan-labs.png",
     tagline: "Where the dangerous ideas get built first.",
     description:
-      "Small experiments, scrapers, and bots that graduate into full apps once they prove they can survive outside the lab.",
+      "Small experiments, scrapers, and bots that graduate into full apps once they validate they can survive outside the lab.",
     href: "/ops-toys",
   },
 ];
@@ -71,7 +71,9 @@ const secondaryLink =
   "inline-flex items-center justify-center rounded-full border border-dh-steel-blue/60 bg-dh-steel-blue/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-dh-steel-blue transition hover:bg-dh-steel-blue/15";
 
 export default function AppsShowcase() {
-  const [activeSlug, setActiveSlug] = useState<string>(APPS[0]?.slug ?? "pennywize");
+  const [activeSlug, setActiveSlug] = useState<string>(
+    APPS[0]?.slug ?? "pennywize",
+  );
 
   const activeApp = useMemo(
     () => APPS.find((app) => app.slug === activeSlug) ?? APPS[0],
@@ -79,7 +81,10 @@ export default function AppsShowcase() {
   );
 
   return (
-    <section id="apps" className="scroll-mt-24 border-y border-dh-border bg-dh-carbon">
+    <section
+      id="apps"
+      className="scroll-mt-24 border-y border-dh-border bg-dh-carbon"
+    >
       <Container>
         <div className="py-12 md:py-16">
           {/* Tag */}

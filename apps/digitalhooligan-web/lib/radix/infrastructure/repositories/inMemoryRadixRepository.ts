@@ -24,7 +24,7 @@ const store = {
   pulseEntries: [...seeded.pulseEntries] as PulseMetricEntry[],
   rituals: [...seeded.rituals] as RitualEntry[],
   workModes: [...seeded.workModes] as WorkModeState[],
-  signals: [...seeded.signals] as SignalEventStub[],
+  inputs: [...seeded.inputs] as SignalEventStub[],
 };
 
 function updateDecision(decisionId: EntityId, patch: Partial<DecisionEntry>) {
@@ -56,7 +56,7 @@ export function createInMemoryRadixRepository(): RadixRepository {
     async activateDecision(decisionId: EntityId, activatedAtISO: string) {
       const d = store.decisions.find((x) => x.id === decisionId);
       if (!d) return;
-      // v1: truthful update only; do not override if already activated/closed
+      // v1: truthful update only; don't override if already activated/closed
       if (d.closedAt) return;
       if (d.activatedAt) return;
 
@@ -66,7 +66,7 @@ export function createInMemoryRadixRepository(): RadixRepository {
     async closeDecision(decisionId: EntityId, closedAtISO: string) {
       const d = store.decisions.find((x) => x.id === decisionId);
       if (!d) return;
-      // v1: truthful update only; do not override if already closed
+      // v1: truthful update only; don't override if already closed
       if (d.closedAt) return;
 
       updateDecision(decisionId, { closedAt: closedAtISO });
@@ -111,10 +111,10 @@ export function createInMemoryRadixRepository(): RadixRepository {
     },
 
     async listSignals() {
-      return [...store.signals];
+      return [...store.inputs];
     },
     async addSignal(entry) {
-      store.signals = [...store.signals, entry];
+      store.inputs = [...store.inputs, entry];
     },
   };
 }

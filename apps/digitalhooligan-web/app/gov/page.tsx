@@ -3,27 +3,21 @@ import Link from "next/link";
 import Breadcrumb from "@/components/nav/Breadcrumb";
 
 export const metadata: Metadata = {
-  title: "OpsToys Sprints — Decision Acceleration, Not Consulting",
+  title: "Governance — Boundaries, Cadence, Review · Digital Hooligan",
   description:
-    "Fixed-scope OpsToys sprints to structure decisions, execution, and review. Built for operators who need clarity fast.",
-  alternates: { canonical: "https://digitalhooligan.io/services" },
+    "Governance surfaces that keep boundaries explicit: ownership, review cadence, scope control, and decision traceability.",
+  alternates: { canonical: "https://digitalhooligan.io/gov" },
   openGraph: {
-    title: "OpsToys Sprints",
+    title: "Governance",
     description:
-      "Execution kits delivered through a fixed-scope sprint. Decision acceleration with ownership, cadence, and review.",
-    url: "https://digitalhooligan.io/services",
+      "Boundaries and review rhythms: ownership, scope edges, and decision traceability that survives hindsight.",
+    url: "https://digitalhooligan.io/gov",
     siteName: "Digital Hooligan",
     type: "website",
   },
 };
 
 const panel = "rounded-2xl border border-dh-border bg-dh-panel p-5";
-const linkCard =
-  "rounded-2xl border border-dh-border bg-dh-panel p-5 transition hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-dh-steel-blue/60 focus-visible:ring-offset-2 focus-visible:ring-offset-dh-carbon";
-
-const neutralCta =
-  "inline-flex items-center justify-center rounded-full border border-dh-border bg-transparent px-5 py-2.5 text-sm font-semibold text-dh-text transition hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-dh-steel-blue/40";
-
 const quietLink =
   "text-xs font-medium uppercase tracking-[0.16em] text-dh-muted/80 transition-colors hover:text-dh-steel-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-dh-steel-blue/60 focus-visible:ring-offset-2 focus-visible:ring-offset-dh-carbon";
 
@@ -35,235 +29,107 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
   );
 }
 
-export default function ServicesPage() {
+export default function GovernancePage() {
   return (
     <main className="min-h-screen bg-dh-carbon px-4 py-12 text-dh-text sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl space-y-10">
-        {/* 1) Header / Orientation */}
         <header className="space-y-3">
           <Breadcrumb
             items={[
               { label: "Home", href: "/" },
               { label: "Systems", href: "/apps" },
-              { label: "Services" },
+              { label: "Gov" },
             ]}
           />
 
           <h1 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-            Services
+            Governance
           </h1>
           <p className="max-w-3xl text-pretty text-dh-muted">
-            Execution packaged with defined scope and explicit boundaries.
+            The boundary layer: ownership, scope edges, review cadence, and
+            decision traceability. Not bureaucracy — survivability.
           </p>
-        </header>
 
-        {/* 2) Boundary Block (What this is / isn’t) */}
-        <section className={panel}>
-          <SectionTitle>What this is</SectionTitle>
-
-          <div className="mt-3 grid gap-3 sm:grid-cols-2">
-            <ul className="space-y-2 text-sm text-dh-muted">
-              <li className="flex gap-2">
-                <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-dh-muted/60" />
-                <span>Defined-scope deployments and rollouts.</span>
-              </li>
-              <li className="flex gap-2">
-                <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-dh-muted/60" />
-                <span>Work that produces reviewable artifacts.</span>
-              </li>
-            </ul>
-
-            <ul className="space-y-2 text-sm text-dh-muted">
-              <li className="flex gap-2">
-                <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-dh-muted/60" />
-                <span>Not open-ended consulting.</span>
-              </li>
-              <li className="flex gap-2">
-                <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-dh-muted/60" />
-                <span>Not a promise of outcomes.</span>
-              </li>
-            </ul>
-          </div>
-
-          <div className="mt-4 flex flex-wrap gap-3">
-            <Link href="/apps" className={quietLink}>
-              Systems map
-            </Link>
-            <Link href="/gov" className={quietLink}>
-              Governance
-            </Link>
+          <div className="flex flex-wrap gap-3 pt-1">
             <Link href="/radixos" className={quietLink}>
               RadixOS
             </Link>
+            <Link href="/apps" className={quietLink}>
+              Systems map
+            </Link>
+            <Link href="/services" className={quietLink}>
+              Services
+            </Link>
+          </div>
+        </header>
+
+        <section className={panel}>
+          <SectionTitle>What governance does here</SectionTitle>
+          <div className="mt-3 grid gap-6 sm:grid-cols-2">
+            <ul className="list-disc space-y-2 pl-5 text-sm text-dh-muted">
+              <li>Defines ownership (who can decide, who needs to review).</li>
+              <li>
+                Makes scope edges explicit (in / out, plus change control).
+              </li>
+              <li>Sets review cadence so decisions are revisitable.</li>
+            </ul>
+            <ul className="list-disc space-y-2 pl-5 text-sm text-dh-muted">
+              <li>Preserves context so results can be audited honestly.</li>
+              <li>Separates evidence from decisions (assist ≠ authority).</li>
+              <li>Keeps “system boundaries” real, not vibes-based.</li>
+            </ul>
           </div>
         </section>
 
-        {/* 3) Service Map (Primary Section) */}
-        <section className="space-y-4">
-          <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-            <h2 className="text-lg font-semibold text-dh-text">Service map</h2>
-            <p className="text-sm text-dh-muted">
-              Packaging for execution under constraints.
+        <section className={panel}>
+          <SectionTitle>Core surfaces</SectionTitle>
+          <div className="mt-3 grid gap-6 md:grid-cols-3">
+            <div className="space-y-2">
+              <p className="text-sm font-semibold text-dh-text">Ownership</p>
+              <p className="text-sm text-dh-muted">
+                Clear responsibility: a named owner, named reviewers, and an
+                explicit decision record.
+              </p>
+            </div>
+
+            <div className="space-y-2">
+              <p className="text-sm font-semibold text-dh-text">Cadence</p>
+              <p className="text-sm text-dh-muted">
+                Review rhythms that match the risk. High-risk decisions get
+                tighter loops.
+              </p>
+            </div>
+
+            <div className="space-y-2">
+              <p className="text-sm font-semibold text-dh-text">
+                Scope control
+              </p>
+              <p className="text-sm text-dh-muted">
+                Boundary-first delivery: what’s included, what’s excluded, and
+                how changes get confirmed.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section className={panel}>
+          <SectionTitle>How it connects</SectionTitle>
+          <div className="mt-3 space-y-2 text-sm text-dh-muted">
+            <p>
+              <span className="font-semibold text-dh-text">RadixOS</span> is the
+              spine for decision objects, traceability, and revisiting.
+            </p>
+            <p>
+              <span className="font-semibold text-dh-text">Services</span>{" "}
+              deliver scoped work that produces reviewable artifacts.
+            </p>
+            <p>
+              <span className="font-semibold text-dh-text">Solum</span>{" "}
+              preserves evidence and context that decisions depend on.
             </p>
           </div>
-
-          <div className="grid gap-6 md:grid-cols-3">
-            <article className={panel}>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-dh-steel-blue">
-                RadixOS Deployments
-              </p>
-              <p className="mt-3 text-sm text-dh-muted">
-                Deployment of RadixOS into defined operating environments.
-              </p>
-
-              <p className="mt-4 text-sm text-dh-muted">Common deliverables:</p>
-              <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-dh-muted">
-                <li>Decision object definitions</li>
-                <li>Ownership mapping</li>
-                <li>Review cadence setup</li>
-                <li>Explainability standards</li>
-              </ul>
-
-              <p className="mt-4 text-sm leading-relaxed text-dh-muted">
-                Output stays documented and reviewable.
-              </p>
-            </article>
-
-            <article className={panel}>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-dh-steel-blue">
-                Solum Integrations
-              </p>
-              <p className="mt-3 text-sm text-dh-muted">
-                Integration of Solum into research and monitoring workflows
-                where evidence clarity matters.
-              </p>
-              <p className="mt-4 text-sm text-dh-muted">
-                Assists remain assistive. Judgment remains human. Boundaries
-                stay explicit.
-              </p>
-            </article>
-
-            <article className={panel}>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-dh-steel-blue">
-                OpsToys Rollouts
-              </p>
-              <p className="mt-3 text-sm text-dh-muted">
-                OpsToys deployed as focused sprints with clear entry and exit
-                criteria.
-              </p>
-
-              <p className="mt-4 text-sm text-dh-muted">
-                Each rollout ends with:
-              </p>
-              <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-dh-muted">
-                <li>Working artifacts</li>
-                <li>Clear usage guidance</li>
-                <li>Explicit limitations</li>
-              </ul>
-            </article>
-          </div>
         </section>
 
-        {/* 4) Scope Edges (In / Out) */}
-        <section className={panel}>
-          <SectionTitle>Scope edges</SectionTitle>
-
-          <div className="mt-3 grid gap-6 sm:grid-cols-2">
-            <div className="space-y-2">
-              <p className="text-sm font-semibold text-dh-text">Included</p>
-              <ul className="list-disc space-y-2 pl-5 text-sm text-dh-muted">
-                <li>Defined deliverables aligned to the selected deployment</li>
-                <li>Documentation that preserves context and boundaries</li>
-                <li>Review cadence setup where relevant to the work</li>
-                <li>Artifacts that remain readable over time</li>
-              </ul>
-            </div>
-
-            <div className="space-y-2">
-              <p className="text-sm font-semibold text-dh-text">Not included</p>
-              <ul className="list-disc space-y-2 pl-5 text-sm text-dh-muted">
-                <li>Open-ended “do everything” advisory arrangements</li>
-                <li>Implied promises or fixed timelines</li>
-                <li>Scope expansion without a separate agreement</li>
-                <li>Unbounded work where boundaries cannot be written down</li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        {/* 5) How Engagements Run */}
-        <section className={panel}>
-          <SectionTitle>How engagements run</SectionTitle>
-
-          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-dh-muted">
-            Work stays small enough to remain reviewable and durable.
-          </p>
-
-          <div className="mt-4 rounded-2xl border border-dh-border bg-white/5 p-4">
-            <div className="flex flex-wrap items-center gap-2 text-xs font-medium uppercase tracking-[0.16em] text-dh-muted/80">
-              <span className="rounded-full border border-dh-border px-3 py-1">
-                Decision
-              </span>
-              <span className="text-dh-muted/70">→</span>
-              <span className="rounded-full border border-dh-border px-3 py-1">
-                Execution
-              </span>
-              <span className="text-dh-muted/70">→</span>
-              <span className="rounded-full border border-dh-border px-3 py-1">
-                Review
-              </span>
-              <span className="text-dh-muted/70">→</span>
-              <span className="rounded-full border border-dh-border px-3 py-1">
-                Learning
-              </span>
-            </div>
-          </div>
-
-          <div className="mt-4 flex flex-wrap gap-3">
-            <Link href="/gov" className={quietLink}>
-              Governance surfaces
-            </Link>
-            <Link href="/radixos/decisions" className={quietLink}>
-              Decision log
-            </Link>
-          </div>
-        </section>
-
-        {/* 6) Where the Work Lives */}
-        <section className={panel}>
-          <SectionTitle>Where the work lives</SectionTitle>
-
-          <div className="mt-3 grid gap-4 sm:grid-cols-3">
-            <div className="space-y-1">
-              <Link href="/apps" className={quietLink}>
-                Systems map
-              </Link>
-              <p className="text-sm leading-relaxed text-dh-muted">
-                The operating surfaces and boundaries.
-              </p>
-            </div>
-
-            <div className="space-y-1">
-              <Link href="/operator-notes" className={quietLink}>
-                Operator Notes
-              </Link>
-              <p className="text-sm leading-relaxed text-dh-muted">
-                Published learning, read-only.
-              </p>
-            </div>
-
-            <div className="space-y-1">
-              <Link href="/radixos/decisions" className={quietLink}>
-                Decision records
-              </Link>
-              <p className="text-sm leading-relaxed text-dh-muted">
-                Traceability surfaces and exports.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* 7) Context Footer */}
         <section className="flex flex-col gap-4 border-t border-dh-border pt-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap gap-3">
             <Link href="/company" className={quietLink}>
@@ -272,15 +138,15 @@ export default function ServicesPage() {
             <Link href="/apps" className={quietLink}>
               Systems
             </Link>
-            <Link href="/gov" className={quietLink}>
-              Governance
-            </Link>
             <Link href="/radixos" className={quietLink}>
               RadixOS
             </Link>
+            <Link href="/services" className={quietLink}>
+              Services
+            </Link>
           </div>
 
-          <Link href="/contact" className={neutralCta}>
+          <Link href="/contact" className={quietLink}>
             Contact →
           </Link>
         </section>

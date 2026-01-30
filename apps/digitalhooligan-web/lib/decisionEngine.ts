@@ -51,14 +51,14 @@ export function evaluateDecision(input: DecisionInput): DecisionResult {
   if (typeof input.degradedSystems === 'number') {
     rules.push({
       id: 'health-degraded',
-      label: 'Degraded Health Signals',
+      label: 'Degraded Health indicators',
       description: 'At least one system reports degraded health',
       status: input.degradedSystems > 0 ? 'passed' : 'failed',
     });
   } else {
     rules.push({
       id: 'health-degraded',
-      label: 'Degraded Health Signals',
+      label: 'Degraded Health indicators',
       description: 'Health data unavailable',
       status: 'unknown',
     });
