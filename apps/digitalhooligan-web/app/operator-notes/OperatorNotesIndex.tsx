@@ -68,9 +68,7 @@ export default function OperatorNotesIndex({
             <li className="flex gap-2">
               <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-dh-muted/60" />
               <span>
-                <span className="font-semibold text-dh-text">
-                  Not marketing
-                </span>
+                <span className="font-semibold text-dh-text">Not marketing</span>
                 . These notes are not written for promotion.
               </span>
             </li>
@@ -147,7 +145,7 @@ export default function OperatorNotesIndex({
                 title={n.title}
                 date={n.date}
                 type={n.type}
-                href={undefined}
+                href={`/operator-notes/${n.slug}`}
               />
             ))}
           </div>
