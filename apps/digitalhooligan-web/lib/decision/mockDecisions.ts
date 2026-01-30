@@ -14,7 +14,7 @@ export const mockDecisions: DecisionState[] = [
     title: "CEO dashboard KPIs: draft list",
     status: "draft",
     rationale: "Collecting which metrics matter for the next iteration.",
-    blockers: ["KPI list", "Data sources"],
+    blockers: ["KPI list", "Map data sources"],
     lastUpdated: new Date().toISOString(),
   },
 ];
