@@ -18,10 +18,18 @@ function nowMs(): number {
   return Date.now();
 }
 
+/**
+ * Shared incident actions handler.
+ *
+ * This module centralizes incident action logic so that:
+ * - legacy routes keep existing behavior
+ * - internal routes apply authorization before calling the same logic
+ */
 export async function handleIncidentActionGet(args: {
   incidentId: string;
 }): Promise<JsonResult> {
   const { incidentId } = args;
+
   return {
     ok: true,
     status: 200,
@@ -52,7 +60,7 @@ export async function handleIncidentActionPost(args: {
     return {
       ok: false,
       status: 400,
-      body: { error: 'action must be "ack" or "resolve"' },
+      body: { error: 'action value must be either "ack" or "resolve"' },
     };
   }
 
@@ -67,7 +75,7 @@ export async function handleIncidentActionPost(args: {
       ackedBy: next.ackedBy ?? by,
     };
   } else {
-    // resolve implies ack
+    // resolve includes acknowledgement
     next = {
       ...next,
       resolved: true,
