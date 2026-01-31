@@ -2,7 +2,9 @@
 
 import {
   getActionState,
+  getActionStateScoped,
   setActionState,
+  setActionStateScoped,
   type IncidentActionState,
 } from "@/lib/incidentsActionStore";
 
@@ -18,21 +20,45 @@ function nowMs(): number {
   return Date.now();
 }
 
-/**
- * Shared incident action logic.
- *
- * This module centralizes the incident action behavior so multiple routes
- * can invoke the same implementation without duplicating logic.
- */
+function readExisting(args: {
+  incidentId: string;
+  workspaceId?: string;
+}): IncidentActionState {
+  if (args.workspaceId) {
+    return getActionStateScoped({
+      workspaceId: args.workspaceId,
+      id: args.incidentId,
+    });
+  }
+  return getActionState(args.incidentId);
+}
+
+function writeNext(args: {
+  incidentId: string;
+  next: IncidentActionState;
+  workspaceId?: string;
+}): void {
+  if (args.workspaceId) {
+    setActionStateScoped({
+      workspaceId: args.workspaceId,
+      id: args.incidentId,
+      state: args.next,
+    });
+    return;
+  }
+  setActionState(args.incidentId, args.next);
+}
+
 export async function handleIncidentActionGet(args: {
   incidentId: string;
+  workspaceId?: string;
 }): Promise<JsonResult> {
-  const { incidentId } = args;
+  const { incidentId, workspaceId } = args;
 
   return {
     ok: true,
     status: 200,
-    body: { incidentId, state: getActionState(incidentId) },
+    body: { incidentId, state: readExisting({ incidentId, workspaceId }) },
   };
 }
 
@@ -40,8 +66,9 @@ export async function handleIncidentActionPost(args: {
   req: Request;
   incidentId: string;
   actorLabel?: string;
+  workspaceId?: string;
 }): Promise<JsonResult> {
-  const { req, incidentId, actorLabel } = args;
+  const { req, incidentId, actorLabel, workspaceId } = args;
 
   let body: unknown;
   try {
@@ -63,7 +90,7 @@ export async function handleIncidentActionPost(args: {
     };
   }
 
-  const existing = getActionState(incidentId);
+  const existing = readExisting({ incidentId, workspaceId });
   let next: IncidentActionState = { ...existing, id: incidentId };
 
   if (action === "ack") {
@@ -85,7 +112,7 @@ export async function handleIncidentActionPost(args: {
     };
   }
 
-  setActionState(incidentId, next);
+  writeNext({ incidentId, next, workspaceId });
 
   return {
     ok: true,
