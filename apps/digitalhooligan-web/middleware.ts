@@ -5,22 +5,20 @@ import { NextResponse } from "next/server";
 import { FEATURE_FLAGS } from "./lib/config/featureFlags";
 import type { InternalApiErrorEnvelope } from "./lib/domain/auth-workspace-v02/types";
 import { getAuthProviderAdapterV02 } from "./lib/domain/auth-workspace-v02/authProvider";
+import { getWorkspaceServiceV02 } from "./lib/domain/auth-workspace-v02/workspaceServiceImpl";
+import {
+  buildAuthorityContextV02,
+  encodeAuthorityContextHeaderV02,
+} from "./lib/domain/auth-workspace-v02/authorityContext";
 
 /**
- * Task 0.2 — PR1: Auth Boundary adapter wiring
- *
- * Constraints:
- * - Public/marketing routes remain open.
- * - No runtime changes unless AUTH_WORKSPACE_V02 is enabled.
+ * Task 0.2 — PR2: Authority Boundary (server-lookup)
  *
  * Internal surface scope (v0.2):
  * - Web: /ceo/**, /radixos/**
  * - API: /api/internal/**
  *
- * PR1 note:
- * - AuthorityContext emission is not implemented yet.
- * - With dev bypass enabled, internal routes can pass the identity step, but
- *   still stop at missing AuthorityContext (403) until PR2.
+ * Flag OFF path keeps current runtime behavior.
  */
 
 function classifyPath(
@@ -59,14 +57,12 @@ function redirectToCeLogin(request: NextRequest): NextResponse {
 }
 
 export async function middleware(request: NextRequest) {
-  // Flag OFF => preserve current behavior.
   if (!FEATURE_FLAGS.authWorkspaceV02) {
     return NextResponse.next();
   }
 
   const kind = classifyPath(request.nextUrl.pathname);
   if (kind === "other") {
-    // Public/marketing routes are not gated.
     return NextResponse.next();
   }
 
@@ -81,19 +77,51 @@ export async function middleware(request: NextRequest) {
     return redirectToCeLogin(request);
   }
 
-  // PR2 will attach/emit AuthorityContext. Until then, deny internal surfaces.
-  if (kind === "internal-api") {
-    return jsonError(403, "Forbidden: AuthorityContext not available (v0.2)");
+  const workspaceService = getWorkspaceServiceV02();
+  let membership = await workspaceService.getActiveMembershipForUser(
+    identity.userId,
+  );
+
+  // Dev bypass path: bootstrap membership when enabled via flags.
+  if (
+    !membership &&
+    FEATURE_FLAGS.authWorkspaceV02DevBypass &&
+    process.env.NODE_ENV !== "production"
+  ) {
+    try {
+      const bootstrapped =
+        await workspaceService.bootstrapDefaultWorkspaceForFirstUser(
+          identity.userId,
+        );
+      membership = bootstrapped.membership;
+    } catch {
+      membership = null;
+    }
   }
 
-  return new NextResponse("Forbidden: AuthorityContext not available (v0.2)", {
-    status: 403,
+  if (!membership) {
+    if (kind === "internal-api") {
+      return jsonError(403, "Forbidden: membership not available (v0.2)");
+    }
+    return new NextResponse("Forbidden: membership not available (v0.2)", {
+      status: 403,
+    });
+  }
+
+  const ctx = buildAuthorityContextV02({ request, identity, membership });
+  const encoded = encodeAuthorityContextHeaderV02(ctx);
+
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set("x-dh-authority-context-v02", encoded);
+
+  return NextResponse.next({
+    request: { headers: requestHeaders },
   });
 }
 
 /**
  * Middleware is limited to internal namespaces only.
- * This keeps public/marketing routes outside the gate.
+ * Public/marketing routes are outside the matcher.
  */
 export const config = {
   matcher: ["/ceo/:path*", "/radixos/:path*", "/api/internal/:path*"],
