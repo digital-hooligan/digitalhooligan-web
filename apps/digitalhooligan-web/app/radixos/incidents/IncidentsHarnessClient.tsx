@@ -58,8 +58,8 @@ export default function IncidentsHarnessClient() {
     setError(null);
     try {
       const [incRes, actRes] = await Promise.all([
-        fetch("/api/incidents", { cache: "no-store" }),
-        fetch("/api/incidents/actions", { cache: "no-store" }),
+        fetch("/api/internal/incidents", { cache: "no-store" }),
+        fetch("/api/internal/incidents/actions", { cache: "no-store" }),
       ]);
 
       const incJson = await incRes.json().catch(() => null);
