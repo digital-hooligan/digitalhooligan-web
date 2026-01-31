@@ -11,11 +11,7 @@ import {
   authorizeInternalRoleV02,
   InternalAuthorizationErrorV02,
 } from "@/lib/server/authorizeInternalRoleV02";
-
-function getOriginFromRequest(request: NextRequest): string {
-  const url = new URL(request.url);
-  return url.origin;
-}
+import { handleIncidentsActionsMapGet } from "@/lib/server/incidents/incidentsActionsMapHandler";
 
 function toAuthzEnvelope(err: unknown): { status: number; body: unknown } {
   if (err instanceof InternalAuthorizationErrorV02) {
@@ -39,38 +35,24 @@ export async function GET(request: NextRequest) {
       allowedRoles: ["ceo", "operator", "founder"],
     });
 
-    const origin = getOriginFromRequest(request);
-
-    const res = await fetch(`${origin}/api/incidents/actions`, {
-      method: "GET",
-      headers: {
-        "content-type": "application/json",
-      },
-      cache: "no-store",
+    const result = await handleIncidentsActionsMapGet({
+      requestUrl: request.url,
     });
-
-    const body = await res.json().catch(() => null);
-
-    if (!res.ok) {
-      return NextResponse.json(
-        { data: null, error: "Upstream error", meta: { status: res.status } },
-        { status: res.status },
-      );
-    }
 
     return NextResponse.json(
       {
-        data: body,
+        data: result.body,
         error: null,
         meta: { workspaceId: ctx.workspaceId, requestId: ctx.requestId },
       },
-      { status: 200 },
+      { status: result.status },
     );
   } catch (err) {
     if (err instanceof InternalAuthorizationErrorV02) {
       const { status, body } = toAuthzEnvelope(err);
       return NextResponse.json(body, { status });
     }
+
     const { body, status } = toInternalApiErrorEnvelope(err);
     return NextResponse.json(body, { status });
   }

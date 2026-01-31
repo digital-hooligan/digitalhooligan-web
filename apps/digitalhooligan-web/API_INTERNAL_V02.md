@@ -33,8 +33,7 @@ Returns the current incidents list.
 
 Notes:
 
-- This endpoint proxies to the legacy `/api/incidents` route during migration.
-- AuthorityContext is validated before proxying.
+- AuthorityContext is validated at the internal boundary.
 
 ---
 
@@ -44,8 +43,7 @@ Returns the incident action state map.
 
 Notes:
 
-- This endpoint proxies to the legacy `/api/incidents/actions` route during migration.
-- AuthorityContext is validated before proxying.
+- AuthorityContext is validated at the internal boundary.
 
 ---
 
