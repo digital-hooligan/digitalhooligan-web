@@ -19,11 +19,10 @@ function nowMs(): number {
 }
 
 /**
- * Shared incident actions handler.
+ * Shared incident action logic.
  *
- * This module centralizes incident action logic so that:
- * - legacy routes keep existing behavior
- * - internal routes apply authorization before calling the same logic
+ * This module centralizes the incident action behavior so multiple routes
+ * can invoke the same implementation without duplicating logic.
  */
 export async function handleIncidentActionGet(args: {
   incidentId: string;
@@ -60,7 +59,7 @@ export async function handleIncidentActionPost(args: {
     return {
       ok: false,
       status: 400,
-      body: { error: 'action value must be either "ack" or "resolve"' },
+      body: { error: 'action value accepts "ack" or "resolve"' },
     };
   }
 
@@ -75,7 +74,6 @@ export async function handleIncidentActionPost(args: {
       ackedBy: next.ackedBy ?? by,
     };
   } else {
-    // resolve includes acknowledgement
     next = {
       ...next,
       resolved: true,
