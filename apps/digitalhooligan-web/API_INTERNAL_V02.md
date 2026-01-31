@@ -1,6 +1,6 @@
 # Internal API Namespace — v0.2
 
-This repo includes a dedicated internal API namespace:
+This repo includes an internal API namespace:
 
 - `/api/internal/**`
 
@@ -19,7 +19,7 @@ Requests to `/api/internal/**`:
 - include an AuthorityContext header:
   - `x-dh-authority-context-v02` (base64url JSON)
 
-## Reference endpoints
+## Endpoints
 
 ### GET /api/internal/whoami
 
@@ -33,13 +33,22 @@ Reads the incident action state.
 
 Updates incident action state.
 
-The internal incidents endpoint checks AuthorityContext and enforces a role allowlist.
+The internal incidents endpoint checks AuthorityContext and applies a role allowlist.
+
+## UI routing policy
+
+For incident action calls, code can select the endpoint using:
+
+- `lib/server/internalApiPath.ts`
+
+When `AUTH_WORKSPACE_V02` is enabled, the internal endpoint path is selected.
+When the flag is disabled, the legacy endpoint path is selected.
 
 ## Local enablement
 
 In `apps/digitalhooligan-web/.env.local`:
 
 ```bash
-AUTH_WORKSPACE_V02=false
+AUTH_WORKSPACE_V02=true
 AUTH_WORKSPACE_V02_DEV_BYPASS=true
 ```
