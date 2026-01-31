@@ -1,6 +1,6 @@
 # Internal API Namespace — v0.2
 
-This repo now includes a dedicated internal API namespace:
+This repo includes a dedicated internal API namespace:
 
 - `/api/internal/**`
 
@@ -8,26 +8,38 @@ This repo now includes a dedicated internal API namespace:
 
 Internal APIs:
 
-- Require AuthorityContext v0.2
-- Are not accessible from public/marketing surfaces
-- Are intended for OpsOS, CEO, and RadixOS surfaces
+- rely on AuthorityContext v0.2
+- are intended for operator/CEO/RadixOS surfaces
 
 ## Enforcement
 
 Requests to `/api/internal/**`:
 
-- Are gated by middleware when `AUTH_WORKSPACE_V02=true`
-- Require a valid AuthorityContext header:
-  - `x-dh-authority-context-v02`
+- are gated by middleware when `AUTH_WORKSPACE_V02=true`
+- include an AuthorityContext header:
+  - `x-dh-authority-context-v02` (base64url JSON)
 
-## Reference endpoint
+## Reference endpoints
 
-- `GET /api/internal/whoami`
+### GET /api/internal/whoami
 
-This endpoint exists to validate:
+Returns AuthorityContext bindings for the current request.
 
-- Identity resolution
-- Workspace + role binding
-- AuthorityContext propagation
+### GET /api/internal/incidents/[id]/actions
 
-It may be removed or replaced in future iterations.
+Reads the incident action state.
+
+### POST /api/internal/incidents/[id]/actions
+
+Updates incident action state.
+
+The internal incidents endpoint checks AuthorityContext and enforces a role allowlist.
+
+## Local enablement
+
+In `apps/digitalhooligan-web/.env.local`:
+
+```bash
+AUTH_WORKSPACE_V02=false
+AUTH_WORKSPACE_V02_DEV_BYPASS=true
+```
