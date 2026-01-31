@@ -12,10 +12,12 @@ import {
  * Internal harness endpoint.
  *
  * Purpose:
- * - Proves AuthorityContext v0.2 propagation end-to-end
- * - Serves as reference for future internal APIs
+ * - Validates end-to-end AuthorityContext v0.2 propagation during development
+ * - Acts as a reference shape for future internal APIs
  *
- * This endpoint is intentionally minimal.
+ * Scope:
+ * - This endpoint is intentionally minimal
+ * - It is not intended for public or long-term external use
  */
 export async function GET(request: NextRequest) {
   try {
