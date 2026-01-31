@@ -37,6 +37,7 @@ export async function GET(request: NextRequest) {
 
     const result = await handleIncidentsActionsMapGet({
       requestUrl: request.url,
+      workspaceId: ctx.workspaceId,
     });
 
     return NextResponse.json(

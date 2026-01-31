@@ -42,7 +42,11 @@ export async function GET(
     });
 
     const { id } = await params;
-    const result = await handleIncidentActionGet({ incidentId: id });
+
+    const result = await handleIncidentActionGet({
+      incidentId: id,
+      workspaceId: ctx.workspaceId,
+    });
 
     return NextResponse.json(
       {
@@ -81,6 +85,7 @@ export async function POST(
       req: request,
       incidentId: id,
       actorLabel: ctx.role.toUpperCase(),
+      workspaceId: ctx.workspaceId,
     });
 
     if (!result.ok) {
