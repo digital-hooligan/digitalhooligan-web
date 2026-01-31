@@ -3,30 +3,25 @@ import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
 import { FEATURE_FLAGS } from "./lib/config/featureFlags";
-import { type InternalApiErrorEnvelope } from "./lib/domain/auth-workspace-v02/types";
+import type { InternalApiErrorEnvelope } from "./lib/domain/auth-workspace-v02/types";
 import { StubAuthProviderAdapterV02 } from "./lib/domain/auth-workspace-v02/authProviderAdapter";
 
 /**
  * PR0 (Task 0.2): Auth + Workspace MVP scaffolding
  *
  * Constraints:
- * - No marketing gating: public routes must remain open.
- * - No behavioral change unless feature flag is enabled.
+ * - Public/marketing routes remain open.
+ * - No runtime changes unless the feature flag is enabled.
  *
- * Internal surface gate (v0.2 target scope):
+ * Internal surface scope (v0.2):
  * - Web: /ceo/**, /radixos/**
  * - API: /api/internal/**
  *
- * Source: Task 0.2 model + AuthorityContext v0.2 requirements.
- * - 401 if not authenticated (or redirect for internal web)
- * - 403 if authenticated but missing/invalid authority (future PRs)
- *
- * PR0 NOTE:
- * - Auth provider adapter is a stub (always unauthenticated), so enabling the flag
- *   will intentionally deny internal surfaces (fail-closed) until PR1/PR2 land.
+ * PR0 note:
+ * - Auth adapter is a stub, so enabling the flag blocks internal surfaces until
+ *   follow-up PRs add a real Auth Boundary + Authority Boundary.
  */
 
-/** Strict internal namespace check — prevents accidental marketing gating. */
 function classifyPath(
   pathname: string,
 ): "internal-api" | "internal-web" | "other" {
@@ -39,13 +34,17 @@ function classifyPath(
   return "other";
 }
 
-function jsonUnauthorized(message: string, requestId?: string): NextResponse {
+function jsonError(
+  status: number,
+  error: string,
+  meta?: Record<string, unknown>,
+): NextResponse {
   const body: InternalApiErrorEnvelope = {
     data: null,
-    error: message,
-    meta: requestId ? { requestId } : {},
+    error,
+    meta: meta ?? {},
   };
-  return NextResponse.json(body, { status: 401 });
+  return NextResponse.json(body, { status });
 }
 
 function redirectToCeLogin(request: NextRequest): NextResponse {
@@ -59,59 +58,40 @@ function redirectToCeLogin(request: NextRequest): NextResponse {
 }
 
 export async function middleware(request: NextRequest) {
-  // Flag OFF => preserve current behavior (legacy CEO gate, no middleware gating).
+  // Flag OFF => preserve current behavior.
   if (!FEATURE_FLAGS.authWorkspaceV02) {
     return NextResponse.next();
   }
 
   const kind = classifyPath(request.nextUrl.pathname);
   if (kind === "other") {
-    // Explicitly do nothing for public/marketing routes.
+    // Public/marketing routes are not gated.
     return NextResponse.next();
   }
 
-  // PR0: Auth Boundary stub (always null). Future: swap to real adapter.
   const identity = await StubAuthProviderAdapterV02.getSessionIdentity(request);
 
   if (!identity) {
     if (kind === "internal-api") {
-      return jsonUnauthorized(
-        "Unauthorized",
-        request.headers.get("x-request-id") ?? undefined,
-      );
+      const requestId = request.headers.get("x-request-id") ?? undefined;
+      return jsonError(401, "Unauthorized", requestId ? { requestId } : {});
     }
-    // internal-web
     return redirectToCeLogin(request);
   }
 
-  /**
-   * PR0: No AuthorityContext is attached yet (Authority Boundary not implemented).
-   * Future PR will:
-   * - lookup membership in authoritative store
-   * - assert workspaceId + membershipId + role
-   * - emit AuthorityContext v0.2 and attach server-side
-   *
-   * Until then, fail-closed for internal surfaces:
-   * - authenticated but no authority => 403
-   */
+  // PR0 does not emit AuthorityContext yet. Deny internal surfaces until PR2.
   if (kind === "internal-api") {
-    const body: InternalApiErrorEnvelope = {
-      data: null,
-      error: "Forbidden: missing AuthorityContext (v0.2)",
-      meta: {},
-    };
-    return NextResponse.json(body, { status: 403 });
+    return jsonError(403, "Forbidden: AuthorityContext not available (v0.2)");
   }
 
-  // internal-web forbidden
-  return new NextResponse("Forbidden: missing AuthorityContext (v0.2)", {
+  return new NextResponse("Forbidden: AuthorityContext not available (v0.2)", {
     status: 403,
   });
 }
 
 /**
- * Limit middleware to internal namespaces only.
- * This is the primary guardrail that prevents marketing gating regressions.
+ * Middleware is limited to internal namespaces only.
+ * This keeps public/marketing routes outside the gate.
  */
 export const config = {
   matcher: ["/ceo/:path*", "/radixos/:path*", "/api/internal/:path*"],

@@ -1,11 +1,10 @@
 // apps/digitalhooligan-web/lib/domain/auth-workspace-v02/types.ts
 
 /**
- * Auth + Workspace Canon v0.2 — shared stable domain types
+ * Auth + Workspace Canon v0.2 — domain types
  *
  * Source: Contract Specs (v0.2)
- * - Domain types are stable and should not drift without a version bump.
- * - No persistence is implemented in PR0.
+ * PR0 scope: types only; no persistence.
  */
 
 export type RoleV02 = "ceo" | "operator" | "founder" | "observer" | "member";
@@ -55,12 +54,11 @@ export interface AuthorityContextV02 {
   identityProofType: "session-cookie" | "jwt" | "opaque-session";
   authorityProofType: "signed-context" | "server-lookup";
   issuer: string;
-  signature?: string; // required when authorityProofType === "signed-context"
+  signature?: string; // used when authorityProofType === "signed-context"
 }
 
 /**
- * Standardized internal API error contract (v0.2).
- * Source: Task 0.2 Model (MVP)
+ * Internal API error envelope (v0.2).
  */
 export interface InternalApiErrorEnvelope {
   data: null;

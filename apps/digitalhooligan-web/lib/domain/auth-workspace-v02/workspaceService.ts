@@ -4,20 +4,21 @@ import type { MembershipV02, WorkspaceV02 } from "./types";
 
 /**
  * Authority Boundary service interface (v0.2).
- * - Membership lookup is the only source of workspaceId + role binding.
- * - PR0: no persistence, so functions either return null or throw NotImplemented.
+ *
+ * PR0 scope:
+ * - Interface + stub only (no persistence).
+ * - Membership lookup is the source of workspaceId + role binding.
  */
 export interface WorkspaceServiceV02 {
   /**
    * Lookup the user's active membership.
-   * MVP operationally assumes 0..1 membership, but the model supports N.
-   * Return null if none is found.
+   * Return null when none is found.
    */
   getActiveMembershipForUser(userId: string): Promise<MembershipV02 | null>;
 
   /**
-   * Future: bootstrap first workspace + first CEO membership.
-   * Explicitly not implemented in PR0 (no persistence yet).
+   * Future: create the first workspace + first membership for a user.
+   * PR0 does not implement this since persistence is out of scope.
    */
   bootstrapDefaultWorkspaceForFirstUser(userId: string): Promise<{
     workspace: WorkspaceV02;
@@ -27,8 +28,8 @@ export interface WorkspaceServiceV02 {
 
 /**
  * PR0 stub service:
- * - Always returns null membership
- * - bootstrap throws
+ * - Membership lookup returns null
+ * - Bootstrap throws (not implemented in PR0)
  */
 export const StubWorkspaceServiceV02: WorkspaceServiceV02 = {
   async getActiveMembershipForUser(_userId) {
