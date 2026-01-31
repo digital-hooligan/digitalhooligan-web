@@ -4,22 +4,23 @@ import { NextResponse } from "next/server";
 
 import { FEATURE_FLAGS } from "./lib/config/featureFlags";
 import type { InternalApiErrorEnvelope } from "./lib/domain/auth-workspace-v02/types";
-import { StubAuthProviderAdapterV02 } from "./lib/domain/auth-workspace-v02/authProviderAdapter";
+import { getAuthProviderAdapterV02 } from "./lib/domain/auth-workspace-v02/authProvider";
 
 /**
- * PR0 (Task 0.2): Auth + Workspace MVP scaffolding
+ * Task 0.2 — PR1: Auth Boundary adapter wiring
  *
  * Constraints:
  * - Public/marketing routes remain open.
- * - No runtime changes unless the feature flag is enabled.
+ * - No runtime changes unless AUTH_WORKSPACE_V02 is enabled.
  *
  * Internal surface scope (v0.2):
  * - Web: /ceo/**, /radixos/**
  * - API: /api/internal/**
  *
- * PR0 note:
- * - Auth adapter is a stub, so enabling the flag blocks internal surfaces until
- *   follow-up PRs add a real Auth Boundary + Authority Boundary.
+ * PR1 note:
+ * - AuthorityContext emission is not implemented yet.
+ * - With dev bypass enabled, internal routes can pass the identity step, but
+ *   still stop at missing AuthorityContext (403) until PR2.
  */
 
 function classifyPath(
@@ -69,7 +70,8 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  const identity = await StubAuthProviderAdapterV02.getSessionIdentity(request);
+  const adapter = getAuthProviderAdapterV02();
+  const identity = await adapter.getSessionIdentity(request);
 
   if (!identity) {
     if (kind === "internal-api") {
@@ -79,7 +81,7 @@ export async function middleware(request: NextRequest) {
     return redirectToCeLogin(request);
   }
 
-  // PR0 does not emit AuthorityContext yet. Deny internal surfaces until PR2.
+  // PR2 will attach/emit AuthorityContext. Until then, deny internal surfaces.
   if (kind === "internal-api") {
     return jsonError(403, "Forbidden: AuthorityContext not available (v0.2)");
   }
