@@ -44,5 +44,5 @@ In `apps/digitalhooligan-web/.env.local`:
 
 ```bash
 AUTH_WORKSPACE_V02=true
-AUTH_WORKSPACE_V02_DEV_BYPASS=false
+AUTH_WORKSPACE_V02_DEV_BYPASS=true
 ```
