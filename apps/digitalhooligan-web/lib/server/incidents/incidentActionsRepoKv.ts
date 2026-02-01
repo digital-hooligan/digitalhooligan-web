@@ -53,7 +53,7 @@ type RedisMget = {
   mget: (keys: string[]) => Promise<unknown[]>;
 };
 
-type KvStats = {
+type KvCounts = {
   getOk: number;
   getFallback: number;
   setOk: number;
@@ -62,7 +62,7 @@ type KvStats = {
   mgetFallback: number;
 };
 
-function makeStats(): KvStats {
+function createCounts(): KvCounts {
   return {
     getOk: 0,
     getFallback: 0,
@@ -78,11 +78,8 @@ export function createIncidentActionsRepoKv(
 ): IncidentActionsRepo {
   const { fallback } = args;
 
-  // Construct lazily so importing the module stays cheap.
   let client: Redis | null = null;
-
-  // Counters exist for operator debugging and do not affect behavior.
-  const stats: KvStats = makeStats();
+  const counts = createCounts();
 
   function getClient(): Redis {
     if (client) return client;
@@ -105,10 +102,10 @@ export function createIncidentActionsRepoKv(
           incidentId: args.incidentId,
         });
         const v = await kv.get(k);
-        stats.getOk += 1;
+        counts.getOk += 1;
         return coerceState(v, args.incidentId);
       } catch {
-        stats.getFallback += 1;
+        counts.getFallback += 1;
         return fallback.get(args);
       }
     },
@@ -134,9 +131,9 @@ export function createIncidentActionsRepoKv(
           incidentId: args.incidentId,
         });
         await kv.set(k, { ...args.state, id: args.incidentId });
-        stats.setOk += 1;
+        counts.setOk += 1;
       } catch {
-        stats.setFallback += 1;
+        counts.setFallback += 1;
         await fallback.set(args);
       }
     },
@@ -159,7 +156,7 @@ export function createIncidentActionsRepoKv(
         );
 
         const values = await kv.mget(keys);
-        stats.mgetOk += 1;
+        counts.mgetOk += 1;
 
         const out: Record<string, IncidentActionState> = {};
         for (let i = 0; i < args.incidentIds.length; i++) {
@@ -168,7 +165,7 @@ export function createIncidentActionsRepoKv(
         }
         return out;
       } catch {
-        stats.mgetFallback += 1;
+        counts.mgetFallback += 1;
         return fallback.getMany(args);
       }
     },
@@ -179,7 +176,7 @@ export function createIncidentActionsRepoKv(
         details: {
           backend: "kv",
           configured: isKvConfigured(),
-          stats: { ...stats },
+          counts: { ...counts },
         },
       };
     },

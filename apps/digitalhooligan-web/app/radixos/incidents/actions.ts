@@ -7,6 +7,7 @@ import type { Incident } from "@/lib/incidents";
 import type { IncidentActionState } from "@/lib/incidentsActionStore";
 import { requireInternalAuthorityV02 } from "@/lib/server/requireInternalAuthorityV02";
 import { getIncidentActionsRepo } from "@/lib/server/incidents/incidentActionsRepo";
+import { getIncidentActionsRepoStatusV01 } from "@/lib/server/incidents/incidentActionsRepo";
 import {
   handleIncidentActionGet,
   handleIncidentActionPost,
@@ -32,6 +33,8 @@ export type IncidentsHarnessDataResult =
         workspaceId: string;
         role: string;
         repoMode: "memory" | "kv";
+        kvConfigured: boolean;
+        reasons: string[];
         trackedCount: number;
       };
     }
@@ -110,6 +113,7 @@ export async function getIncidentsHarnessData(): Promise<IncidentsHarnessDataRes
 
     const repo = getIncidentActionsRepo();
     const repoInfo = await repo.debugInfo();
+    const status = await getIncidentActionsRepoStatusV01();
 
     return {
       ok: true,
@@ -119,6 +123,8 @@ export async function getIncidentsHarnessData(): Promise<IncidentsHarnessDataRes
         workspaceId: ctx.workspaceId,
         role: ctx.role,
         repoMode: repoInfo.mode,
+        kvConfigured: status.kvConfigured,
+        reasons: status.reasons,
         trackedCount: countTrackedStates(states),
       },
     };

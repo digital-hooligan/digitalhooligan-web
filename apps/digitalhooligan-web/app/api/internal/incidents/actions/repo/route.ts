@@ -13,7 +13,7 @@ import {
 } from "@/lib/server/authorizeInternalRoleV02";
 import {
   getIncidentActionsRepo,
-  getIncidentActionsRepoSelectionDebug,
+  getIncidentActionsRepoStatusV01,
 } from "@/lib/server/incidents/incidentActionsRepo";
 
 function toAuthzEnvelope(err: unknown): { status: number; body: unknown } {
@@ -38,18 +38,18 @@ export async function GET(request: NextRequest) {
       allowedRoles: ["ceo", "operator", "founder"],
     });
 
-    const selection = await getIncidentActionsRepoSelectionDebug();
+    const status = await getIncidentActionsRepoStatusV01();
     const repo = getIncidentActionsRepo();
     const repoInfo = await repo.debugInfo();
 
     return NextResponse.json(
       {
         data: {
-          selected: selection.selected,
-          reasons: selection.reasons,
-          runtime: selection.runtime,
-          kvConfigured: selection.kvConfigured,
-          flags: selection.flags,
+          mode: status.mode,
+          kvConfigured: status.kvConfigured,
+          runtime: status.runtime,
+          flags: status.flags,
+          reasons: status.reasons,
           repoInfo,
         },
         error: null,
