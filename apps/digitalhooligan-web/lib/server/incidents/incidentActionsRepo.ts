@@ -45,7 +45,7 @@ function isKvConfigured(): boolean {
   );
 }
 
-type RepoStatusV01 = {
+export type RepoStatusV01 = {
   mode: "memory" | "kv";
   kvConfigured: boolean;
   runtime: "node" | "edge";
@@ -106,8 +106,7 @@ export function getIncidentActionsRepo(): IncidentActionsRepo {
       ? createIncidentActionsRepoKv({ fallback: memory })
       : memory;
 
-  // One-time informational log in server runtime.
-  // This output is diagnostic and contains no secrets.
+  // One-time server diagnostic log. No secrets are emitted.
   try {
     //* eslint-disable-next-line no-console
     console.info("[incident-actions.repo]", {
@@ -125,7 +124,7 @@ export function getIncidentActionsRepo(): IncidentActionsRepo {
 }
 
 export async function getIncidentActionsRepoStatusV01(): Promise<RepoStatusV01> {
-  // check repo is initialized so cachedStatus is stable per process.
+  // Ensure repo is initialized so cachedStatus is stable per process.
   void getIncidentActionsRepo();
   return cachedStatus ?? computeRepoStatusV01();
 }
