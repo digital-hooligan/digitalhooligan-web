@@ -10,13 +10,13 @@ import { getIncidentActionsRepo } from "@/lib/server/incidents/incidentActionsRe
 
 export type IncidentActionsStorageShapeSummary = {
   mode: "memory" | "kv";
+  total: number;
   counts: {
     v1: number;
     legacy: number;
     empty: number;
     invalid: number;
   };
-  total: number;
 };
 
 export type IncidentActionsMigrationResult = {
@@ -56,20 +56,15 @@ export async function summarizeIncidentActionShapes(args: {
   const repo = getIncidentActionsRepo();
   const info = await repo.debugInfo();
 
-  // Default safe response if we cannot inspect stored values.
-  const base: IncidentActionsStorageShapeSummary = {
+  const summary: IncidentActionsStorageShapeSummary = {
     mode: info.mode,
     total: args.incidentIds.length,
     counts: { v1: 0, legacy: 0, empty: 0, invalid: 0 },
   };
 
-  if (info.mode !== "kv") {
-    return base;
-  }
-
-  if (!isKvConfigured()) {
-    return base;
-  }
+  // Only KV mode can be inspected without changing repo contracts.
+  if (info.mode !== "kv") return summary;
+  if (!isKvConfigured()) return summary;
 
   const kv = createClient() as unknown as RedisMget;
   const keys = args.incidentIds.map((incidentId) =>
@@ -80,7 +75,7 @@ export async function summarizeIncidentActionShapes(args: {
   try {
     values = await kv.mget(keys);
   } catch {
-    return base;
+    return summary;
   }
 
   for (let i = 0; i < args.incidentIds.length; i++) {
@@ -93,13 +88,13 @@ export async function summarizeIncidentActionShapes(args: {
       incidentId,
     });
 
-    if (parsed.storedKind === "v1") base.counts.v1 += 1;
-    else if (parsed.storedKind === "legacy") base.counts.legacy += 1;
-    else if (parsed.storedKind === "empty") base.counts.empty += 1;
-    else base.counts.invalid += 1;
+    if (parsed.storedKind === "v1") summary.counts.v1 += 1;
+    else if (parsed.storedKind === "legacy") summary.counts.legacy += 1;
+    else if (parsed.storedKind === "empty") summary.counts.empty += 1;
+    else summary.counts.invalid += 1;
   }
 
-  return base;
+  return summary;
 }
 
 export async function migrateIncidentActionShapesToV1(args: {
@@ -119,19 +114,18 @@ export async function migrateIncidentActionShapesToV1(args: {
     failed: 0,
   };
 
-  // Tooling is internal/flagged; this guard is a final safety check.
+  // Safety: tooling enabled.
   if (!FEATURE_FLAGS.incidentActionsMigrationToolsV01) {
     result.failed = args.incidentIds.length;
     return result;
   }
 
-  // Migration requires schema hardening enabled so repo.set emits v1 envelopes.
+  // Migration requires schema hardening ON so repo.set emits v1 envelopes.
   if (!FEATURE_FLAGS.incidentActionsSchemaHardenV01) {
     result.failed = args.incidentIds.length;
     return result;
   }
 
-  // Only supported for KV mode in v0.1 tooling.
   if (info.mode !== "kv") {
     result.skipped = args.incidentIds.length;
     return result;
@@ -142,7 +136,7 @@ export async function migrateIncidentActionShapesToV1(args: {
     return result;
   }
 
-  // Read stored values directly so we can detect legacy/v1 without mutating.
+  // Inspect storage directly so we only migrate legacy shapes.
   const kv = createClient() as unknown as RedisMget;
   const keys = args.incidentIds.map((incidentId) =>
     keyFor({ workspaceId: args.workspaceId, incidentId }),
@@ -177,7 +171,6 @@ export async function migrateIncidentActionShapesToV1(args: {
     }
 
     try {
-      // repo.set will write v1 envelope when schema hardening is enabled.
       const state: IncidentActionState = parsed.state;
       await repo.set({ workspaceId: args.workspaceId, incidentId, state });
       result.migrated += 1;
