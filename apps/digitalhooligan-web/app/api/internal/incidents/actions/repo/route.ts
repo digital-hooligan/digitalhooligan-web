@@ -11,10 +11,7 @@ import {
   authorizeInternalRoleV02,
   InternalAuthorizationErrorV02,
 } from "@/lib/server/authorizeInternalRoleV02";
-import {
-  getIncidentActionsRepo,
-  getIncidentActionsRepoStatusV01,
-} from "@/lib/server/incidents/incidentActionsRepo";
+import { getIncidentActionsRepoStatusV01 } from "@/lib/server/incidents/incidentActionsRepo";
 
 function toAuthzEnvelope(err: unknown): { status: number; body: unknown } {
   if (err instanceof InternalAuthorizationErrorV02) {
@@ -39,19 +36,10 @@ export async function GET(request: NextRequest) {
     });
 
     const status = await getIncidentActionsRepoStatusV01();
-    const repo = getIncidentActionsRepo();
-    const repoInfo = await repo.debugInfo();
 
     return NextResponse.json(
       {
-        data: {
-          mode: status.mode,
-          kvConfigured: status.kvConfigured,
-          runtime: status.runtime,
-          flags: status.flags,
-          reasons: status.reasons,
-          repoInfo,
-        },
+        data: status,
         error: null,
         meta: { workspaceId: ctx.workspaceId, requestId: ctx.requestId },
       },
