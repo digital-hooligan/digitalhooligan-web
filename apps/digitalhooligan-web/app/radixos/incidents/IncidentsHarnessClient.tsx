@@ -1,10 +1,8 @@
-// apps/digitalhooligan-web/app/radixos/incidents/IncidentsHarnessClient.tsx
-
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useTransition } from "react";
 
-import { postIncidentAction } from "@/lib/client/incidentsActionsClient";
+import { getIncidentsHarnessData, runIncidentAction } from "./actions";
 
 type Incident = {
   id?: string;
@@ -15,7 +13,7 @@ type Incident = {
 };
 
 type IncidentActionState = {
-  id?: string;
+  id: string;
   acked?: boolean;
   ackedAt?: number;
   ackedBy?: string;
@@ -43,6 +41,7 @@ export default function IncidentsHarnessClient() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [isPending, startTransition] = useTransition();
 
   const rows = useMemo(() => {
     return incidents
@@ -57,29 +56,14 @@ export default function IncidentsHarnessClient() {
     setLoading(true);
     setError(null);
     try {
-      const [incRes, actRes] = await Promise.all([
-        fetch("/api/internal/incidents", { cache: "no-store" }),
-        fetch("/api/internal/incidents/actions", { cache: "no-store" }),
-      ]);
+      const res = await getIncidentsHarnessData();
+      if (!res.ok) {
+        setError(res.error);
+        return;
+      }
 
-      const incJson = await incRes.json().catch(() => null);
-      const actJson = await actRes.json().catch(() => null);
-
-      const nextIncidents: Incident[] = Array.isArray(incJson?.incidents)
-        ? incJson.incidents
-        : Array.isArray(incJson)
-          ? incJson
-          : Array.isArray(incJson?.data)
-            ? incJson.data
-            : [];
-
-      const nextStates: Record<string, IncidentActionState> =
-        actJson && typeof actJson === "object"
-          ? (actJson as Record<string, IncidentActionState>)
-          : {};
-
-      setIncidents(nextIncidents);
-      setStates(nextStates);
+      setIncidents(res.incidents);
+      setStates(res.states as Record<string, IncidentActionState>);
     } catch {
       setError("Refresh failed");
     } finally {
@@ -87,28 +71,32 @@ export default function IncidentsHarnessClient() {
     }
   }
 
-  async function runAction(args: {
-    incidentId: string;
-    action: "ack" | "resolve";
-  }) {
-    const { incidentId, action } = args;
-    setBusyId(incidentId);
+  function runAction(args: { incidentId: string; action: "ack" | "resolve" }) {
+    setBusyId(args.incidentId);
     setError(null);
-    try {
-      const result = await postIncidentAction({
-        incidentId,
-        input: { action, by: "RadixOS" },
-      });
 
-      // Attempt to keep state in sync even if caller returns legacy shape.
-      // Then refresh to rehydrate everything from source endpoints.
-      void result;
-      await refresh();
-    } catch {
-      setError("Action failed");
-    } finally {
-      setBusyId(null);
-    }
+    startTransition(() => {
+      void (async () => {
+        try {
+          const res = await runIncidentAction(args);
+          if (!res.ok) {
+            setError(res.error);
+            return;
+          }
+
+          setStates((prev) => ({
+            ...prev,
+            [res.incidentId]: res.state as IncidentActionState,
+          }));
+
+          await refresh();
+        } catch {
+          setError("Action failed");
+        } finally {
+          setBusyId(null);
+        }
+      })();
+    });
   }
 
   useEffect(() => {
@@ -122,7 +110,7 @@ export default function IncidentsHarnessClient() {
         <button
           className="px-3 py-2 rounded-md border"
           onClick={() => void refresh()}
-          disabled={loading}
+          disabled={loading || isPending}
           type="button"
         >
           {loading ? "Refreshing…" : "Refresh"}
@@ -174,9 +162,9 @@ export default function IncidentsHarnessClient() {
                       <button
                         className="px-3 py-2 rounded-md border"
                         onClick={() =>
-                          void runAction({ incidentId: id, action: "ack" })
+                          runAction({ incidentId: id, action: "ack" })
                         }
-                        disabled={isBusy}
+                        disabled={isBusy || isPending}
                         type="button"
                       >
                         Ack
@@ -184,9 +172,9 @@ export default function IncidentsHarnessClient() {
                       <button
                         className="px-3 py-2 rounded-md border"
                         onClick={() =>
-                          void runAction({ incidentId: id, action: "resolve" })
+                          runAction({ incidentId: id, action: "resolve" })
                         }
-                        disabled={isBusy}
+                        disabled={isBusy || isPending}
                         type="button"
                       >
                         Resolve
