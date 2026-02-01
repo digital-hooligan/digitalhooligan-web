@@ -101,12 +101,15 @@ export function getIncidentActionsRepo(): IncidentActionsRepo {
 
   const memory = createIncidentActionsRepoMemory();
 
-  cachedRepo = status.mode === "kv" ? createIncidentActionsRepoKv({ fallback: memory }) : memory;
+  cachedRepo =
+    status.mode === "kv"
+      ? createIncidentActionsRepoKv({ fallback: memory })
+      : memory;
 
   // One-time informational log in server runtime.
   // This output is diagnostic and contains no secrets.
   try {
-    // eslint-disable-next-line no-console
+    //* eslint-disable-next-line no-console
     console.info("[incident-actions.repo]", {
       mode: status.mode,
       runtime: status.runtime,
@@ -122,7 +125,7 @@ export function getIncidentActionsRepo(): IncidentActionsRepo {
 }
 
 export async function getIncidentActionsRepoStatusV01(): Promise<RepoStatusV01> {
-  // Ensure repo is initialized so cachedStatus is stable per process.
+  // check repo is initialized so cachedStatus is stable per process.
   void getIncidentActionsRepo();
   return cachedStatus ?? computeRepoStatusV01();
 }
