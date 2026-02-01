@@ -114,7 +114,7 @@ export async function migrateIncidentActionShapesToV1(args: {
     failed: 0,
   };
 
-  // Safety: tooling should be enabled.
+  // Safety: tooling enabled.
   if (!FEATURE_FLAGS.incidentActionsMigrationToolsV01) {
     result.failed = args.incidentIds.length;
     return result;
