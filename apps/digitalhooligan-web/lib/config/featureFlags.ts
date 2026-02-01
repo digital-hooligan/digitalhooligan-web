@@ -2,7 +2,8 @@
 
 export type FeatureFlagKey =
   | "AUTH_WORKSPACE_V02"
-  | "AUTH_WORKSPACE_V02_DEV_BYPASS";
+  | "AUTH_WORKSPACE_V02_DEV_BYPASS"
+  | "INCIDENT_ACTIONS_PERSIST_FS_V01";
 
 function parseBooleanEnv(value: string | undefined): boolean {
   return value === "true";
@@ -26,6 +27,15 @@ export const FEATURE_FLAGS = Object.freeze({
   authWorkspaceV02DevBypass: parseBooleanEnv(
     process.env.AUTH_WORKSPACE_V02_DEV_BYPASS,
   ),
+
+  /**
+   * Dev-only persistence for incident action state.
+   * When enabled in non-production node runtime, action states can persist
+   * across dev server restarts using a local JSON file under `.data/`.
+   */
+  incidentActionsPersistFsV01: parseBooleanEnv(
+    process.env.INCIDENT_ACTIONS_PERSIST_FS_V01,
+  ),
 });
 
 export const FEATURE_FLAG_KEYS: Readonly<
@@ -33,4 +43,5 @@ export const FEATURE_FLAG_KEYS: Readonly<
 > = Object.freeze({
   AUTH_WORKSPACE_V02: "AUTH_WORKSPACE_V02",
   AUTH_WORKSPACE_V02_DEV_BYPASS: "AUTH_WORKSPACE_V02_DEV_BYPASS",
+  INCIDENT_ACTIONS_PERSIST_FS_V01: "INCIDENT_ACTIONS_PERSIST_FS_V01",
 });

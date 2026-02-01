@@ -1,9 +1,6 @@
 // apps/digitalhooligan-web/lib/server/incidents/incidentsActionsMapHandler.ts
 
-import {
-  getManyActionStates,
-  getManyActionStatesScoped,
-} from "@/lib/incidentsActionStore";
+import { getIncidentActionsRepo } from "@/lib/server/incidents/incidentActionsRepo";
 
 export type IncidentsActionsMapResult = {
   status: number;
@@ -26,9 +23,11 @@ export async function handleIncidentsActionsMapGet(args: {
 }): Promise<IncidentsActionsMapResult> {
   const ids = parseIdsFromUrl(args.requestUrl);
 
-  const states = args.workspaceId
-    ? getManyActionStatesScoped({ workspaceId: args.workspaceId, ids })
-    : getManyActionStates(ids);
+  const repo = getIncidentActionsRepo();
+  const states = await repo.getMany({
+    incidentIds: ids,
+    workspaceId: args.workspaceId,
+  });
 
   return {
     status: 200,

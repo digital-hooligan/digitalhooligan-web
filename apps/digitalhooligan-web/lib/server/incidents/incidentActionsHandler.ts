@@ -1,12 +1,7 @@
 // apps/digitalhooligan-web/lib/server/incidents/incidentActionsHandler.ts
 
-import {
-  getActionState,
-  getActionStateScoped,
-  setActionState,
-  setActionStateScoped,
-  type IncidentActionState,
-} from "@/lib/incidentsActionStore";
+import type { IncidentActionState } from "@/lib/incidentsActionStore";
+import { getIncidentActionsRepo } from "@/lib/server/incidents/incidentActionsRepo";
 
 type JsonResult =
   | { ok: true; status: number; body: unknown }
@@ -20,45 +15,20 @@ function nowMs(): number {
   return Date.now();
 }
 
-function readExisting(args: {
-  incidentId: string;
-  workspaceId?: string;
-}): IncidentActionState {
-  if (args.workspaceId) {
-    return getActionStateScoped({
-      workspaceId: args.workspaceId,
-      id: args.incidentId,
-    });
-  }
-  return getActionState(args.incidentId);
-}
-
-function writeNext(args: {
-  incidentId: string;
-  next: IncidentActionState;
-  workspaceId?: string;
-}): void {
-  if (args.workspaceId) {
-    setActionStateScoped({
-      workspaceId: args.workspaceId,
-      id: args.incidentId,
-      state: args.next,
-    });
-    return;
-  }
-  setActionState(args.incidentId, args.next);
-}
-
 export async function handleIncidentActionGet(args: {
   incidentId: string;
   workspaceId?: string;
 }): Promise<JsonResult> {
-  const { incidentId, workspaceId } = args;
+  const repo = getIncidentActionsRepo();
+  const state = await repo.get({
+    incidentId: args.incidentId,
+    workspaceId: args.workspaceId,
+  });
 
   return {
     ok: true,
     status: 200,
-    body: { incidentId, state: readExisting({ incidentId, workspaceId }) },
+    body: { incidentId: args.incidentId, state },
   };
 }
 
@@ -90,7 +60,9 @@ export async function handleIncidentActionPost(args: {
     };
   }
 
-  const existing = readExisting({ incidentId, workspaceId });
+  const repo = getIncidentActionsRepo();
+  const existing = await repo.get({ incidentId, workspaceId });
+
   let next: IncidentActionState = { ...existing, id: incidentId };
 
   if (action === "ack") {
@@ -112,7 +84,7 @@ export async function handleIncidentActionPost(args: {
     };
   }
 
-  writeNext({ incidentId, next, workspaceId });
+  await repo.set({ incidentId, workspaceId, state: next });
 
   return {
     ok: true,

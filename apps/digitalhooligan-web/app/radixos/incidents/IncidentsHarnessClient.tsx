@@ -2,25 +2,35 @@
 
 import { useEffect, useMemo, useState, useTransition } from "react";
 
-import type { Incident } from "@/lib/incidents";
-import type { IncidentActionState } from "@/lib/incidentsActionStore";
+import { getIncidentsHarnessData, runIncidentAction } from "./actions";
 
-import {
-  getIncidentsActionsDebug,
-  getIncidentsHarnessData,
-  runIncidentAction,
-} from "./actions";
-
-type DebugInfo = {
-  storeInstanceId: string;
-  size: number;
+type Incident = {
+  id?: string;
+  incidentId?: string;
+  title?: string;
+  status?: string;
+  severity?: string;
 };
 
-type IncidentIdLike = { id?: string; incidentId?: string };
+type IncidentActionState = {
+  id: string;
+  acked?: boolean;
+  ackedAt?: number;
+  ackedBy?: string;
+  resolved?: boolean;
+  resolvedAt?: number;
+  resolvedBy?: string;
+};
+
+type HarnessMeta = {
+  workspaceId: string;
+  role: string;
+  repoMode: "memory" | "fs";
+  trackedCount: number;
+};
 
 function getId(incident: Incident): string {
-  const v = incident as unknown as IncidentIdLike;
-  return v.id ?? v.incidentId ?? "";
+  return incident.id ?? incident.incidentId ?? "";
 }
 
 function formatMs(ms?: number): string {
@@ -35,7 +45,7 @@ function formatMs(ms?: number): string {
 export default function IncidentsHarnessClient() {
   const [incidents, setIncidents] = useState<Incident[]>([]);
   const [states, setStates] = useState<Record<string, IncidentActionState>>({});
-  const [debug, setDebug] = useState<DebugInfo | null>(null);
+  const [meta, setMeta] = useState<HarnessMeta | null>(null);
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -56,22 +66,15 @@ export default function IncidentsHarnessClient() {
     setError(null);
 
     try {
-      const [dataRes, dbgRes] = await Promise.all([
-        getIncidentsHarnessData(),
-        getIncidentsActionsDebug(),
-      ]);
-
-      if (!dataRes.ok) {
-        setError(dataRes.error);
+      const res = await getIncidentsHarnessData();
+      if (!res.ok) {
+        setError(res.error);
         return;
       }
 
-      setIncidents(dataRes.incidents);
-      setStates(dataRes.states);
-
-      if (dbgRes.ok) {
-        setDebug(dbgRes.debug);
-      }
+      setIncidents(res.incidents);
+      setStates(res.states as Record<string, IncidentActionState>);
+      setMeta(res.meta);
     } catch {
       setError("Refresh failed");
     } finally {
@@ -94,7 +97,7 @@ export default function IncidentsHarnessClient() {
 
           setStates((prev) => ({
             ...prev,
-            [res.incidentId]: res.state,
+            [res.incidentId]: res.state as IncidentActionState,
           }));
 
           await refresh();
@@ -109,7 +112,7 @@ export default function IncidentsHarnessClient() {
 
   useEffect(() => {
     void refresh();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    //* eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
@@ -124,10 +127,10 @@ export default function IncidentsHarnessClient() {
           {loading ? "Refreshing…" : "Refresh"}
         </button>
 
-        {debug ? (
+        {meta ? (
           <div className="text-xs opacity-80">
-            Store: <span className="font-mono">{debug.storeInstanceId}</span> •
-            Entries: {debug.size}
+            Repo: <span className="font-mono">{meta.repoMode}</span> • Tracked:{" "}
+            {meta.trackedCount}
           </div>
         ) : null}
 
@@ -152,18 +155,11 @@ export default function IncidentsHarnessClient() {
               return (
                 <tr key={id} className="border-b last:border-b-0">
                   <td className="p-2">
-                    <div className="font-medium">
-                      {(incident as unknown as { title?: string }).title ?? id}
-                    </div>
+                    <div className="font-medium">{incident.title ?? id}</div>
                     <div className="opacity-70">{id}</div>
                   </td>
-                  <td className="p-2">
-                    {(incident as unknown as { status?: string }).status ?? ""}
-                  </td>
-                  <td className="p-2">
-                    {(incident as unknown as { severity?: string }).severity ??
-                      ""}
-                  </td>
+                  <td className="p-2">{incident.status ?? ""}</td>
+                  <td className="p-2">{incident.severity ?? ""}</td>
 
                   <td className="p-2">
                     <div>{state?.acked ? "Yes" : "No"}</div>
