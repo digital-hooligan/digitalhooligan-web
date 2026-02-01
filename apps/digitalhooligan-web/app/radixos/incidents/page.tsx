@@ -2,18 +2,14 @@
 
 import { notFound } from "next/navigation";
 
-import { FEATURE_FLAGS } from "@/lib/config/featureFlags";
-import { requireInternalAuthorityV02 } from "@/lib/server/requireInternalAuthorityV02";
+import { isAuthWorkspaceV02Enabled } from "@/lib/config/isAuthWorkspaceV02Enabled";
 import IncidentsHarnessClient from "./IncidentsHarnessClient";
 
 export default async function RadixOsIncidentsHarnessPage() {
-  if (!FEATURE_FLAGS.authWorkspaceV02) {
+  // When the flag is off, this page behaves like it does not exist (404).
+  if (!isAuthWorkspaceV02Enabled()) {
     notFound();
   }
-
-  await requireInternalAuthorityV02({
-    allowedRoles: ["ceo", "operator", "founder"],
-  });
 
   return (
     <main className="p-6 space-y-4">
