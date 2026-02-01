@@ -88,7 +88,7 @@ export function getIncidentActionsRepo(): IncidentActionsRepo {
       ? createIncidentActionsRepoKv({ fallback: memory })
       : memory;
 
-  // One-time selection signal for server logs.
+  // One-time selection notice for server logs.
   try {
     // eslint-disable-next-line no-console
     console.info("[incident-actions.repo]", {
