@@ -1,22 +1,31 @@
 // apps/digitalhooligan-web/lib/server/incidents/incidentActionsRepoFs.ts
 //
 // Legacy dev-only FS implementation retained for backward compatibility.
-// PR19 selects KV for real persistence; this module is not used by the repo selector.
+// Repo selector currently prefers memory/KV.
 //
-// Note: The repo debug mode union is now "memory" | "kv" (PR19), so this module
-// reports mode="memory" to remain type-compatible.
+// When INCIDENT_ACTIONS_SCHEMA_HARDEN_V01 is enabled, this repo writes a v1
+// envelope per incident and tolerates legacy shapes on read.
 
+import { FEATURE_FLAGS } from "@/lib/config/featureFlags";
 import type { IncidentActionState } from "@/lib/incidentsActionStore";
 import type {
   IncidentActionsRepo,
   IncidentActionsRepoDebugInfo,
 } from "@/lib/server/incidents/incidentActionsRepo";
+import {
+  readPersistedIncidentAction,
+  toEnvelopeV1,
+  type IncidentActionsPersistEnvelopeV1,
+} from "@/lib/server/incidents/incidentActionsPersistSchemaV1";
 
 type FsRepoArgs = {
   fallback: IncidentActionsRepo;
 };
 
-type WorkspaceFileShape = Record<string, IncidentActionState>;
+type WorkspaceFileShape = Record<
+  string,
+  IncidentActionState | IncidentActionsPersistEnvelopeV1
+>;
 
 function isRecord(v: unknown): v is Record<string, unknown> {
   return Boolean(v) && typeof v === "object" && !Array.isArray(v);
@@ -48,9 +57,7 @@ async function ensureDir(dir: string): Promise<void> {
   await fs.mkdir(dir, { recursive: true });
 }
 
-async function readWorkspaceFile(
-  filePath: string,
-): Promise<WorkspaceFileShape> {
+async function readWorkspaceFile(filePath: string): Promise<WorkspaceFileShape> {
   const { fs } = await nodeFs();
   try {
     const raw = await fs.readFile(filePath, "utf8");
@@ -98,8 +105,26 @@ export function createIncidentActionsRepoFs(
         const fp = await workspaceFilePath(args.workspaceId);
         const data = await readWorkspaceFile(fp);
         const key = sanitize(args.incidentId);
-        const st = data[key];
-        return st ? { ...st, id: args.incidentId } : { id: args.incidentId };
+
+        const stored = data[key];
+
+        const parsed = readPersistedIncidentAction({
+          stored,
+          workspaceId: args.workspaceId,
+          incidentId: args.incidentId,
+        });
+
+        // Lazy migrate legacy → v1 (flag-gated)
+        if (
+          FEATURE_FLAGS.incidentActionsSchemaHardenV01 &&
+          parsed.storedKind === "legacy" &&
+          parsed.envelope
+        ) {
+          data[key] = parsed.envelope;
+          await writeWorkspaceFileAtomic(fp, data);
+        }
+
+        return parsed.state;
       } catch {
         return fallback.get(args);
       }
@@ -119,7 +144,18 @@ export function createIncidentActionsRepoFs(
         const fp = await workspaceFilePath(args.workspaceId);
         const data = await readWorkspaceFile(fp);
         const key = sanitize(args.incidentId);
-        data[key] = { ...args.state, id: args.incidentId };
+
+        if (FEATURE_FLAGS.incidentActionsSchemaHardenV01) {
+          data[key] = toEnvelopeV1({
+            workspaceId: args.workspaceId,
+            incidentId: args.incidentId,
+            state: args.state,
+          });
+        } else {
+          // Legacy write format
+          data[key] = { ...args.state, id: args.incidentId };
+        }
+
         await writeWorkspaceFileAtomic(fp, data);
       } catch {
         await fallback.set(args);
@@ -139,10 +175,33 @@ export function createIncidentActionsRepoFs(
         const data = await readWorkspaceFile(fp);
 
         const out: Record<string, IncidentActionState> = {};
-        for (const id of args.incidentIds) {
-          const key = sanitize(id);
-          const st = data[key];
-          out[id] = st ? { ...st, id } : { id };
+
+        let mutated = false;
+
+        for (const incidentId of args.incidentIds) {
+          const key = sanitize(incidentId);
+          const stored = data[key];
+
+          const parsed = readPersistedIncidentAction({
+            stored,
+            workspaceId: args.workspaceId,
+            incidentId,
+          });
+
+          out[incidentId] = parsed.state;
+
+          if (
+            FEATURE_FLAGS.incidentActionsSchemaHardenV01 &&
+            parsed.storedKind === "legacy" &&
+            parsed.envelope
+          ) {
+            data[key] = parsed.envelope;
+            mutated = true;
+          }
+        }
+
+        if (mutated) {
+          await writeWorkspaceFileAtomic(fp, data);
         }
 
         return out;
@@ -156,7 +215,11 @@ export function createIncidentActionsRepoFs(
         const baseDir = await getBaseDir();
         return {
           mode: "memory",
-          details: { backend: "fs-legacy", baseDir },
+          details: {
+            backend: "fs-legacy",
+            baseDir,
+            schemaHardenEnabled: FEATURE_FLAGS.incidentActionsSchemaHardenV01,
+          },
         };
       } catch {
         return fallback.debugInfo();
