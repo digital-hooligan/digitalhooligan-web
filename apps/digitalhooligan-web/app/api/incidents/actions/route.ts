@@ -12,9 +12,10 @@ export async function GET(req: Request) {
 
   const headers: Record<string, string> = {};
 
-  // Observability only: when v0.2 is enabled, signal that this is a legacy route.
+  // Observability only: annotate responses that flow through
+  // the legacy incidents actions route when v0.2 is enabled.
   if (isAuthWorkspaceV02Enabled()) {
-    headers["x-dh-deprecation"] = "legacy-incidents-route";
+    headers["x-dh-route-status"] = "legacy";
   }
 
   return NextResponse.json(
