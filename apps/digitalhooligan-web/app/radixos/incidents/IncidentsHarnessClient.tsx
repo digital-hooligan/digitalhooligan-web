@@ -26,6 +26,8 @@ type HarnessMeta = {
   workspaceId: string;
   role: string;
   repoMode: "memory" | "kv";
+  kvConfigured: boolean;
+  reasons: string[];
   trackedCount: number;
 };
 
@@ -112,7 +114,7 @@ export default function IncidentsHarnessClient() {
 
   useEffect(() => {
     void refresh();
-    //* eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
@@ -129,8 +131,15 @@ export default function IncidentsHarnessClient() {
 
         {meta ? (
           <div className="text-xs opacity-80">
-            Repo: <span className="font-mono">{meta.repoMode}</span> • Tracked:{" "}
-            {meta.trackedCount}
+            Repo: <span className="font-mono">{meta.repoMode}</span> • KV env:{" "}
+            {meta.kvConfigured ? "on" : "off"} • Tracked: {meta.trackedCount}
+            {meta.reasons?.length ? (
+              <>
+                {" "}
+                • Reason:{" "}
+                <span className="font-mono">{meta.reasons.join(",")}</span>
+              </>
+            ) : null}
           </div>
         ) : null}
 

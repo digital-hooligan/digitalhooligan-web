@@ -45,62 +45,77 @@ function isKvConfigured(): boolean {
   );
 }
 
-type RepoSelection = {
-  selected: "memory" | "kv";
+type RepoStatusV01 = {
+  mode: "memory" | "kv";
+  kvConfigured: boolean;
+  runtime: "node" | "edge";
+  flags: {
+    persistKvV01: boolean;
+    schemaHardenV01: boolean;
+    migrationToolsV01: boolean;
+  };
   reasons: string[];
 };
 
-function selectRepo(): RepoSelection {
+function computeRepoStatusV01(): RepoStatusV01 {
   const reasons: string[] = [];
 
-  if (!FEATURE_FLAGS.incidentActionsPersistKvV01) reasons.push("flag_off");
-  if (!isNodeRuntimeAvailable()) reasons.push("edge_runtime");
-  if (!isKvConfigured()) reasons.push("kv_env_missing");
+  const persistKvV01 = FEATURE_FLAGS.incidentActionsPersistKvV01 === true;
+  const schemaHardenV01 = FEATURE_FLAGS.incidentActionsSchemaHardenV01 === true;
+  const migrationToolsV01 =
+    FEATURE_FLAGS.incidentActionsMigrationToolsV01 === true;
 
-  const selected =
-    reasons.length === 0 && FEATURE_FLAGS.incidentActionsPersistKvV01
-      ? "kv"
-      : "memory";
+  const kvConfigured = isKvConfigured();
+  const runtime = runtimeLabel();
 
-  if (selected === "kv") reasons.unshift("kv_selected");
-  else reasons.unshift("memory_selected");
+  if (!persistKvV01) reasons.push("flag_off");
+  if (runtime !== "node") reasons.push("edge_runtime");
+  if (!kvConfigured) reasons.push("kv_env_missing");
 
-  return { selected, reasons };
+  const mode =
+    persistKvV01 && runtime === "node" && kvConfigured ? "kv" : "memory";
+
+  reasons.unshift(mode === "kv" ? "kv_selected" : "memory_selected");
+
+  return {
+    mode,
+    kvConfigured,
+    runtime,
+    flags: { persistKvV01, schemaHardenV01, migrationToolsV01 },
+    reasons,
+  };
 }
 
 let cachedRepo: IncidentActionsRepo | undefined;
-let cachedSelection: RepoSelection | undefined;
+let cachedStatus: RepoStatusV01 | undefined;
 
 /**
  * Central selector for the incident actions repository.
- * Default path is memory-backed. KV-backed persistence is flag-gated.
+ * Default is memory-backed. KV-backed persistence is flag-gated.
  */
 export function getIncidentActionsRepo(): IncidentActionsRepo {
   if (cachedRepo) return cachedRepo;
 
-  const memory = createIncidentActionsRepoMemory();
-  const selection = selectRepo();
+  const status = computeRepoStatusV01();
+  cachedStatus = status;
 
-  cachedSelection = selection;
+  const memory = createIncidentActionsRepoMemory();
 
   cachedRepo =
-    selection.selected === "kv"
+    status.mode === "kv"
       ? createIncidentActionsRepoKv({ fallback: memory })
       : memory;
 
-  // One-time selection notice for server logs.
+  // One-time informational log in server runtime.
+  // This output is diagnostic and contains no secrets.
   try {
-    // eslint-disable-next-line no-console
+    //* eslint-disable-next-line no-console
     console.info("[incident-actions.repo]", {
-      selected: selection.selected,
-      reasons: selection.reasons,
-      runtime: runtimeLabel(),
-      kvConfigured: isKvConfigured(),
-      flags: {
-        persistKvV01: FEATURE_FLAGS.incidentActionsPersistKvV01,
-        schemaHardenV01: FEATURE_FLAGS.incidentActionsSchemaHardenV01,
-        migrationToolsV01: FEATURE_FLAGS.incidentActionsMigrationToolsV01,
-      },
+      mode: status.mode,
+      runtime: status.runtime,
+      kvConfigured: status.kvConfigured,
+      flags: status.flags,
+      reasons: status.reasons,
     });
   } catch {
     // ignore
@@ -109,31 +124,8 @@ export function getIncidentActionsRepo(): IncidentActionsRepo {
   return cachedRepo;
 }
 
-export async function getIncidentActionsRepoSelectionDebug(): Promise<{
-  selected: "memory" | "kv";
-  reasons: string[];
-  runtime: "node" | "edge";
-  kvConfigured: boolean;
-  flags: {
-    persistKvV01: boolean;
-    schemaHardenV01: boolean;
-    migrationToolsV01: boolean;
-  };
-}> {
-  // Force initialization so selection + repo exist.
+export async function getIncidentActionsRepoStatusV01(): Promise<RepoStatusV01> {
+  // check repo is initialized so cachedStatus is stable per process.
   void getIncidentActionsRepo();
-
-  const selection = cachedSelection ?? selectRepo();
-
-  return {
-    selected: selection.selected,
-    reasons: selection.reasons,
-    runtime: runtimeLabel(),
-    kvConfigured: isKvConfigured(),
-    flags: {
-      persistKvV01: FEATURE_FLAGS.incidentActionsPersistKvV01,
-      schemaHardenV01: FEATURE_FLAGS.incidentActionsSchemaHardenV01,
-      migrationToolsV01: FEATURE_FLAGS.incidentActionsMigrationToolsV01,
-    },
-  };
+  return cachedStatus ?? computeRepoStatusV01();
 }
