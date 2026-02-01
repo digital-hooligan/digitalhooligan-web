@@ -4,7 +4,8 @@ export type FeatureFlagKey =
   | "AUTH_WORKSPACE_V02"
   | "AUTH_WORKSPACE_V02_DEV_BYPASS"
   | "INCIDENT_ACTIONS_PERSIST_FS_V01"
-  | "INCIDENT_ACTIONS_PERSIST_KV_V01";
+  | "INCIDENT_ACTIONS_PERSIST_KV_V01"
+  | "INCIDENT_ACTIONS_SCHEMA_HARDEN_V01";
 
 function parseBooleanEnv(value: string | undefined): boolean {
   return value === "true";
@@ -33,6 +34,16 @@ export const FEATURE_FLAGS = Object.freeze({
   incidentActionsPersistKvV01: parseBooleanEnv(
     process.env.INCIDENT_ACTIONS_PERSIST_KV_V01,
   ),
+
+  /**
+   * When enabled, incident action persistence writes a v1 envelope
+   * and tolerates legacy shapes via a migration shim on read.
+   *
+   * Default OFF.
+   */
+  incidentActionsSchemaHardenV01: parseBooleanEnv(
+    process.env.INCIDENT_ACTIONS_SCHEMA_HARDEN_V01,
+  ),
 });
 
 export const FEATURE_FLAG_KEYS: Readonly<
@@ -42,4 +53,5 @@ export const FEATURE_FLAG_KEYS: Readonly<
   AUTH_WORKSPACE_V02_DEV_BYPASS: "AUTH_WORKSPACE_V02_DEV_BYPASS",
   INCIDENT_ACTIONS_PERSIST_FS_V01: "INCIDENT_ACTIONS_PERSIST_FS_V01",
   INCIDENT_ACTIONS_PERSIST_KV_V01: "INCIDENT_ACTIONS_PERSIST_KV_V01",
+  INCIDENT_ACTIONS_SCHEMA_HARDEN_V01: "INCIDENT_ACTIONS_SCHEMA_HARDEN_V01",
 });
