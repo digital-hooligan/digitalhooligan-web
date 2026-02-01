@@ -1,0 +1,157 @@
+// apps/digitalhooligan-web/lib/server/incidents/incidentActionsRepoFs.ts
+
+import type { IncidentActionState } from "@/lib/incidentsActionStore";
+import type {
+  IncidentActionsRepo,
+  IncidentActionsRepoDebugInfo,
+} from "@/lib/server/incidents/incidentActionsRepo";
+
+type FsRepoArgs = {
+  fallback: IncidentActionsRepo;
+};
+
+type WorkspaceFileShape = Record<string, IncidentActionState>;
+
+function isRecord(v: unknown): v is Record<string, unknown> {
+  return Boolean(v) && typeof v === "object" && !Array.isArray(v);
+}
+
+function sanitize(raw: string): string {
+  return raw.replace(/[^a-zA-Z0-9._-]/g, "_");
+}
+
+async function nodeFs() {
+  const fs = await import("node:fs/promises");
+  const path = await import("node:path");
+  return { fs, path };
+}
+
+async function getBaseDir(): Promise<string> {
+  const { path } = await nodeFs();
+  return path.join(process.cwd(), ".data", "incidents-actions-v01");
+}
+
+async function workspaceFilePath(workspaceId: string): Promise<string> {
+  const { path } = await nodeFs();
+  const base = await getBaseDir();
+  return path.join(base, `${sanitize(workspaceId)}.json`);
+}
+
+async function ensureDir(dir: string): Promise<void> {
+  const { fs } = await nodeFs();
+  await fs.mkdir(dir, { recursive: true });
+}
+
+async function readWorkspaceFile(
+  filePath: string,
+): Promise<WorkspaceFileShape> {
+  const { fs } = await nodeFs();
+  try {
+    const raw = await fs.readFile(filePath, "utf8");
+    const parsed: unknown = JSON.parse(raw);
+    if (!isRecord(parsed)) return {};
+    return parsed as WorkspaceFileShape;
+  } catch (err: unknown) {
+    const code = (err as { code?: string })?.code;
+    if (code === "ENOENT") return {};
+    return {};
+  }
+}
+
+async function writeWorkspaceFileAtomic(
+  filePath: string,
+  data: WorkspaceFileShape,
+): Promise<void> {
+  const { fs, path } = await nodeFs();
+  const dir = path.dirname(filePath);
+
+  await ensureDir(dir);
+
+  const tmp = `${filePath}.tmp`;
+  const json = JSON.stringify(data, null, 2);
+
+  await fs.writeFile(tmp, json, "utf8");
+  await fs.rename(tmp, filePath);
+}
+
+export function createIncidentActionsRepoFs(
+  args: FsRepoArgs,
+): IncidentActionsRepo {
+  const { fallback } = args;
+
+  return {
+    async get(args: {
+      incidentId: string;
+      workspaceId?: string;
+    }): Promise<IncidentActionState> {
+      if (!args.workspaceId) {
+        return fallback.get(args);
+      }
+
+      try {
+        const fp = await workspaceFilePath(args.workspaceId);
+        const data = await readWorkspaceFile(fp);
+        const key = sanitize(args.incidentId);
+        const st = data[key];
+        return st ? { ...st, id: args.incidentId } : { id: args.incidentId };
+      } catch {
+        return fallback.get(args);
+      }
+    },
+
+    async set(args: {
+      incidentId: string;
+      workspaceId?: string;
+      state: IncidentActionState;
+    }): Promise<void> {
+      if (!args.workspaceId) {
+        await fallback.set(args);
+        return;
+      }
+
+      try {
+        const fp = await workspaceFilePath(args.workspaceId);
+        const data = await readWorkspaceFile(fp);
+        const key = sanitize(args.incidentId);
+        data[key] = { ...args.state, id: args.incidentId };
+        await writeWorkspaceFileAtomic(fp, data);
+      } catch {
+        await fallback.set(args);
+      }
+    },
+
+    async getMany(args: {
+      incidentIds: string[];
+      workspaceId?: string;
+    }): Promise<Record<string, IncidentActionState>> {
+      if (!args.workspaceId) {
+        return fallback.getMany(args);
+      }
+
+      try {
+        const fp = await workspaceFilePath(args.workspaceId);
+        const data = await readWorkspaceFile(fp);
+
+        const out: Record<string, IncidentActionState> = {};
+        for (const id of args.incidentIds) {
+          const key = sanitize(id);
+          const st = data[key];
+          out[id] = st ? { ...st, id } : { id };
+        }
+
+        return out;
+      } catch {
+        return fallback.getMany(args);
+      }
+    },
+
+    async debugInfo(): Promise<IncidentActionsRepoDebugInfo> {
+      try {
+        const baseDir = await getBaseDir();
+        return { mode: "fs", details: { baseDir } };
+      } catch {
+        return fallback.debugInfo();
+      }
+    },
+  };
+}

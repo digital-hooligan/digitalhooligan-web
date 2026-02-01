@@ -2,13 +2,11 @@
 
 import { notFound } from "next/navigation";
 
-import { isAuthWorkspaceV02Enabled } from "@/lib/config/isAuthWorkspaceV02Enabled";
-import {
-  getIncidentsActionStoreDebugInfo,
-  type IncidentActionState,
-} from "@/lib/incidentsActionStore";
+import { FEATURE_FLAGS } from "@/lib/config/featureFlags";
 import type { Incident } from "@/lib/incidents";
+import type { IncidentActionState } from "@/lib/incidentsActionStore";
 import { requireInternalAuthorityV02 } from "@/lib/server/requireInternalAuthorityV02";
+import { getIncidentActionsRepo } from "@/lib/server/incidents/incidentActionsRepo";
 import {
   handleIncidentActionGet,
   handleIncidentActionPost,
@@ -16,11 +14,28 @@ import {
 import { handleIncidentsActionsMapGet } from "@/lib/server/incidents/incidentsActionsMapHandler";
 import { handleIncidentsListGet } from "@/lib/server/incidents/incidentsListHandler";
 
-import type {
-  IncidentActionServerResult,
-  IncidentsActionsDebugResult,
-  IncidentsHarnessDataResult,
-} from "./harnessTypes";
+export type IncidentActionServerResult =
+  | {
+      ok: true;
+      incidentId: string;
+      state: IncidentActionState;
+      meta: { workspaceId: string; role: string };
+    }
+  | { ok: false; error: string };
+
+export type IncidentsHarnessDataResult =
+  | {
+      ok: true;
+      incidents: Incident[];
+      states: Record<string, IncidentActionState>;
+      meta: {
+        workspaceId: string;
+        role: string;
+        repoMode: "memory" | "fs";
+        trackedCount: number;
+      };
+    }
+  | { ok: false; error: string };
 
 type IncidentLike = { id?: string; incidentId?: string };
 
@@ -59,30 +74,21 @@ function readStateFromIncidentGetBody(body: unknown): IncidentActionState {
   return isRecord(state) ? (state as IncidentActionState) : { id: "" };
 }
 
+function countTrackedStates(
+  states: Record<string, IncidentActionState>,
+): number {
+  return Object.values(states).filter((st) => Boolean(st.acked || st.resolved))
+    .length;
+}
+
 async function requireInternalCtx() {
-  if (!isAuthWorkspaceV02Enabled()) {
+  if (!FEATURE_FLAGS.authWorkspaceV02) {
     notFound();
   }
 
   return await requireInternalAuthorityV02({
     allowedRoles: ["ceo", "operator", "founder"],
   });
-}
-
-export async function getIncidentsActionsDebug(): Promise<IncidentsActionsDebugResult> {
-  try {
-    const ctx = await requireInternalCtx();
-
-    const info = getIncidentsActionStoreDebugInfo({ sampleLimit: 0 });
-
-    return {
-      ok: true,
-      debug: { storeInstanceId: info.storeInstanceId, size: info.size },
-      meta: { workspaceId: ctx.workspaceId, role: ctx.role },
-    };
-  } catch {
-    return { ok: false, error: "Debug read failed" };
-  }
 }
 
 export async function getIncidentsHarnessData(): Promise<IncidentsHarnessDataResult> {
@@ -102,11 +108,19 @@ export async function getIncidentsHarnessData(): Promise<IncidentsHarnessDataRes
 
     const states = readStatesFromActionsBody(actions.body);
 
+    const repo = getIncidentActionsRepo();
+    const repoInfo = await repo.debugInfo();
+
     return {
       ok: true,
       incidents,
       states,
-      meta: { workspaceId: ctx.workspaceId, role: ctx.role },
+      meta: {
+        workspaceId: ctx.workspaceId,
+        role: ctx.role,
+        repoMode: repoInfo.mode,
+        trackedCount: countTrackedStates(states),
+      },
     };
   } catch {
     return { ok: false, error: "Data load failed" };
