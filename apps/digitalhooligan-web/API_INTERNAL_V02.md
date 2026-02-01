@@ -1,10 +1,8 @@
-# Internal API Namespace — v0.2
+# Internal API Namespace (v0.2)
 
 This repo includes an internal API namespace:
 
 - `/api/internal/**`
-
-## Purpose
 
 Internal APIs:
 
@@ -15,9 +13,14 @@ Internal APIs:
 
 Requests to `/api/internal/**`:
 
-- are gated by middleware when `AUTH_WORKSPACE_V02=true`
-- include an AuthorityContext header:
-  - `x-dh-authority-context-v02` (base64url JSON)
+- require AuthorityContext v0.2 via `x-dh-authority-context-v02`
+- apply role allowlists per route
+
+### Header
+
+- `x-dh-authority-context-v02` (base64url JSON)
+
+---
 
 ## Endpoints
 
@@ -33,7 +36,8 @@ Returns the current incidents list.
 
 Notes:
 
-- AuthorityContext is validated at the internal boundary.
+- This endpoint proxies to the legacy `/api/incidents` route during migration.
+- AuthorityContext is validated before proxying.
 
 ---
 
@@ -43,7 +47,8 @@ Returns the incident action state map.
 
 Notes:
 
-- AuthorityContext is validated at the internal boundary.
+- This endpoint proxies to the legacy `/api/incidents/actions` route during migration.
+- AuthorityContext is validated before proxying.
 
 ---
 
@@ -62,6 +67,24 @@ Notes:
 - AuthorityContext is validated.
 - A role allowlist is applied at the internal boundary.
 
+---
+
+## Contract Stability (v0.2)
+
+The following endpoints are treated as contract-stable for v0.2:
+
+- GET `/api/internal/incidents`
+- GET `/api/internal/incidents/actions`
+- GET `/api/internal/incidents/[id]/actions`
+- POST `/api/internal/incidents/[id]/actions`
+
+Changes require:
+
+- a new minor version (e.g. v0.3), or
+- an explicit feature flag that gates the change
+
+---
+
 ## UI routing policy
 
 Incident action calls can select an endpoint path using:
@@ -73,7 +96,7 @@ Behavior:
 - When `AUTH_WORKSPACE_V02` is enabled, the internal endpoint path is selected.
 - When the flag is disabled, the legacy endpoint path is selected.
 
-This routing policy supports migration while keeping the legacy route available.
+This routing policy allows internal surfaces to migrate without changing legacy behavior.
 
 ## Local enablement
 

@@ -2,7 +2,7 @@
 
 import { notFound } from "next/navigation";
 
-import { FEATURE_FLAGS } from "@/lib/config/featureFlags";
+import { isAuthWorkspaceV02Enabled } from "@/lib/config/isAuthWorkspaceV02Enabled";
 import {
   getIncidentsActionStoreDebugInfo,
   type IncidentActionState,
@@ -60,7 +60,7 @@ function readStateFromIncidentGetBody(body: unknown): IncidentActionState {
 }
 
 async function requireInternalCtx() {
-  if (!FEATURE_FLAGS.authWorkspaceV02) {
+  if (!isAuthWorkspaceV02Enabled()) {
     notFound();
   }
 
