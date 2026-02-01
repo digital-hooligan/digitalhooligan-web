@@ -124,7 +124,7 @@ export function getIncidentActionsRepo(): IncidentActionsRepo {
 }
 
 export async function getIncidentActionsRepoStatusV01(): Promise<RepoStatusV01> {
-  // Ensure repo is initialized so cachedStatus is stable per process.
+  // check repo is initialized so cachedStatus is set per process.
   void getIncidentActionsRepo();
   return cachedStatus ?? computeRepoStatusV01();
 }
