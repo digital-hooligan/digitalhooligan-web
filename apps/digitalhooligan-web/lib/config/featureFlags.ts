@@ -37,8 +37,8 @@ export const FEATURE_FLAGS = Object.freeze({
   ),
 
   /**
-   * When enabled, incident action persistence writes a v1 envelope
-   * and tolerates legacy shapes via a migration shim on read.
+   * When enabled, incident action persistence writes a v1 envelope and
+   * reads tolerate legacy shapes via a migration shim.
    *
    * Default OFF.
    */
