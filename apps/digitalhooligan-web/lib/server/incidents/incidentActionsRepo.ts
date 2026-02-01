@@ -2,11 +2,11 @@
 
 import { FEATURE_FLAGS } from "@/lib/config/featureFlags";
 import type { IncidentActionState } from "@/lib/incidentsActionStore";
-import { createIncidentActionsRepoFs } from "@/lib/server/incidents/incidentActionsRepoFs";
+import { createIncidentActionsRepoKv } from "@/lib/server/incidents/incidentActionsRepoKv";
 import { createIncidentActionsRepoMemory } from "@/lib/server/incidents/incidentActionsRepoMemory";
 
 export type IncidentActionsRepoDebugInfo = {
-  mode: "memory" | "fs";
+  mode: "memory" | "kv";
   details: Record<string, unknown>;
 };
 
@@ -35,28 +35,30 @@ function isNodeRuntimeAvailable(): boolean {
   return runtime !== "edge";
 }
 
-function isDevMode(): boolean {
-  return process.env.NODE_ENV !== "production";
+function isKvConfigured(): boolean {
+  return Boolean(
+    process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN,
+  );
 }
 
 let cachedRepo: IncidentActionsRepo | undefined;
 
 /**
  * Central selector for the incident actions repository.
- * Default path is memory-backed. FS-backed persistence is dev-only and flag-gated.
+ * Default path is memory-backed. KV-backed persistence is flag-gated.
  */
 export function getIncidentActionsRepo(): IncidentActionsRepo {
   if (cachedRepo) return cachedRepo;
 
   const memory = createIncidentActionsRepoMemory();
 
-  const useFs =
-    FEATURE_FLAGS.incidentActionsPersistFsV01 === true &&
-    isDevMode() &&
-    isNodeRuntimeAvailable();
+  const useKv =
+    FEATURE_FLAGS.incidentActionsPersistKvV01 === true &&
+    isNodeRuntimeAvailable() &&
+    isKvConfigured();
 
-  cachedRepo = useFs
-    ? createIncidentActionsRepoFs({ fallback: memory })
+  cachedRepo = useKv
+    ? createIncidentActionsRepoKv({ fallback: memory })
     : memory;
 
   return cachedRepo;

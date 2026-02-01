@@ -31,7 +31,7 @@ export type IncidentsHarnessDataResult =
       meta: {
         workspaceId: string;
         role: string;
-        repoMode: "memory" | "fs";
+        repoMode: "memory" | "kv";
         trackedCount: number;
       };
     }

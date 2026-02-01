@@ -1,4 +1,10 @@
 // apps/digitalhooligan-web/lib/server/incidents/incidentActionsRepoFs.ts
+//
+// Legacy dev-only FS implementation retained for backward compatibility.
+// PR19 selects KV for real persistence; this module is not used by the repo selector.
+//
+// Note: The repo debug mode union is now "memory" | "kv" (PR19), so this module
+// reports mode="memory" to remain type-compatible.
 
 import type { IncidentActionState } from "@/lib/incidentsActionStore";
 import type {
@@ -148,7 +154,10 @@ export function createIncidentActionsRepoFs(
     async debugInfo(): Promise<IncidentActionsRepoDebugInfo> {
       try {
         const baseDir = await getBaseDir();
-        return { mode: "fs", details: { baseDir } };
+        return {
+          mode: "memory",
+          details: { backend: "fs-legacy", baseDir },
+        };
       } catch {
         return fallback.debugInfo();
       }
