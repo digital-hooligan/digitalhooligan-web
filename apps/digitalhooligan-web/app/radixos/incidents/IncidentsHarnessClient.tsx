@@ -25,7 +25,7 @@ type IncidentActionState = {
 type HarnessMeta = {
   workspaceId: string;
   role: string;
-  repoMode: "memory" | "fs";
+  repoMode: "memory" | "kv";
   trackedCount: number;
 };
 
@@ -112,7 +112,7 @@ export default function IncidentsHarnessClient() {
 
   useEffect(() => {
     void refresh();
-    //* eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
