@@ -2,37 +2,25 @@
 
 import { useEffect, useMemo, useState, useTransition } from "react";
 
+import type { Incident } from "@/lib/incidents";
+import type { IncidentActionState } from "@/lib/incidentsActionStore";
+
 import {
   getIncidentsActionsDebug,
   getIncidentsHarnessData,
   runIncidentAction,
 } from "./actions";
 
-type Incident = {
-  id?: string;
-  incidentId?: string;
-  title?: string;
-  status?: string;
-  severity?: string;
-};
-
-type IncidentActionState = {
-  id: string;
-  acked?: boolean;
-  ackedAt?: number;
-  ackedBy?: string;
-  resolved?: boolean;
-  resolvedAt?: number;
-  resolvedBy?: string;
-};
-
 type DebugInfo = {
   storeInstanceId: string;
   size: number;
 };
 
+type IncidentIdLike = { id?: string; incidentId?: string };
+
 function getId(incident: Incident): string {
-  return incident.id ?? incident.incidentId ?? "";
+  const v = incident as unknown as IncidentIdLike;
+  return v.id ?? v.incidentId ?? "";
 }
 
 function formatMs(ms?: number): string {
@@ -79,7 +67,7 @@ export default function IncidentsHarnessClient() {
       }
 
       setIncidents(dataRes.incidents);
-      setStates(dataRes.states as Record<string, IncidentActionState>);
+      setStates(dataRes.states);
 
       if (dbgRes.ok) {
         setDebug(dbgRes.debug);
@@ -106,7 +94,7 @@ export default function IncidentsHarnessClient() {
 
           setStates((prev) => ({
             ...prev,
-            [res.incidentId]: res.state as IncidentActionState,
+            [res.incidentId]: res.state,
           }));
 
           await refresh();
@@ -164,11 +152,18 @@ export default function IncidentsHarnessClient() {
               return (
                 <tr key={id} className="border-b last:border-b-0">
                   <td className="p-2">
-                    <div className="font-medium">{incident.title ?? id}</div>
+                    <div className="font-medium">
+                      {(incident as unknown as { title?: string }).title ?? id}
+                    </div>
                     <div className="opacity-70">{id}</div>
                   </td>
-                  <td className="p-2">{incident.status ?? ""}</td>
-                  <td className="p-2">{incident.severity ?? ""}</td>
+                  <td className="p-2">
+                    {(incident as unknown as { status?: string }).status ?? ""}
+                  </td>
+                  <td className="p-2">
+                    {(incident as unknown as { severity?: string }).severity ??
+                      ""}
+                  </td>
 
                   <td className="p-2">
                     <div>{state?.acked ? "Yes" : "No"}</div>

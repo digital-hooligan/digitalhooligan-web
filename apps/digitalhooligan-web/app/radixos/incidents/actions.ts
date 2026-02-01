@@ -16,31 +16,11 @@ import {
 import { handleIncidentsActionsMapGet } from "@/lib/server/incidents/incidentsActionsMapHandler";
 import { handleIncidentsListGet } from "@/lib/server/incidents/incidentsListHandler";
 
-export type IncidentActionServerResult =
-  | {
-      ok: true;
-      incidentId: string;
-      state: IncidentActionState;
-      meta: { workspaceId: string; role: string };
-    }
-  | { ok: false; error: string };
-
-export type IncidentsHarnessDataResult =
-  | {
-      ok: true;
-      incidents: Incident[];
-      states: Record<string, IncidentActionState>;
-      meta: { workspaceId: string; role: string };
-    }
-  | { ok: false; error: string };
-
-export type IncidentsActionsDebugResult =
-  | {
-      ok: true;
-      debug: { storeInstanceId: string; size: number };
-      meta: { workspaceId: string; role: string };
-    }
-  | { ok: false; error: string };
+import type {
+  IncidentActionServerResult,
+  IncidentsActionsDebugResult,
+  IncidentsHarnessDataResult,
+} from "./harnessTypes";
 
 type IncidentLike = { id?: string; incidentId?: string };
 
