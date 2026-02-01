@@ -2,7 +2,11 @@
 
 import { useEffect, useMemo, useState, useTransition } from "react";
 
-import { getIncidentsHarnessData, runIncidentAction } from "./actions";
+import {
+  getIncidentsActionsDebug,
+  getIncidentsHarnessData,
+  runIncidentAction,
+} from "./actions";
 
 type Incident = {
   id?: string;
@@ -22,6 +26,11 @@ type IncidentActionState = {
   resolvedBy?: string;
 };
 
+type DebugInfo = {
+  storeInstanceId: string;
+  size: number;
+};
+
 function getId(incident: Incident): string {
   return incident.id ?? incident.incidentId ?? "";
 }
@@ -38,6 +47,8 @@ function formatMs(ms?: number): string {
 export default function IncidentsHarnessClient() {
   const [incidents, setIncidents] = useState<Incident[]>([]);
   const [states, setStates] = useState<Record<string, IncidentActionState>>({});
+  const [debug, setDebug] = useState<DebugInfo | null>(null);
+
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -55,15 +66,24 @@ export default function IncidentsHarnessClient() {
   async function refresh() {
     setLoading(true);
     setError(null);
+
     try {
-      const res = await getIncidentsHarnessData();
-      if (!res.ok) {
-        setError(res.error);
+      const [dataRes, dbgRes] = await Promise.all([
+        getIncidentsHarnessData(),
+        getIncidentsActionsDebug(),
+      ]);
+
+      if (!dataRes.ok) {
+        setError(dataRes.error);
         return;
       }
 
-      setIncidents(res.incidents);
-      setStates(res.states as Record<string, IncidentActionState>);
+      setIncidents(dataRes.incidents);
+      setStates(dataRes.states as Record<string, IncidentActionState>);
+
+      if (dbgRes.ok) {
+        setDebug(dbgRes.debug);
+      }
     } catch {
       setError("Refresh failed");
     } finally {
@@ -101,7 +121,7 @@ export default function IncidentsHarnessClient() {
 
   useEffect(() => {
     void refresh();
-    //* eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
@@ -115,6 +135,13 @@ export default function IncidentsHarnessClient() {
         >
           {loading ? "Refreshing…" : "Refresh"}
         </button>
+
+        {debug ? (
+          <div className="text-xs opacity-80">
+            Store: <span className="font-mono">{debug.storeInstanceId}</span> •
+            Entries: {debug.size}
+          </div>
+        ) : null}
 
         {error ? <div className="text-sm">{error}</div> : null}
       </div>
