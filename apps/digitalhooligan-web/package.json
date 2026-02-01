@@ -19,7 +19,7 @@
   "devDependencies": {
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "autoprefixer": "10.4.16",
+    "autoprefixer": "10.4.24",
     "eslint": "^9",
     "eslint-config-next": "16.0.7",
     "playwright": "^1.57.0",
