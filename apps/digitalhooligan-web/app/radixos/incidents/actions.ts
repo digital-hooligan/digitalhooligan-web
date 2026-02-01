@@ -3,15 +3,18 @@
 import { notFound } from "next/navigation";
 
 import { FEATURE_FLAGS } from "@/lib/config/featureFlags";
+import {
+  getIncidentsActionStoreDebugInfo,
+  type IncidentActionState,
+} from "@/lib/incidentsActionStore";
+import type { Incident } from "@/lib/incidents";
 import { requireInternalAuthorityV02 } from "@/lib/server/requireInternalAuthorityV02";
 import {
   handleIncidentActionGet,
   handleIncidentActionPost,
 } from "@/lib/server/incidents/incidentActionsHandler";
-import { handleIncidentsListGet } from "@/lib/server/incidents/incidentsListHandler";
 import { handleIncidentsActionsMapGet } from "@/lib/server/incidents/incidentsActionsMapHandler";
-import type { Incident } from "@/lib/incidents";
-import type { IncidentActionState } from "@/lib/incidentsActionStore";
+import { handleIncidentsListGet } from "@/lib/server/incidents/incidentsListHandler";
 
 export type IncidentActionServerResult =
   | {
@@ -27,6 +30,14 @@ export type IncidentsHarnessDataResult =
       ok: true;
       incidents: Incident[];
       states: Record<string, IncidentActionState>;
+      meta: { workspaceId: string; role: string };
+    }
+  | { ok: false; error: string };
+
+export type IncidentsActionsDebugResult =
+  | {
+      ok: true;
+      debug: { storeInstanceId: string; size: number };
       meta: { workspaceId: string; role: string };
     }
   | { ok: false; error: string };
@@ -76,6 +87,22 @@ async function requireInternalCtx() {
   return await requireInternalAuthorityV02({
     allowedRoles: ["ceo", "operator", "founder"],
   });
+}
+
+export async function getIncidentsActionsDebug(): Promise<IncidentsActionsDebugResult> {
+  try {
+    const ctx = await requireInternalCtx();
+
+    const info = getIncidentsActionStoreDebugInfo({ sampleLimit: 0 });
+
+    return {
+      ok: true,
+      debug: { storeInstanceId: info.storeInstanceId, size: info.size },
+      meta: { workspaceId: ctx.workspaceId, role: ctx.role },
+    };
+  } catch {
+    return { ok: false, error: "Debug read failed" };
+  }
 }
 
 export async function getIncidentsHarnessData(): Promise<IncidentsHarnessDataResult> {
