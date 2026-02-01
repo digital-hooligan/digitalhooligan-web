@@ -5,7 +5,8 @@ export type FeatureFlagKey =
   | "AUTH_WORKSPACE_V02_DEV_BYPASS"
   | "INCIDENT_ACTIONS_PERSIST_FS_V01"
   | "INCIDENT_ACTIONS_PERSIST_KV_V01"
-  | "INCIDENT_ACTIONS_SCHEMA_HARDEN_V01";
+  | "INCIDENT_ACTIONS_SCHEMA_HARDEN_V01"
+  | "INCIDENT_ACTIONS_MIGRATION_TOOLS_V01";
 
 function parseBooleanEnv(value: string | undefined): boolean {
   return value === "true";
@@ -44,6 +45,14 @@ export const FEATURE_FLAGS = Object.freeze({
   incidentActionsSchemaHardenV01: parseBooleanEnv(
     process.env.INCIDENT_ACTIONS_SCHEMA_HARDEN_V01,
   ),
+
+  /**
+   * Internal-only migration tooling for incident action persistence.
+   * Default OFF.
+   */
+  incidentActionsMigrationToolsV01: parseBooleanEnv(
+    process.env.INCIDENT_ACTIONS_MIGRATION_TOOLS_V01,
+  ),
 });
 
 export const FEATURE_FLAG_KEYS: Readonly<
@@ -54,4 +63,5 @@ export const FEATURE_FLAG_KEYS: Readonly<
   INCIDENT_ACTIONS_PERSIST_FS_V01: "INCIDENT_ACTIONS_PERSIST_FS_V01",
   INCIDENT_ACTIONS_PERSIST_KV_V01: "INCIDENT_ACTIONS_PERSIST_KV_V01",
   INCIDENT_ACTIONS_SCHEMA_HARDEN_V01: "INCIDENT_ACTIONS_SCHEMA_HARDEN_V01",
+  INCIDENT_ACTIONS_MIGRATION_TOOLS_V01: "INCIDENT_ACTIONS_MIGRATION_TOOLS_V01",
 });
