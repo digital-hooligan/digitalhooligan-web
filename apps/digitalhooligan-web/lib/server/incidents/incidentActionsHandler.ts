@@ -52,11 +52,15 @@ export async function handleIncidentActionPost(args: {
   const action = safeString(obj.action).trim();
   const by = safeString(obj.by).trim() || actorLabel || "CEO";
 
+  // apps/digitalhooligan-web/lib/server/incidents/incidentActionsHandler.ts
+
   if (action !== "ack" && action !== "resolve") {
     return {
       ok: false,
       status: 400,
-      body: { error: 'action value accepts "ack" or "resolve"' },
+      body: {
+        error: 'invalid action value; supported values are "ack" and "resolve"',
+      },
     };
   }
 
