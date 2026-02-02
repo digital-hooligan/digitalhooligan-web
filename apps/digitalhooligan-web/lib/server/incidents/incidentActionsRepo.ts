@@ -55,9 +55,15 @@ export type RepoStatusV01 = {
     migrationToolsV01: boolean;
   };
   reasons: string[];
+
+  /**
+   * Optional KV adapter counters, when present.
+   * Returned as unknown to avoid coupling to adapter-internal types.
+   */
+  kvCounts: unknown;
 };
 
-function computeRepoStatusV01(): RepoStatusV01 {
+function computeRepoStatusV01(): Omit<RepoStatusV01, "kvCounts"> {
   const reasons: string[] = [];
 
   const persistKvV01 = FEATURE_FLAGS.incidentActionsPersistKvV01 === true;
@@ -87,7 +93,7 @@ function computeRepoStatusV01(): RepoStatusV01 {
 }
 
 let cachedRepo: IncidentActionsRepo | undefined;
-let cachedStatus: RepoStatusV01 | undefined;
+let cachedStatusBase: Omit<RepoStatusV01, "kvCounts"> | undefined;
 
 /**
  * Central selector for the incident actions repository.
@@ -96,13 +102,13 @@ let cachedStatus: RepoStatusV01 | undefined;
 export function getIncidentActionsRepo(): IncidentActionsRepo {
   if (cachedRepo) return cachedRepo;
 
-  const status = computeRepoStatusV01();
-  cachedStatus = status;
+  const statusBase = computeRepoStatusV01();
+  cachedStatusBase = statusBase;
 
   const memory = createIncidentActionsRepoMemory();
 
   cachedRepo =
-    status.mode === "kv"
+    statusBase.mode === "kv"
       ? createIncidentActionsRepoKv({ fallback: memory })
       : memory;
 
@@ -110,11 +116,11 @@ export function getIncidentActionsRepo(): IncidentActionsRepo {
   try {
     //* eslint-disable-next-line no-console
     console.info("[incident-actions.repo]", {
-      mode: status.mode,
-      runtime: status.runtime,
-      kvConfigured: status.kvConfigured,
-      flags: status.flags,
-      reasons: status.reasons,
+      mode: statusBase.mode,
+      runtime: statusBase.runtime,
+      kvConfigured: statusBase.kvConfigured,
+      flags: statusBase.flags,
+      reasons: statusBase.reasons,
     });
   } catch {
     // ignore
@@ -124,7 +130,21 @@ export function getIncidentActionsRepo(): IncidentActionsRepo {
 }
 
 export async function getIncidentActionsRepoStatusV01(): Promise<RepoStatusV01> {
-  // check repo is initialized so cachedStatus is set per process.
-  void getIncidentActionsRepo();
-  return cachedStatus ?? computeRepoStatusV01();
+  const repo = getIncidentActionsRepo();
+
+  const base = cachedStatusBase ?? computeRepoStatusV01();
+
+  let kvCounts: unknown = null;
+  try {
+    const info = await repo.debugInfo();
+    const details = info?.details as Record<string, unknown> | undefined;
+    kvCounts = details?.counts ?? null;
+  } catch {
+    kvCounts = null;
+  }
+
+  return {
+    ...base,
+    kvCounts,
+  };
 }
