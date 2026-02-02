@@ -4,9 +4,13 @@ import { FEATURE_FLAGS } from "@/lib/config/featureFlags";
 import type { IncidentActionState } from "@/lib/incidentsActionStore";
 import { createIncidentActionsRepoKv } from "@/lib/server/incidents/incidentActionsRepoKv";
 import { createIncidentActionsRepoMemory } from "@/lib/server/incidents/incidentActionsRepoMemory";
+export const INCIDENT_ACTIONS_REPO_MODES = ["memory", "kv"] as const;
+
+export type IncidentActionsRepoMode =
+  (typeof INCIDENT_ACTIONS_REPO_MODES)[number];
 
 export type IncidentActionsRepoDebugInfo = {
-  mode: "memory" | "kv";
+  mode: IncidentActionsRepoMode;
   details: Record<string, unknown>;
 };
 
@@ -46,7 +50,7 @@ function isKvConfigured(): boolean {
 }
 
 export type RepoStatusV01 = {
-  mode: "memory" | "kv";
+  mode: IncidentActionsRepoMode;
   kvConfigured: boolean;
   runtime: "node" | "edge";
   flags: {

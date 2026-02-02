@@ -2,14 +2,14 @@
 
 import type { Redis } from "@upstash/redis";
 import { Redis as UpstashRedis } from "@upstash/redis";
-
+import type { IncidentActionsRepoMode } from "@/lib/server/incidents/incidentActionsRepo";
 import { FEATURE_FLAGS } from "@/lib/config/featureFlags";
 import type { IncidentActionState } from "@/lib/incidentsActionStore";
 import { readPersistedIncidentAction } from "@/lib/server/incidents/incidentActionsPersistSchemaV1";
 import { getIncidentActionsRepo } from "@/lib/server/incidents/incidentActionsRepo";
 
 export type IncidentActionsStorageShapeSummary = {
-  mode: "memory" | "kv";
+  mode: IncidentActionsRepoMode;
   total: number;
   counts: {
     v1: number;
@@ -20,7 +20,7 @@ export type IncidentActionsStorageShapeSummary = {
 };
 
 export type IncidentActionsMigrationResult = {
-  mode: "memory" | "kv";
+  mode: IncidentActionsRepoMode;
   dryRun: boolean;
   attempted: number;
   migrated: number;
