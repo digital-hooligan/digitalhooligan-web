@@ -4,23 +4,27 @@ import type {
   AuthProviderAdapterV02,
   AuthSessionIdentityV02,
 } from "./authProviderAdapter";
-import { StubAuthProviderAdapterV02 } from "./authProviderAdapter";
 import { FEATURE_FLAGS } from "../../config/featureFlags";
+import {
+  AUTH_WORKSPACE_V02_SESSION_COOKIE_NAME,
+  getSessionV02,
+} from "../../server/authWorkspaceV02Store";
 
 /**
- * PR1: Adapter selection in a single place.
+ * Auth boundary (v0.2) — adapter selection.
  *
- * - Production: still stubbed (provider TBD).
- * - Dev: optional bypass for internal testing when explicitly enabled.
+ * Default (including production):
+ * - Session cookie carrying an opaque sessionId
+ * - Persisted session lookup (KV / Upstash Redis REST) resolves stable userId
+ *
+ * Dev bypass:
+ * - Explicit opt-in via AUTH_WORKSPACE_V02_DEV_BYPASS
+ * - Hard-disabled in preview/production by featureFlags guardrails
  */
-
-function isProductionEnv(): boolean {
-  return process.env.NODE_ENV === "production";
-}
 
 const DevBypassAuthProviderAdapterV02: AuthProviderAdapterV02 = {
   async getSessionIdentity(_request): Promise<AuthSessionIdentityV02 | null> {
-    // This adapter is only selected when the bypass flag is enabled.
+    // Selected only when bypass flag is enabled and allowed.
     return {
       userId: "dev-user",
       identityProofType: "opaque-session",
@@ -28,11 +32,28 @@ const DevBypassAuthProviderAdapterV02: AuthProviderAdapterV02 = {
   },
 };
 
+const SessionCookieAuthProviderAdapterV02: AuthProviderAdapterV02 = {
+  async getSessionIdentity(request): Promise<AuthSessionIdentityV02 | null> {
+    const sessionId = request.cookies.get(
+      AUTH_WORKSPACE_V02_SESSION_COOKIE_NAME,
+    )?.value;
+
+    if (!sessionId) return null;
+
+    const session = await getSessionV02(sessionId);
+    if (!session) return null;
+
+    return {
+      userId: session.userId,
+      identityProofType: "session-cookie",
+    };
+  },
+};
+
 export function getAuthProviderAdapterV02(): AuthProviderAdapterV02 {
-  if (!isProductionEnv() && FEATURE_FLAGS.authWorkspaceV02DevBypass) {
+  if (FEATURE_FLAGS.authWorkspaceV02DevBypass) {
     return DevBypassAuthProviderAdapterV02;
   }
 
-  // Default: stub (provider integration lands in a later PR once decided).
-  return StubAuthProviderAdapterV02;
+  return SessionCookieAuthProviderAdapterV02;
 }

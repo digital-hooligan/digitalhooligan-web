@@ -82,12 +82,12 @@ export async function middleware(request: NextRequest) {
     identity.userId,
   );
 
-  // Dev bypass path: bootstrap membership when enabled via flags.
-  if (
-    !membership &&
-    FEATURE_FLAGS.authWorkspaceV02DevBypass &&
-    process.env.NODE_ENV !== "production"
-  ) {
+  /**
+   * First-run bootstrap:
+   * - If this is the first authenticated user, create a default workspace + CEO membership.
+   * - Idempotent and fail-closed if bootstrap already happened for someone else.
+   */
+  if (!membership) {
     try {
       const bootstrapped =
         await workspaceService.bootstrapDefaultWorkspaceForFirstUser(

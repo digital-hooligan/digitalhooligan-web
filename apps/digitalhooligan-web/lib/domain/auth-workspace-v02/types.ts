@@ -4,7 +4,6 @@
  * Auth + Workspace Canon v0.2 — domain types
  *
  * Source: Contract Specs (v0.2)
- * PR0 scope: types only; no persistence.
  */
 
 export type RoleV02 = "ceo" | "operator" | "founder" | "observer" | "member";
@@ -16,6 +15,11 @@ export interface UserV02 {
   authProvider: string;
   authSubject: string;
   createdAt: string; // ISO
+
+  // conventions (optional in v0.2; stored when available)
+  updatedAt?: string; // ISO
+  deletedAt?: string; // ISO
+
   lastLoginAt?: string; // ISO
 }
 
@@ -23,6 +27,11 @@ export interface WorkspaceV02 {
   workspaceId: string;
   name: string;
   createdAt: string; // ISO
+
+  // conventions (optional in v0.2; stored when available)
+  updatedAt?: string; // ISO
+  deletedAt?: string; // ISO
+
   createdByUserId: string;
 }
 
@@ -33,6 +42,10 @@ export interface MembershipV02 {
   role: RoleV02;
   status: "active" | "disabled";
   createdAt: string; // ISO
+
+  // conventions (optional in v0.2; stored when available)
+  updatedAt?: string; // ISO
+  deletedAt?: string; // ISO
 }
 
 export interface AuthorityContextV02 {
