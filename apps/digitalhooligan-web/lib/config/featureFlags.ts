@@ -11,17 +11,43 @@ function parseBooleanEnv(value: string | undefined): boolean {
   return value === "true";
 }
 
+function getVercelEnv(): "development" | "preview" | "production" | undefined {
+  const value = process.env.VERCEL_ENV;
+  if (
+    value === "development" ||
+    value === "preview" ||
+    value === "production"
+  ) {
+    return value;
+  }
+  return undefined;
+}
+
+/**
+ * DEV_BYPASS is treated as disabled outside local development.
+ * Effective value is computed from env + runtime environment.
+ */
+function isDevBypassAllowedHere(): boolean {
+  if (process.env.NODE_ENV === "production") return false;
+
+  const vercelEnv = getVercelEnv();
+  if (!vercelEnv) return true; // local dev (VERCEL_ENV undefined)
+  return vercelEnv === "development";
+}
+
 /**
  * Central feature flag registry.
  *
  * Defaults are OFF to preserve existing behavior until explicitly enabled.
  */
+const devBypassRequested = parseBooleanEnv(
+  process.env.AUTH_WORKSPACE_V02_DEV_BYPASS,
+);
+
 export const FEATURE_FLAGS = Object.freeze({
   authWorkspaceV02: parseBooleanEnv(process.env.AUTH_WORKSPACE_V02),
 
-  authWorkspaceV02DevBypass: parseBooleanEnv(
-    process.env.AUTH_WORKSPACE_V02_DEV_BYPASS,
-  ),
+  authWorkspaceV02DevBypass: devBypassRequested && isDevBypassAllowedHere(),
 
   /**
    * KV-backed persistence for incident action state.

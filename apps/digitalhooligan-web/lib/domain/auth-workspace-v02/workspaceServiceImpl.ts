@@ -4,6 +4,11 @@ import { FEATURE_FLAGS } from "../../config/featureFlags";
 import type { WorkspaceServiceV02 } from "./workspaceService";
 import type { MembershipV02, WorkspaceV02 } from "./types";
 import { StubWorkspaceServiceV02 } from "./workspaceService";
+import {
+  bootstrapDefaultWorkspaceForFirstUserV02,
+  getActiveMembershipV02ForUser,
+  isAuthWorkspaceV02KvConfigured,
+} from "../../server/authWorkspaceV02Store";
 
 type InMemoryState = {
   workspacesById: Map<string, WorkspaceV02>;
@@ -31,6 +36,10 @@ function createId(prefix: string): string {
   return `${prefix}_${crypto.randomUUID()}`;
 }
 
+/**
+ * Local-only in-memory fallback (kept for DEV_BYPASS when KV is not configured).
+ * Not used when Upstash KV is available.
+ */
 const InMemoryWorkspaceServiceV02: WorkspaceServiceV02 = {
   async getActiveMembershipForUser(
     userId: string,
@@ -55,10 +64,13 @@ const InMemoryWorkspaceServiceV02: WorkspaceServiceV02 = {
       }
     }
 
+    const now = new Date().toISOString();
+
     const workspace: WorkspaceV02 = {
       workspaceId: createId("ws"),
       name: "Dev Workspace",
-      createdAt: new Date().toISOString(),
+      createdAt: now,
+      updatedAt: now,
       createdByUserId: userId,
     };
 
@@ -68,7 +80,8 @@ const InMemoryWorkspaceServiceV02: WorkspaceServiceV02 = {
       workspaceId: workspace.workspaceId,
       role: "ceo",
       status: "active",
-      createdAt: new Date().toISOString(),
+      createdAt: now,
+      updatedAt: now,
     };
 
     state.workspacesById.set(workspace.workspaceId, workspace);
@@ -78,7 +91,28 @@ const InMemoryWorkspaceServiceV02: WorkspaceServiceV02 = {
   },
 };
 
+const KvWorkspaceServiceV02: WorkspaceServiceV02 = {
+  async getActiveMembershipForUser(
+    userId: string,
+  ): Promise<MembershipV02 | null> {
+    return await getActiveMembershipV02ForUser(userId);
+  },
+
+  async bootstrapDefaultWorkspaceForFirstUser(
+    userId: string,
+  ): Promise<{ workspace: WorkspaceV02; membership: MembershipV02 }> {
+    return await bootstrapDefaultWorkspaceForFirstUserV02(userId);
+  },
+};
+
 export function getWorkspaceServiceV02(): WorkspaceServiceV02 {
+  const kvConfigured = isAuthWorkspaceV02KvConfigured();
+  if (kvConfigured) {
+    // Real persisted path (default when available)
+    return KvWorkspaceServiceV02;
+  }
+
+  // If KV is not configured, allow local-only bypass fallback
   const devBypassEnabled =
     FEATURE_FLAGS.authWorkspaceV02 &&
     FEATURE_FLAGS.authWorkspaceV02DevBypass &&
@@ -88,5 +122,6 @@ export function getWorkspaceServiceV02(): WorkspaceServiceV02 {
     return InMemoryWorkspaceServiceV02;
   }
 
+  // Fail-closed otherwise
   return StubWorkspaceServiceV02;
 }
