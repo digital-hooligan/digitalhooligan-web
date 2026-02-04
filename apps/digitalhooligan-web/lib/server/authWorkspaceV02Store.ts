@@ -85,8 +85,8 @@ function safeJsonParse<T>(raw: string): T | null {
   }
 }
 
-async function ensureSchemaInitialized(): Promise<void> {
-  // Best-effort, idempotent. If it fails we fail closed at higher layers.
+async function initSchemaIfNeeded(): Promise<void> {
+  // Best-effort, idempotent.
   try {
     await redisSetNx(schemaVersionKey(), SCHEMA_VERSION);
   } catch {
@@ -112,7 +112,7 @@ export async function getSessionV02(
 
     if (!parsed.userId || typeof parsed.userId !== "string") return null;
 
-    // TTL should expire sessions, but we also honor expiresAt if present.
+    // TTL expires sessions; expiresAt is also checked when present.
     if (parsed.expiresAt && typeof parsed.expiresAt === "string") {
       const exp = Date.parse(parsed.expiresAt);
       if (!Number.isNaN(exp) && exp <= Date.now()) return null;
@@ -131,7 +131,7 @@ export async function createSessionV02(args: {
     throw new Error("KV not configured");
   }
 
-  await ensureSchemaInitialized();
+  await initSchemaIfNeeded();
 
   const sessionId = createId("sess");
   const createdAt = nowIso();
@@ -200,7 +200,7 @@ export async function getOrCreateCeoUserV02(): Promise<UserV02> {
     throw new Error("KV not configured");
   }
 
-  await ensureSchemaInitialized();
+  await initSchemaIfNeeded();
 
   const now = nowIso();
 
@@ -224,8 +224,7 @@ export async function getOrCreateCeoUserV02(): Promise<UserV02> {
     return updated;
   }
 
-  // Race-safe: attempt to claim CEO userId under a short lock.
-  // This prevents accidental multi-creation during first boot.
+  // Short lock to reduce duplicate creation during first boot.
   const lockAcquired = await redisSetNxEx(
     bootstrapLockKey(),
     crypto.randomUUID(),
@@ -363,7 +362,7 @@ export async function bootstrapDefaultWorkspaceForFirstUserV02(
     throw new Error("KV not configured");
   }
 
-  await ensureSchemaInitialized();
+  await initSchemaIfNeeded();
 
   const existingMembership = await getActiveMembershipV02ForUser(userId);
   if (existingMembership) {
@@ -377,11 +376,11 @@ export async function bootstrapDefaultWorkspaceForFirstUserV02(
 
   const alreadyBootstrappedWorkspaceId = await redisGet(rootWorkspaceIdKey());
   if (alreadyBootstrappedWorkspaceId) {
-    // System already bootstrapped; do not create new workspaces for additional users in v0.2
+    // System already bootstrapped; no extra workspaces are created in v0.2.
     throw new Error("Bootstrap already completed");
   }
 
-  // Acquire lock to prevent duplicate bootstraps
+  // Acquire lock to reduce duplicate bootstraps.
   const lockAcquired = await redisSetNxEx(
     bootstrapLockKey(),
     crypto.randomUUID(),
@@ -409,7 +408,7 @@ export async function bootstrapDefaultWorkspaceForFirstUserV02(
     throw new Error("Bootstrap already completed");
   }
 
-  // Ensure this user is the CEO user (or claim if unset)
+  // Confirm this user is the CEO user (or claim if unset)
   const ceoId = await redisGet(ceoUserIdKey());
   if (ceoId && ceoId !== userId) {
     throw new Error("User is not the bootstrap CEO");

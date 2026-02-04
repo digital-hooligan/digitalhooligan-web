@@ -23,7 +23,7 @@ function json<T>(status: number, body: Envelope<T>) {
 }
 
 function getCeoLoginPassword(): string | null {
-  // Canonical name first, but allow fallback for local compatibility.
+  // Canonical name first, with a fallback for local compatibility.
   return (
     process.env.DH_CEO_LOGIN_PASSWORD ?? process.env.CEO_LOGIN_PASSWORD ?? null
   );
@@ -32,20 +32,20 @@ function getCeoLoginPassword(): string | null {
 /**
  * v0.2 CEO login (minimal, CEO-only).
  *
- * - Issues a persisted opaque session id (cookie)
- * - Session is stored in KV (Upstash Redis REST)
+ * - Issues an opaque session id (cookie)
+ * - Session record is stored in KV (Upstash Redis REST)
  *
  * Request:
  *   POST JSON { "password": "..." }
  *
- * Env (names only; do not commit):
+ * Env (names only; keep values out of git):
  * - AUTH_WORKSPACE_V02=true
  * - UPSTASH_REDIS_REST_URL
  * - UPSTASH_REDIS_REST_TOKEN
  * - DH_CEO_LOGIN_PASSWORD
  */
 export async function POST(request: NextRequest) {
-  // If the v0.2 gate is off, do not advertise this surface.
+  // If the v0.2 gate is off, keep this surface hidden.
   if (!FEATURE_FLAGS.authWorkspaceV02) {
     return json(404, { data: null, error: "Not Found", meta: {} });
   }
@@ -90,13 +90,12 @@ export async function POST(request: NextRequest) {
   // Create (or load) the CEO-only user record
   const user = await getOrCreateCeoUserV02();
 
-  // Ensure first-run bootstrap is done (idempotent)
+  // First-run bootstrap (idempotent)
   const workspaceService = getWorkspaceServiceV02();
   try {
     await workspaceService.bootstrapDefaultWorkspaceForFirstUser(user.userId);
   } catch {
-    // If bootstrap already happened, we still allow login; internal routes will fail closed
-    // if membership isn't available.
+    // If bootstrap is already completed, internal routes remain gated by membership resolution.
   }
 
   // Create session + set cookie

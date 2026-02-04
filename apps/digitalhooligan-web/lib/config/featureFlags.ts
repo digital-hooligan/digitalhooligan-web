@@ -24,14 +24,14 @@ function getVercelEnv(): "development" | "preview" | "production" | undefined {
 }
 
 /**
- * DEV_BYPASS must never be active in preview/production.
- * Guard it explicitly so it cannot be enabled accidentally via env vars.
+ * DEV_BYPASS is treated as disabled outside local development.
+ * Effective value is computed from env + runtime environment.
  */
 function isDevBypassAllowedHere(): boolean {
   if (process.env.NODE_ENV === "production") return false;
 
   const vercelEnv = getVercelEnv();
-  if (!vercelEnv) return true; // local dev typically (VERCEL_ENV undefined)
+  if (!vercelEnv) return true; // local dev (VERCEL_ENV undefined)
   return vercelEnv === "development";
 }
 
