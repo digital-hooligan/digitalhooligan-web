@@ -408,7 +408,7 @@ export async function bootstrapDefaultWorkspaceForFirstUserV02(
     throw new Error("Bootstrap already completed");
   }
 
-  // Confirm this user is the CEO user (or claim if unset)
+  // Check whether this user is the CEO user (or claim if unset)
   const ceoId = await redisGet(ceoUserIdKey());
   if (ceoId && ceoId !== userId) {
     throw new Error("User is not the bootstrap CEO");
