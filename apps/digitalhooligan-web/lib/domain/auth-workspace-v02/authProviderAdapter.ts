@@ -31,6 +31,7 @@ export interface AuthProviderAdapterV02 {
  */
 export const StubAuthProviderAdapterV02: AuthProviderAdapterV02 = {
   async getSessionIdentity(_request) {
+    void _request;
     return null;
   },
 };
