@@ -57,6 +57,10 @@ export default function CompanyPage() {
             items={[{ label: "Home", href: "/" }, { label: "Company" }]}
           />
 
+          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-dh-muted/80">
+            [ Layer: Company ]
+          </p>
+
           <h1 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
             Company
           </h1>
