@@ -12,12 +12,12 @@ export default function Footer() {
             <Link
               href="/"
               className="inline-flex items-center gap-3 rounded-xl py-1 pr-2 transition-colors hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-dh-steel-blue/60 focus-visible:ring-offset-2 focus-visible:ring-offset-dh-carbon"
-              aria-label="Digital Hooligan homepage"
+              aria-label="Invariant (Studio) homepage"
             >
               <div className="relative h-7 w-7 overflow-hidden rounded-lg bg-white/95 shadow-[0_0_24px_rgba(255,255,255,0.08)]">
                 <Image
                   src={LOGO_SRC}
-                  alt="Digital Hooligan logo"
+                  alt="Invariant (Studio) mark"
                   fill
                   sizes="28px"
                   className="object-contain"
@@ -30,9 +30,14 @@ export default function Footer() {
             </Link>
 
             <p className="max-w-md text-dh-muted">
-              A small, veteran-led software studio building web apps and
-              automation — with clean delivery, tight scope, and maintainable
-              code.
+              Digital Hooligan LLC is the legal entity. Invariant is the studio
+              brand. Scientia is an internal system.
+            </p>
+
+            <p className="max-w-md text-dh-muted/80">
+              Invariant delivers scoped execution: templates, SOP packs, and
+              workflow patterns designed for repeatable work—without implying
+              autonomy, authority, or outcomes.
             </p>
 
             <p className="text-dh-muted/80">
@@ -61,7 +66,7 @@ export default function Footer() {
                     href="/apps"
                     className="transition-colors hover:text-dh-steel-blue"
                   >
-                    Apps
+                    Systems
                   </Link>
                 </li>
                 <li>
@@ -183,8 +188,8 @@ export default function Footer() {
             reserved.
           </p>
           <p className="text-dh-muted/80">
-            Built with disciplined engineering, rapid iteration, and a little
-            bit of hooligan energy.
+            Digital Hooligan LLC is the legal entity. Invariant is the studio
+            brand. Scientia is an internal system.
           </p>
         </div>
       </div>

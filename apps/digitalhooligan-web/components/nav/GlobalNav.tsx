@@ -37,13 +37,13 @@ export default function GlobalNav() {
       <div className="mx-auto flex min-w-0 max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         <Link
           href="/"
-          aria-label="Digital Hooligan homepage"
+          aria-label="Invariant (Studio) homepage"
           className="flex shrink-0 items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-dh-steel-blue/60 focus-visible:ring-offset-2 focus-visible:ring-offset-dh-carbon"
         >
           <div className="relative h-6 w-6 overflow-hidden rounded-lg bg-white/95 shadow-[0_0_28px_rgba(255,255,255,0.08)] sm:h-8 sm:w-8">
             <Image
               src={LOGO_SRC}
-              alt="Digital Hooligan logo"
+              alt="Invariant (Studio) mark"
               fill
               sizes="(max-width: 640px) 24px, 32px"
               className="object-contain"
@@ -53,10 +53,10 @@ export default function GlobalNav() {
 
           <div className="leading-tight">
             <span className="block text-[10px] font-medium uppercase tracking-[0.35em] text-dh-muted/70">
-              Digital
+              Invariant
             </span>
             <span className="block text-sm font-semibold text-dh-text">
-              Hooligan
+              (Studio)
             </span>
           </div>
         </Link>
