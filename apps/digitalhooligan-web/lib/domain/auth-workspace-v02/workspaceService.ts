@@ -33,9 +33,11 @@ export interface WorkspaceServiceV02 {
  */
 export const StubWorkspaceServiceV02: WorkspaceServiceV02 = {
   async getActiveMembershipForUser(_userId) {
+    void _userId;
     return null;
   },
   async bootstrapDefaultWorkspaceForFirstUser(_userId) {
+    void _userId;
     throw new Error(
       "NotImplemented: bootstrapDefaultWorkspaceForFirstUser (PR0 stub)",
     );

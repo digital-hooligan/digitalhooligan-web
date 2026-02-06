@@ -25,6 +25,7 @@ import {
 const DevBypassAuthProviderAdapterV02: AuthProviderAdapterV02 = {
   async getSessionIdentity(_request): Promise<AuthSessionIdentityV02 | null> {
     // Selected only when bypass flag is enabled and allowed.
+    void _request;
     return {
       userId: "dev-user",
       identityProofType: "opaque-session",
