@@ -2,16 +2,16 @@ import type { Metadata } from "next";
 import Breadcrumb from "@/components/nav/Breadcrumb";
 
 export const metadata: Metadata = {
-  title: "Labs — How We Dogfood the System",
+  title: "Labs — Invariant Studio Explorations",
   description:
-    "Labs shows how Digital Hooligan operates internally. Experiments, tooling, and lessons. Not a product.",
+    "Labs documents studio experiments and exploratory outputs produced by Invariant. Exploration only — not products.",
   alternates: { canonical: "https://digitalhooligan.io/labs" },
   openGraph: {
-    title: "Labs (Dogfooding)",
+    title: "Labs — Invariant Studio Explorations",
     description:
-      "A transparent look at how we operate and test our own systems.",
+      "Labs documents studio experiments and exploratory outputs produced by Invariant. Exploration only — not products.",
     url: "https://digitalhooligan.io/labs",
-    siteName: "Digital Hooligan",
+    siteName: "Invariant",
     type: "website",
   },
 };
@@ -26,16 +26,25 @@ export default function LabsPage() {
           <Breadcrumb
             items={[
               { label: "Home", href: "/" },
-              { label: "Systems", href: "/apps" },
+              { label: "Studio", href: "/services" },
               { label: "Labs" },
             ]}
           />
+
+          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-dh-muted/80">
+            [ Layer: Studio — Explorations ]
+          </p>
 
           <h1 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
             Labs
           </h1>
           <p className="max-w-3xl text-pretty text-dh-muted">
-            Exploration only. Labs are explorations, not products.
+            Labs documents studio experiments and exploratory outputs produced
+            by Invariant.
+          </p>
+          <p className="max-w-3xl text-pretty text-dh-muted">
+            Labs contains experiments and exploratory work from the Invariant
+            studio. It does not describe internal systems or products.
           </p>
         </header>
 
