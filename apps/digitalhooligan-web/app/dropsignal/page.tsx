@@ -76,7 +76,7 @@ export default function DropSignalPage() {
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-dh-muted">
             <li>Release inputs</li>
             <li>Timing context</li>
-            <li>Verified source links</li>
+            <li>Primary source links</li>
           </ul>
           <p className="mt-3 text-sm text-dh-muted">
             <span className="font-semibold text-dh-text">

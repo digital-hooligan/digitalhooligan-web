@@ -32,7 +32,7 @@ function LensDisclaimer() {
       <p className="mt-3 text-sm leading-relaxed text-dh-muted">
         HypeWatch is{" "}
         <span className="font-semibold text-dh-text">non-advisory</span>. It
-        surfaces signals, artifacts, and uncertainty.
+        surfaces inputs, artifacts, and uncertainty.
       </p>
       <p className="mt-2 text-sm leading-relaxed text-dh-muted">
         It does <span className="font-semibold text-dh-text">not</span> predict
