@@ -59,6 +59,7 @@ export function toEnvelopeV1(args: {
     typeof args.updatedAtMs === "number" ? args.updatedAtMs : Date.now();
 
   const { id: _ignore, ...rest } = args.state;
+  void _ignore;
 
   return {
     v: 1,
