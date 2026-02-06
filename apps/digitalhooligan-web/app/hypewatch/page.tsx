@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumb from "@/components/nav/Breadcrumb";
+import LayerBadge from "@/components/LayerBadge";
 
 export const metadata: Metadata = {
-  title: "HypeWatch — Separating indicators from Noise",
+  title: "HypeWatch — Solum Lens",
   description:
-    "HypeWatch is a Solum lens for examining hype cycles with evidence, uncertainty, and context.",
+    "HypeWatch is a Solum lens for examining hype cycles with evidence, uncertainty, and context. Non-advisory.",
   alternates: { canonical: "https://digitalhooligan.io/hypewatch" },
   openGraph: {
     title: "HypeWatch (Solum Lens)",
     description:
-      "A wrapper on Solum for inspecting hype without prediction or advice.",
+      "A lens on Solum for inspecting hype without prediction or advice.",
     url: "https://digitalhooligan.io/hypewatch",
-    siteName: "Digital Hooligan",
+    siteName: "Invariant",
     type: "website",
   },
 };
@@ -21,6 +22,26 @@ const neutralCta =
   "inline-flex items-center justify-center rounded-full border border-dh-border bg-transparent px-5 py-2.5 text-sm font-semibold text-dh-text transition hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-dh-steel-blue/40";
 
 const panel = "rounded-2xl border border-dh-border bg-dh-panel p-5";
+
+function LensDisclaimer() {
+  return (
+    <div className="rounded-2xl border border-dh-border bg-dh-panel p-5">
+      <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-dh-muted/80">
+        Lens boundary
+      </p>
+      <p className="mt-3 text-sm leading-relaxed text-dh-muted">
+        HypeWatch is{" "}
+        <span className="font-semibold text-dh-text">non-advisory</span>. It
+        surfaces inputs, artifacts, and uncertainty.
+      </p>
+      <p className="mt-2 text-sm leading-relaxed text-dh-muted">
+        It does <span className="font-semibold text-dh-text">not</span> predict
+        outcomes, make recommendations, or tell you what to do. Judgment remains
+        human-owned.
+      </p>
+    </div>
+  );
+}
 
 export default function HypeWatchPage() {
   return (
@@ -35,13 +56,17 @@ export default function HypeWatchPage() {
             ]}
           />
 
+          <LayerBadge value="Lens" />
+
           <h1 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
             HypeWatch
           </h1>
           <p className="max-w-3xl text-pretty text-dh-muted">
-            Evidence-first trend inputs without predictions.
+            Evidence-first inputs without predictions.
           </p>
         </header>
+
+        <LensDisclaimer />
 
         <section className={panel}>
           <h2 className="text-lg font-semibold text-dh-text">

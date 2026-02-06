@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumb from "@/components/nav/Breadcrumb";
+import LayerBadge from "@/components/LayerBadge";
 
 export const metadata: Metadata = {
   title: "Invariant (Studio) — Scoped Execution With Clear Boundaries",
@@ -36,9 +37,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl space-y-4">
           <Breadcrumb items={[{ label: "Home" }]} />
 
-          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-dh-muted/80">
-            [ Layer: Studio ]
-          </p>
+          <LayerBadge value="Studio" />
 
           <h1 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
             Invariant is a studio for scoped execution.

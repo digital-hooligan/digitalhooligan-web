@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Breadcrumb from "@/components/nav/Breadcrumb";
+import LayerBadge from "@/components/LayerBadge";
 
 export const metadata: Metadata = {
   title: "Labs — Invariant Studio Explorations",
@@ -31,9 +32,7 @@ export default function LabsPage() {
             ]}
           />
 
-          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-dh-muted/80">
-            [ Layer: Studio — Explorations ]
-          </p>
+          <LayerBadge value="Studio — Explorations" />
 
           <h1 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
             Labs

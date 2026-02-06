@@ -4,8 +4,12 @@ import GlobalNav from "@/components/nav/GlobalNav";
 import FooterGate from "@/components/layout/FooterGate";
 
 export const metadata: Metadata = {
-  title: "Digital Hooligan",
-  description: "Decision infrastructure, inputs lenses, and operator kits.",
+  title: {
+    default: "Invariant",
+    template: "%s · Invariant",
+  },
+  description:
+    "Invariant is a studio delivering scoped execution: templates, SOP packs, and workflow patterns with clear boundaries. Human-owned judgment.",
 };
 
 export default function RootLayout({
