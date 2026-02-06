@@ -24,14 +24,19 @@ export default function Footer() {
                 />
               </div>
 
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-dh-muted/80">
-                Digital Hooligan LLC
-              </p>
+              <div className="leading-tight">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-dh-muted/80">
+                  Invariant
+                </p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-dh-muted/60">
+                  Studio
+                </p>
+              </div>
             </Link>
 
             <p className="max-w-md text-dh-muted">
-              Digital Hooligan LLC is the legal entity. Invariant is the studio
-              brand. Scientia is an internal system.
+              Invariant is the studio brand. Digital Hooligan LLC is the legal
+              entity. Scientia is an internal system.
             </p>
 
             <p className="max-w-md text-dh-muted/80">

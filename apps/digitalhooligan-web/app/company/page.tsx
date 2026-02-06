@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumb from "@/components/nav/Breadcrumb";
+import LayerBadge from "@/components/LayerBadge";
 
 export const metadata: Metadata = {
   title: "Company — Digital Hooligan LLC",
@@ -51,15 +52,12 @@ export default function CompanyPage() {
   return (
     <main className="min-h-screen bg-dh-carbon px-4 py-12 text-dh-text sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl space-y-10">
-        {/* 1) Header / Orientation */}
         <header className="space-y-3">
           <Breadcrumb
             items={[{ label: "Home", href: "/" }, { label: "Company" }]}
           />
 
-          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-dh-muted/80">
-            [ Layer: Company ]
-          </p>
+          <LayerBadge value="Company" />
 
           <h1 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
             Company
@@ -78,7 +76,6 @@ export default function CompanyPage() {
           </p>
         </header>
 
-        {/* 2) Legal Entity Summary */}
         <section className={panel}>
           <SectionTitle>Legal entity</SectionTitle>
 
@@ -94,7 +91,6 @@ export default function CompanyPage() {
           </div>
         </section>
 
-        {/* 3) Operating Constraints (Company-level) */}
         <section className={panel}>
           <SectionTitle>Operating constraints</SectionTitle>
 
@@ -120,7 +116,6 @@ export default function CompanyPage() {
           />
         </section>
 
-        {/* 4) Context Links */}
         <section className="rounded-2xl border border-dh-border bg-dh-panel p-5">
           <SectionTitle>Context</SectionTitle>
 
