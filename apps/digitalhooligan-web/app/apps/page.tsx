@@ -76,7 +76,7 @@ export default function AppsPage() {
             <p>
               <span className="font-semibold text-dh-text">Scientia</span> is
               the internal system doctrine that governs how truth, context,
-              signals, decisions, and execution are separated, composed, and
+              evidence, decisions, and execution are separated, composed, and
               audited. It is not a company, product, or platform—it is the
               epistemic and architectural frame.
             </p>
@@ -117,7 +117,7 @@ export default function AppsPage() {
                   </li>
                   <li>
                     <span className="font-semibold text-dh-text">Solum</span> —
-                    Signal &amp; Evidence
+                    Evidence &amp; sources
                   </li>
                   <li>
                     <span className="font-semibold text-dh-text">Pondus</span> —
