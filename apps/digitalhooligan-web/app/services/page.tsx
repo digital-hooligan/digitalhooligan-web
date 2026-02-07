@@ -3,14 +3,14 @@ import Link from "next/link";
 import Breadcrumb from "@/components/nav/Breadcrumb";
 
 export const metadata: Metadata = {
-  title: "Custos Sprints — Decision Acceleration, Not Consulting",
+  title: "Invariant Execution Kits — Custos-powered Studio Deliverables",
   description:
-    "Fixed-scope Custos sprints to structure decisions, execution, and review. Built for operators who need clarity fast.",
+    "Invariant Execution Kits are studio-delivered artifacts that package workflows, templates, and handoffs. Built using Custos internally, without replacing judgment.",
   alternates: { canonical: "https://digitalhooligan.io/services" },
   openGraph: {
-    title: "Custos Sprints",
+    title: "Invariant Execution Kits",
     description:
-      "Execution kits delivered through a fixed-scope sprint. Ownership, cadence, and review are made explicit.",
+      "Studio-delivered execution kits with defined scope and explicit boundaries. Custos is used internally as an execution & workflow layer (no authority).",
     url: "https://digitalhooligan.io/services",
     siteName: "Digital Hooligan",
     type: "website",
@@ -51,7 +51,8 @@ export default function ServicesPage() {
             Services
           </h1>
           <p className="max-w-3xl text-pretty text-dh-muted">
-            Execution packaged with defined scope and explicit boundaries.
+            Studio deliverables packaged with defined scope and explicit
+            boundaries.
           </p>
         </header>
 
@@ -143,21 +144,22 @@ export default function ServicesPage() {
 
             <article className={panel}>
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-dh-steel-blue">
-                Custos Rollouts
-              </p>
-              <p className="mt-3 text-sm text-dh-muted">
-                Custos is delivered through scoped sprints with declared entry
-                and exit boundaries. criteria.
+                Invariant Execution Kits (Custos-powered)
               </p>
 
-              <p className="mt-4 text-sm text-dh-muted">
-                Each rollout ends with:
+              <p className="mt-3 text-sm text-dh-muted">
+                Execution kits are delivered as studio artifacts tailored to
+                your team’s workflows, constraints, and cadence.
               </p>
-              <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-dh-muted">
-                <li>Working artifacts</li>
-                <li>Clear usage guidance</li>
-                <li>Explicit limitations</li>
-              </ul>
+
+              <p className="mt-3 text-sm text-dh-muted">
+                They are designed and assembled by Invariant, using Custos
+                internally to structure execution, handoffs, and review.
+              </p>
+
+              <p className="mt-4 text-sm leading-relaxed text-dh-muted">
+                Clear boundaries. Clear criteria.
+              </p>
             </article>
           </div>
         </section>

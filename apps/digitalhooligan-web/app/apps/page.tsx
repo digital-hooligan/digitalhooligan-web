@@ -3,16 +3,16 @@ import Link from "next/link";
 import Breadcrumb from "@/components/nav/Breadcrumb";
 
 export const metadata: Metadata = {
-  title: "Systems Map — RadixOS, Solum, Custos",
+  title: "Systems Map — Scientia, Scientia.io, RadixOS, Solum, Custos",
   description:
-    "A reference map of Digital Hooligan systems: what each is, what it governs, and the boundaries between them.",
+    "A reference map of internal systems and boundaries: what each surface governs, and how Scientia and Scientia.io relate to engines and lenses.",
   alternates: {
     canonical: "https://digitalhooligan.io/apps",
   },
   openGraph: {
     title: "Systems Map",
     description:
-      "RadixOS for decisions. Solum for evidence and context. Custos for execution. Clear boundaries, no platform hype.",
+      "A read-first map of systems and boundaries: Scientia doctrine → Scientia.io runtime → engines and lenses. No product catalog.",
     url: "https://digitalhooligan.io/apps",
     type: "website",
   },
@@ -52,9 +52,15 @@ export default function AppsPage() {
             items={[{ label: "Home", href: "/" }, { label: "Systems" }]}
           />
 
-          <h1 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-            Systems Map
-          </h1>
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <h1 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
+              Systems Map
+            </h1>
+
+            <span className="w-fit rounded-full border border-dh-border bg-white/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-dh-muted/80">
+              Layer: System (Documentation)
+            </span>
+          </div>
 
           <p className="max-w-3xl text-sm text-dh-muted sm:text-base">
             A reference hub: what exists, what each surface governs, and the
@@ -62,7 +68,81 @@ export default function AppsPage() {
           </p>
         </header>
 
-        {/* 2) Boundary Block */}
+        {/* 2) Parent Framing Block */}
+        <section className={panel}>
+          <SectionTitle>Parent framing</SectionTitle>
+
+          <div className="mt-3 space-y-3 text-sm text-dh-muted">
+            <p>
+              <span className="font-semibold text-dh-text">Scientia</span> is
+              the internal system doctrine that governs how truth, context,
+              evidence, decisions, and execution are separated, composed, and
+              audited. It is not a company, product, or platform—it is the
+              epistemic and architectural frame.
+            </p>
+
+            <p>
+              <span className="font-semibold text-dh-text">Scientia.io</span> is
+              the runtime and interface layer that surfaces Scientia-aligned
+              systems, engines, and lenses to humans. It does not own logic; it
+              exposes systems without collapsing boundaries.
+            </p>
+
+            <div className="rounded-2xl border border-dh-border bg-white/5 p-4">
+              <p className="text-xs font-medium uppercase tracking-[0.16em] text-dh-muted/80">
+                Structure
+              </p>
+              <div className="mt-2 space-y-1 text-sm text-dh-muted">
+                <p>
+                  <span className="font-semibold text-dh-text">Scientia</span>{" "}
+                  (system doctrine — internal)
+                </p>
+                <p className="text-dh-muted/70">→</p>
+                <p>
+                  <span className="font-semibold text-dh-text">
+                    Scientia.io
+                  </span>{" "}
+                  (platform/runtime — interface layer)
+                </p>
+                <p className="text-dh-muted/70">→</p>
+                <p>
+                  <span className="font-semibold text-dh-text">
+                    Engines / internal layers
+                  </span>
+                </p>
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-dh-muted">
+                  <li>
+                    <span className="font-semibold text-dh-text">RadixOS</span>{" "}
+                    — Decision &amp; Accountability
+                  </li>
+                  <li>
+                    <span className="font-semibold text-dh-text">Solum</span> —
+                    Evidence &amp; sources
+                  </li>
+                  <li>
+                    <span className="font-semibold text-dh-text">Pondus</span> —
+                    Context engine
+                  </li>
+                  <li>
+                    <span className="font-semibold text-dh-text">Custos</span> —
+                    Execution &amp; workflow (no authority)
+                  </li>
+                </ul>
+                <p className="text-dh-muted/70">→</p>
+                <p>
+                  <span className="font-semibold text-dh-text">Lenses</span>{" "}
+                  (Solum-powered; surfaced via Scientia.io)
+                </p>
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-dh-muted">
+                  <li>DropSignal</li>
+                  <li>HypeWatch</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 3) Boundary Block */}
         <section className={panel}>
           <SectionTitle>What this is</SectionTitle>
 
@@ -96,7 +176,7 @@ export default function AppsPage() {
           </div>
         </section>
 
-        {/* 3) System Map (Tiered) */}
+        {/* 4) System Map (Tiered) */}
         <section className="space-y-6">
           <TierHeading
             label="Foundation systems"
@@ -155,10 +235,11 @@ export default function AppsPage() {
             >
               <SectionTitle>Custos</SectionTitle>
               <p className="mt-3 text-sm font-semibold text-dh-text">
-                Packaged operator kits for execution
+                Execution &amp; workflow layer (no authority)
               </p>
               <p className="mt-2 text-sm text-dh-muted">
-                Scoped rollouts designed to stay maintainable.
+                An internal execution layer that structures workflow and handoff
+                without replacing judgment.
               </p>
               <p className="mt-3 text-sm text-dh-steel-blue">Open →</p>
             </Link>
@@ -186,7 +267,7 @@ export default function AppsPage() {
           </div>
         </section>
 
-        {/* 4) Relationships (Lightweight) */}
+        {/* 5) Relationships (Lightweight) */}
         <section className={panel}>
           <SectionTitle>Relationships</SectionTitle>
 
@@ -205,12 +286,12 @@ export default function AppsPage() {
             </p>
             <p>
               <span className="font-semibold text-dh-text">Custos</span>{" "}
-              packages execution without changing the underlying constraints.
+              structures execution workflows without creating authority.
             </p>
           </div>
         </section>
 
-        {/* 5) What Changes vs What Doesn’t */}
+        {/* 6) What Changes vs What Doesn’t */}
         <section className={panel}>
           <SectionTitle>What changes vs what doesn’t</SectionTitle>
 
@@ -237,7 +318,7 @@ export default function AppsPage() {
           </div>
         </section>
 
-        {/* 6) How to Navigate */}
+        {/* 7) How to Navigate */}
         <section className={panel}>
           <SectionTitle>How to navigate</SectionTitle>
 
@@ -271,7 +352,7 @@ export default function AppsPage() {
           </div>
         </section>
 
-        {/* 7) Context Footer + Entry Points */}
+        {/* 8) Context Footer + Entry Points */}
         <section className="space-y-4 border-t border-dh-border pt-6">
           <TierHeading
             label="Entry points"
@@ -304,15 +385,18 @@ export default function AppsPage() {
             </Link>
 
             <Link
-              href="/ops-toys"
+              href="/services"
               className={linkCard}
-              aria-label="Open Custos"
+              aria-label="View Invariant Execution Kits"
             >
-              <p className="text-sm font-semibold text-dh-text">Custos</p>
-              <p className="mt-2 text-sm text-dh-muted">
-                Packaged operator kits designed for scoped rollouts.
+              <p className="text-sm font-semibold text-dh-text">
+                Invariant Execution Kits
               </p>
-              <p className="mt-3 text-sm text-dh-steel-blue">See kits →</p>
+              <p className="mt-2 text-sm text-dh-muted">
+                Studio deliverables (Custos-powered) that package workflows,
+                templates, and handoffs.
+              </p>
+              <p className="mt-3 text-sm text-dh-steel-blue">View →</p>
             </Link>
 
             <Link
