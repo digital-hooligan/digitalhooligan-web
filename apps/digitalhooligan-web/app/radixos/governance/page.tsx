@@ -1,3 +1,4 @@
+// apps/digitalhooligan-web/app/radixos/governance/page.tsx
 import Link from "next/link";
 
 const containerClass =
@@ -18,6 +19,14 @@ const panel =
 const sectionClass = "mt-[18px]";
 const listClass =
   "mt-[10px] list-disc space-y-[6px] pl-[18px] text-neutral-200/90";
+
+const kpiGrid = "mt-[12px] grid gap-[12px] sm:grid-cols-2";
+const kpiCard =
+  "rounded-[14px] border border-neutral-800 bg-neutral-950/30 p-[14px]";
+const badgeBase =
+  "inline-flex items-center rounded-full border border-neutral-800 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em]";
+const badgeOk = `${badgeBase} text-emerald-200/90`;
+const badgeWarn = `${badgeBase} text-neutral-200/80`;
 
 function TopNav() {
   return (
@@ -62,12 +71,16 @@ function SmallLinks() {
   );
 }
 
+function Badge({ kind }: { kind: "ok" | "warn" }) {
+  if (kind === "ok") return <span className={badgeOk}>OK</span>;
+  return <span className={badgeWarn}>Needs build</span>;
+}
+
 export default function RadixOSGovernancePage() {
   return (
     <main className={containerClass}>
       <TopNav />
 
-      {/* Header / Orientation */}
       <header>
         <h1 className={titleClass}>Governance</h1>
         <p className={pClass}>
@@ -76,6 +89,52 @@ export default function RadixOSGovernancePage() {
           retroactive narratives.
         </p>
       </header>
+
+      {/* KPI Panels */}
+      <section className={sectionClass}>
+        <h2 className={h2Class}>KPI panels</h2>
+        <p className={pClass}>
+          Deterministic posture: unknown is explicit, not implied failure.
+        </p>
+
+        <div className={kpiGrid}>
+          <div className={kpiCard}>
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-[14px] font-semibold text-neutral-100">
+                Decision coverage ratio
+              </p>
+              <Badge kind="warn" />
+            </div>
+            <p className="mt-[8px] text-[13px] text-neutral-200/85">
+              Needs WorkItem↔Decision governance linkage + explicit “Active”
+              semantics. Until then: unknown.
+            </p>
+            <p className="mt-[10px] text-[12px] uppercase tracking-[0.16em] text-neutral-400">
+              SoT: typed WorkItem status + primary decision link (not yet wired)
+            </p>
+          </div>
+
+          <div className={kpiCard}>
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-[14px] font-semibold text-neutral-100">
+                Evidence completeness (at review time)
+              </p>
+              <Badge kind="ok" />
+            </div>
+            <p className="mt-[8px] text-[13px] text-neutral-200/85">
+              Uses review-time snapshot only (no retroactive evidence counting).
+            </p>
+            <div className="mt-[10px] flex flex-wrap gap-x-[14px] gap-y-[6px] text-[13px] text-neutral-300">
+              <Link className={linkClass} href="/api/decision-reviews/snapshot">
+                Snapshot endpoint →
+              </Link>
+              <Link className={linkClass} href="/radixos/decisions">
+                Decision log →
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Boundary block */}
       <section className={sectionClass}>
@@ -93,7 +152,7 @@ export default function RadixOSGovernancePage() {
         </div>
       </section>
 
-      {/* Governance artifacts (primary map) */}
+      {/* Governance artifacts */}
       <section className={sectionClass}>
         <h2 className={h2Class}>Governance artifacts</h2>
 
