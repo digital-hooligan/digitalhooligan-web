@@ -1,8 +1,6 @@
-// apps/digitalhooligan-web/app/radixos/page.tsx
 import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumb from "@/components/nav/Breadcrumb";
-import { headers } from "next/headers";
 
 export const metadata: Metadata = {
   title: "RadixOS — Decision & Accountability Spine",
@@ -25,32 +23,6 @@ const linkCard =
 const quietLink =
   "text-xs font-medium uppercase tracking-[0.16em] text-dh-muted/80 transition-colors hover:text-dh-steel-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-dh-steel-blue/60 focus-visible:ring-offset-2 focus-visible:ring-offset-dh-carbon";
 
-const kpiCard =
-  "rounded-2xl border border-dh-border bg-white/5 p-4 transition hover:bg-white/10";
-const badgeBase =
-  "inline-flex items-center rounded-full border border-dh-border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em]";
-const badgeOk = `${badgeBase} text-dh-steel-blue`;
-const badgeWarn = `${badgeBase} text-dh-muted/90`;
-const badgeGated = `${badgeBase} text-dh-muted/80`;
-
-type KpiQuality = "ok" | "unknown" | "needs_instrumentation" | "gated";
-
-type HealthKpiResponse = {
-  data?: {
-    enterpriseHealthScore?: {
-      value: number | null;
-      quality: KpiQuality;
-      notes: string[];
-      breakdown: {
-        appsTotal: number | null;
-        appsDownOrDegraded: number | null;
-        openIncidents: number | null;
-        criticalIncidents: number | null;
-      };
-    };
-  };
-};
-
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
     <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-dh-muted/80">
@@ -71,45 +43,11 @@ function TopLinks() {
       <Link href="/radixos/architecture" className={quietLink}>
         Architecture
       </Link>
-      <Link href="/radixos/incidents" className={quietLink}>
-        Incidents (internal)
-      </Link>
     </nav>
   );
 }
 
-function QualityBadge({ quality }: { quality: KpiQuality }) {
-  if (quality === "ok") return <span className={badgeOk}>OK</span>;
-  if (quality === "gated") return <span className={badgeGated}>Gated</span>;
-  if (quality === "needs_instrumentation")
-    return <span className={badgeWarn}>Needs instrumentation</span>;
-  return <span className={badgeWarn}>Unknown</span>;
-}
-
-function getOriginFromHeaders(): string {
-  const h = headers();
-  const host = h.get("host");
-  const proto = h.get("x-forwarded-proto") ?? "http";
-  if (!host) return "";
-  return `${proto}://${host}`;
-}
-
-async function getHealthKpis(): Promise<HealthKpiResponse | null> {
-  try {
-    const origin = getOriginFromHeaders();
-    const url = origin ? `${origin}/api/kpis/health` : "/api/kpis/health";
-    const res = await fetch(url, { cache: "no-store" });
-    if (!res.ok) return null;
-    return (await res.json()) as HealthKpiResponse;
-  } catch {
-    return null;
-  }
-}
-
-export default async function RadixOSOverviewPage() {
-  const healthKpis = await getHealthKpis();
-  const enterprise = healthKpis?.data?.enterpriseHealthScore ?? null;
-
+export default function RadixOSOverviewPage() {
   return (
     <main className="min-h-screen bg-dh-carbon px-4 py-12 text-dh-text sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl space-y-10">
@@ -129,167 +67,6 @@ export default async function RadixOSOverviewPage() {
 
           <TopLinks />
         </header>
-
-        {/* KPI Panels (v1) */}
-        <section className={panel}>
-          <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-            <div className="space-y-1">
-              <SectionTitle>KPI panels (v1)</SectionTitle>
-              <p className="text-sm text-dh-muted">
-                Deterministic wiring only. Unknown states remain explicit.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <Link href="/radixos/governance" className={quietLink}>
-                Governance KPIs →
-              </Link>
-              <Link href="/radixos/incidents" className={quietLink}>
-                Incident KPIs →
-              </Link>
-            </div>
-          </div>
-
-          <div className="mt-4 grid gap-4 md:grid-cols-3">
-            {/* Decision governance KPIs (placeholders until SoT shape is confirmed) */}
-            <div className={kpiCard}>
-              <div className="flex items-center justify-between gap-3">
-                <p className="text-sm font-semibold text-dh-text">
-                  Decision throughput (DOT)
-                </p>
-                <QualityBadge quality="unknown" />
-              </div>
-              <p className="mt-2 text-sm text-dh-muted">
-                Needs deterministic outcome + verification linkage in decision
-                entries. No inference from text.
-              </p>
-              <div className="mt-3 flex flex-wrap gap-3">
-                <Link href="/radixos/decisions" className={quietLink}>
-                  Decision log →
-                </Link>
-                <Link href="/radixos/governance" className={quietLink}>
-                  Review posture →
-                </Link>
-              </div>
-            </div>
-
-            <div className={kpiCard}>
-              <div className="flex items-center justify-between gap-3">
-                <p className="text-sm font-semibold text-dh-text">
-                  Decision cycle time (median)
-                </p>
-                <QualityBadge quality="unknown" />
-              </div>
-              <p className="mt-2 text-sm text-dh-muted">
-                Requires authoritative timestamps (ready → outcome) in SoT.
-                Unknown if missing fields.
-              </p>
-              <div className="mt-3 flex flex-wrap gap-3">
-                <Link href="/radixos/decisions" className={quietLink}>
-                  Decision log →
-                </Link>
-              </div>
-            </div>
-
-            {/* Enterprise Health Score (wired) */}
-            <div className={kpiCard}>
-              <div className="flex items-center justify-between gap-3">
-                <p className="text-sm font-semibold text-dh-text">
-                  Enterprise health score
-                </p>
-                <QualityBadge quality={enterprise?.quality ?? "unknown"} />
-              </div>
-
-              <div className="mt-3">
-                {enterprise?.value === null || enterprise === null ? (
-                  <p className="text-sm text-dh-muted">
-                    Unknown (missing health signals).
-                  </p>
-                ) : (
-                  <p className="text-2xl font-semibold tracking-tight">
-                    {enterprise.value}
-                    <span className="ml-2 text-sm font-medium text-dh-muted">
-                      / 100
-                    </span>
-                  </p>
-                )}
-                <p className="mt-2 text-xs text-dh-muted/80">
-                  Source: /api/health/stack + /api/health/systems
-                </p>
-              </div>
-
-              <div className="mt-3 space-y-1 text-sm text-dh-muted">
-                <p>
-                  Apps:{" "}
-                  <span className="text-dh-text">
-                    {enterprise?.breakdown.appsTotal ?? "—"}
-                  </span>{" "}
-                  (down/degraded/unknown:{" "}
-                  <span className="text-dh-text">
-                    {enterprise?.breakdown.appsDownOrDegraded ?? "—"}
-                  </span>
-                  )
-                </p>
-                <p>
-                  Incidents: open{" "}
-                  <span className="text-dh-text">
-                    {enterprise?.breakdown.openIncidents ?? "—"}
-                  </span>
-                  , critical{" "}
-                  <span className="text-dh-text">
-                    {enterprise?.breakdown.criticalIncidents ?? "—"}
-                  </span>
-                </p>
-              </div>
-            </div>
-
-            {/* Incident KPI */}
-            <div className={kpiCard}>
-              <div className="flex items-center justify-between gap-3">
-                <p className="text-sm font-semibold text-dh-text">
-                  Trust & legitimacy incidents
-                </p>
-                <QualityBadge quality="ok" />
-              </div>
-              <p className="mt-2 text-sm text-dh-muted">
-                Counted via internal incidents handler. Counts only; no
-                titles/bodies.
-              </p>
-              <div className="mt-3 flex flex-wrap gap-3">
-                <Link href="/radixos/incidents" className={quietLink}>
-                  Incidents harness →
-                </Link>
-              </div>
-            </div>
-
-            {/* Finance KPI gated */}
-            <div className={kpiCard}>
-              <div className="flex items-center justify-between gap-3">
-                <p className="text-sm font-semibold text-dh-text">
-                  Revenue per decision
-                </p>
-                <QualityBadge quality="gated" />
-              </div>
-              <p className="mt-2 text-sm text-dh-muted">
-                Gated pending cash receipts SoT + explicit attribution model.
-                Must remain “associated with outcomes,” not causal.
-              </p>
-            </div>
-
-            {/* Founder dependency KPI */}
-            <div className={kpiCard}>
-              <div className="flex items-center justify-between gap-3">
-                <p className="text-sm font-semibold text-dh-text">
-                  Founder dependency index
-                </p>
-                <QualityBadge quality="needs_instrumentation" />
-              </div>
-              <p className="mt-2 text-sm text-dh-muted">
-                Needs rubric v1 + versioned scoring from typed ownership fields.
-                No names, no identity inference.
-              </p>
-            </div>
-          </div>
-        </section>
 
         {/* 2) Boundary Block */}
         <section className={panel}>
@@ -420,7 +197,7 @@ export default async function RadixOSOverviewPage() {
           </div>
         </section>
 
-        {/* 5) How it’s used */}
+        {/* 5) How it’s used (small strip) */}
         <section className={panel}>
           <SectionTitle>How it’s used</SectionTitle>
 
