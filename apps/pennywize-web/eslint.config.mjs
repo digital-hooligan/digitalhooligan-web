@@ -13,6 +13,30 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
   ]),
+  {
+    files: ["**/*.{js,jsx,ts,tsx}"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: [
+                "../../radix-cockpit/lib/server/**",
+                "@/../radix-cockpit/lib/server/**",
+                "../../radix-cockpit/app/api/**",
+                "@/../radix-cockpit/app/api/**",
+                "../../radix-cockpit/lib/config/**",
+                "@/../radix-cockpit/lib/config/**",
+              ],
+              message:
+                "pennywize-web must not import radix-cockpit server/config internals. Use a local helper or an explicit re-export instead.",
+            },
+          ],
+        },
+      ],
+    },
+  },
 ]);
 
 export default eslintConfig;
