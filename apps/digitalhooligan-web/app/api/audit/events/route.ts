@@ -2,10 +2,12 @@ import { NextRequest, NextResponse } from "next/server";
 import {
   CORRELATION_HEADER,
   FeatureFlagService,
-  createFileAuditStore,
   createAuditWriter,
   createLogger,
+  assertAuthority,
+  type AuthorityContext,
 } from "@digitalhooligan/shared-platform-primitives";
+import { createFileAuditStore } from "@digitalhooligan/shared-platform-primitives/node";
 
 function appIdentity() {
   return {
@@ -36,6 +38,16 @@ const flags = new FeatureFlagService({
 
 export async function GET(req: NextRequest) {
   const correlationId = req.headers.get(CORRELATION_HEADER) ?? "missing";
+
+  // Guardrails: every shared-primitives consumer asserts a minimal AuthorityContext (no auth/identity implied).
+  const authority: AuthorityContext = assertAuthority({
+    environment: (process.env.NODE_ENV ??
+      "unknown") as AuthorityContext["environment"],
+    actorType: "system",
+    dataClass: "internal",
+    correlationId,
+  });
+
   const logger = createLogger({ identity: appIdentity() });
 
   const flag = flags.evaluate(
@@ -50,7 +62,7 @@ export async function GET(req: NextRequest) {
     logger.warn({
       class: "system",
       event: "audit.viewer_disabled",
-      correlationId,
+      correlationId: authority.correlationId ?? correlationId,
       origin: {
         module: "digitalhooligan-web/api/audit/events",
         function: "GET",
@@ -76,14 +88,14 @@ export async function GET(req: NextRequest) {
         correlationId: cid,
         severity: "WARN",
         meta: { note: "Audit chain reset detected (best-effort)" },
-        integrity: { prevHash: undefined, hash: "chain-reset-marker" },
+        integrity: { hash: "chain-reset-marker" },
       });
     },
   });
 
   await writer.append({
     action: "audit.read_tail",
-    correlationId,
+    correlationId: authority.correlationId ?? correlationId,
     meta: { limit },
     severity: "INFO",
   });
@@ -93,7 +105,7 @@ export async function GET(req: NextRequest) {
   logger.info({
     class: "audit",
     event: "audit.tail_served",
-    correlationId,
+    correlationId: authority.correlationId ?? correlationId,
     origin: { module: "digitalhooligan-web/api/audit/events", function: "GET" },
     meta: { limit, count: events.length },
     message: "Served audit tail",

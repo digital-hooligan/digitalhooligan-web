@@ -1,7 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { createLogger } from "@digitalhooligan/shared-platform-primitives";
+import {
+  createLogger,
+  assertAuthority,
+  type AuthorityContext,
+} from "@digitalhooligan/shared-platform-primitives";
 
 type AuditEvent = Record<string, unknown>;
 
@@ -24,19 +28,33 @@ function clientLogger() {
       buildTimestamp: new Date(0).toISOString(),
     },
     sink: (line: string) => {
-      if (process.env.NODE_ENV !== "production") console.log(line);
+      if (typeof console !== "undefined") console.log(line);
     },
-    production: process.env.NODE_ENV === "production",
   });
 }
 
 export default function AuditTailClient() {
   const logger = useMemo(() => clientLogger(), []);
+
+  // Guardrails: minimal AuthorityContext on any shared-primitives consumer (no auth/identity implied).
+  const authority: AuthorityContext = useMemo(
+    () =>
+      assertAuthority({
+        environment: "unknown",
+        actorType: "human",
+        dataClass: "internal",
+        // correlationId intentionally optional for client-only contexts
+      }),
+    [],
+  );
+
   const [limit, setLimit] = useState<number>(50);
   const [state, setState] = useState<{
     status: "idle" | "loading" | "ready" | "error";
     resp?: ApiResp;
-  }>({ status: "idle" });
+  }>({
+    status: "idle",
+  });
 
   const load = async () => {
     setState({ status: "loading" });
@@ -50,7 +68,7 @@ export default function AuditTailClient() {
         logger.warn({
           class: "system",
           event: "audit.viewer_load_failed",
-          correlationId: "client",
+          correlationId: authority.correlationId ?? "client",
           origin: { module: "ceo/audit/AuditTailClient", function: "load" },
           meta: { status: res.status, error: json.error },
           message: "Audit viewer request failed",
@@ -62,7 +80,7 @@ export default function AuditTailClient() {
       logger.info({
         class: "audit",
         event: "audit.viewer_loaded",
-        correlationId: "client",
+        correlationId: authority.correlationId ?? "client",
         origin: { module: "ceo/audit/AuditTailClient", function: "load" },
         meta: { count: json.events.length, limit: json.limit, flag: json.flag },
         message: "Loaded audit tail",
@@ -73,7 +91,7 @@ export default function AuditTailClient() {
       logger.error({
         class: "system",
         event: "audit.viewer_exception",
-        correlationId: "client",
+        correlationId: authority.correlationId ?? "client",
         origin: { module: "ceo/audit/AuditTailClient", function: "load" },
         meta: { error: e instanceof Error ? e.message : String(e) },
         message: "Audit viewer exception",
