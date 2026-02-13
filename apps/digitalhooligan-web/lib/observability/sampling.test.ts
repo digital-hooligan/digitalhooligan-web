@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { shouldSampleIn } from "./sampling";
 
 describe("shouldSampleIn()", () => {
-  it("never samples out health.*", () => {
+  it("health.* is exempt from sampling", () => {
     const r = shouldSampleIn({
       env: "production",
       level: "info",
