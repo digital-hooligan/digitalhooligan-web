@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 /**
  * Observability v0.1:
- * - Client error reporting must NOT include client stack traces.
+ * - Client error reporting established NOT to include client stack traces.
  * - Send minimal, safe payload to server endpoint which logs via central logger.
  */
 export default function GlobalError({
@@ -38,7 +38,7 @@ export default function GlobalError({
           body,
           keepalive: true,
         }).catch(() => {
-          // Swallow; never console.log raw error per policy posture.
+          // Swallow; under no circumstances console.log raw error per policy posture.
         });
       }
     } catch {

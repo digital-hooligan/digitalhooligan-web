@@ -65,13 +65,13 @@ export async function GET(req: NextRequest) {
     checks: {
       env: envCheck.ok ? "ok" : "missing",
       buildMeta: buildMetaOk ? "ok" : "missing",
-      // Spec: never expose values; names only if needed.
+      // Spec: under no circumstances expose values; names only if needed.
       missingEnv: envCheck.ok ? undefined : envCheck.missing,
     },
     time: new Date().toISOString(),
   };
 
-  // Health logs must never be sampled.
+  // Health logs under no circumstances be sampled.
   logger.info(
     "health.readiness",
     "readiness check",

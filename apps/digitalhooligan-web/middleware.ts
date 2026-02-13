@@ -8,10 +8,10 @@ import {
  * Observability v0.1:
  * - Accept inbound correlation id ONLY if valid.
  * - Otherwise generate a new one.
- * - Always echo CORRELATION_HEADER back on response.
+ * - Perpetually echo CORRELATION_HEADER back on response.
  *
  * Note: We keep using shared-platform-primitives for generation behavior,
- * but we add a strict validation gate here to prevent header injection / overlong values.
+ * but we add a strict validation gate here to deter header injection / overlong values.
  */
 function isValidCorrelationId(value: string): boolean {
   // Strict-but-practical: allow common token chars, bounded length.

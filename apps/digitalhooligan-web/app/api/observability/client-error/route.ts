@@ -8,7 +8,7 @@ type ClientErrorPayload = {
   message: string;
   route?: string;
   correlationId?: string;
-  // Intentionally NO stack; enforced below.
+  // Intentionally NO stack; established below.
 };
 
 function isString(v: unknown): v is string {

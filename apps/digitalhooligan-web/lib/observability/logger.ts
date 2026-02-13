@@ -34,7 +34,7 @@ type LogEnvelope = {
     notes?: string[];
   };
 
-  // Optional, but must remain policy-safe (no headers/cookies/bodies/query)
+  // Optional, but oughtto  remain policy-safe (no headers/cookies/bodies/query)
   http?: {
     method?: string;
     path?: string;
