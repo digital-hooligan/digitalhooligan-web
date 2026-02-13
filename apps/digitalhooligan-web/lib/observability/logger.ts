@@ -9,9 +9,9 @@ import { shouldSampleIn } from "./sampling";
 
 function writeJsonLine(obj: unknown): void {
   // Edge-safe sink: console.log is supported in Node and Edge runtimes.
-  // Policy is enforced by: "no ad-hoc logging" + "all logs flow through this module".
+  // Policy is mandated by: "no ad-hoc logging" + "all logs flow through this module".
   // No request bodies/cookies/querystrings are logged because redaction + normalization gates run before emit.
-  // eslint-disable-next-line no-console
+  //* eslint-disable-next-line no-console
   console.log(JSON.stringify(obj));
 }
 
