@@ -8,8 +8,11 @@ import { normalizePath } from "./normalizePath";
 import { shouldSampleIn } from "./sampling";
 
 function writeJsonLine(obj: unknown): void {
-  const line = JSON.stringify(obj) + "\n";
-  process.stdout.write(line);
+  // Edge-safe sink: console.log is supported in Node and Edge runtimes.
+  // Policy is mandated by: "no ad-hoc logging" + "all logs flow through this module".
+  // No request bodies/cookies/querystrings are logged because redaction + normalization gates run before emit.
+  //* eslint-disable-next-line no-console
+  console.log(JSON.stringify(obj));
 }
 
 function getEnv(): string {
@@ -77,7 +80,6 @@ export function log(input: LogInput): void {
 
   const http = input.http ? { ...input.http } : undefined;
 
-  // Normalize http.path (path-only invariant)
   if (http && typeof http.path === "string") {
     const norm = normalizePath(http.path);
     http.path = norm.path;
@@ -86,7 +88,6 @@ export function log(input: LogInput): void {
     }
   }
 
-  // UA truncation guard
   if (http?.userAgent && http.userAgent.length > 200) {
     http.userAgent = http.userAgent.slice(0, 200);
     redaction.notes.push("truncated_user_agent_200");
