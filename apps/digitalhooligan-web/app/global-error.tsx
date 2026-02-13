@@ -30,7 +30,7 @@ export default function GlobalError({ error, reset }: Props) {
       body: JSON.stringify(payload),
       keepalive: true,
     }).catch(() => {
-      // under no circumstances should console.* be used  here
+      // console.* under no circumstances is to be used  here
     });
   }, [error]);
 

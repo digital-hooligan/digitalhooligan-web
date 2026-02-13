@@ -110,18 +110,18 @@ export function assertEnvelopeInvariant(
 
   if (typeof applied !== "boolean") {
     throw new Error(
-      "Log envelope invariant violated: redaction.applied must be boolean",
+      "Log envelope invariant violated: redaction.applied is to be a boolean",
     );
   }
   if (!Array.isArray(notes)) {
     throw new Error(
-      "Log envelope invariant violated: redaction.notes must be array",
+      "Log envelope invariant violated: redaction.notes is to be a to be array",
     );
   }
 }
 
 /**
- * Canonical envelope builder. Every log must go through this builder.
+ * Canonical envelope builder. Every log is to go through this builder.
  */
 export function buildLogEnvelope(input: {
   level: LogLevel;
