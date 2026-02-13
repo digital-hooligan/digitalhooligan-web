@@ -1,55 +1,62 @@
-import type { Metadata } from "next";
-import Breadcrumb from "@/components/nav/Breadcrumb";
+import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "LaunchHQ — Internal Operations Environment",
-  description:
-    "LaunchHQ is Digital Hooligan’s internal operating environment. Shared to explain how decisions are executed.",
-  alternates: { canonical: "https://digitalhooligan.io/labs/hq" },
-  openGraph: {
-    title: "LaunchHQ (Internal)",
-    description:
-      "Our internal HQ for cadence, decisions, and execution. Shared for clarity, not sold.",
-    url: "https://digitalhooligan.io/labs/hq",
-    siteName: "Digital Hooligan",
-    type: "website",
-  },
-};
-
-const panel = "rounded-2xl border border-dh-border bg-dh-panel p-5";
-
-export default function LabsHqPage() {
+export default function LabsHqHomePage() {
   return (
-    <main className="min-h-screen bg-dh-carbon px-4 py-12 text-dh-text sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-6xl space-y-10">
-        <header className="space-y-3">
-          <Breadcrumb
-            items={[
-              { label: "Home", href: "/" },
-              { label: "Systems", href: "/apps" },
-              { label: "Labs", href: "/labs" },
-              { label: "HQ" },
-            ]}
-          />
-
-          <h1 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-            Launch HQ
-          </h1>
-          <p className="max-w-3xl text-pretty text-dh-muted">
-            Decisions → Execution
-          </p>
-        </header>
-
-        <section className={panel}>
-          <p className="text-sm text-dh-muted">
-            Launch HQ consumes decisions created in RadixOS and turns them into
-            tracked execution.
-          </p>
-          <p className="mt-3 text-sm text-dh-muted">
-            It exists to show how work moves — not to sell anything.
-          </p>
-        </section>
+    <div className="space-y-4">
+      <div>
+        <h1 className="text-lg font-semibold">Launch HQ</h1>
+        <p className="text-sm opacity-70">
+          Shell Standard v1 scaffold (UI-only). This surface is intentionally
+          decoupled from marketing.
+        </p>
       </div>
-    </main>
+
+      <div className="rounded-xl border p-4">
+        <div className="text-sm font-semibold">Workspace</div>
+        <p className="mt-1 text-sm opacity-70">
+          Use the Workspace switcher in the top bar. Workspace selection is UI
+          preview only (no data separation / no access control).
+        </p>
+        <div className="mt-3">
+          <Link
+            className="rounded-lg border px-3 py-2 text-sm inline-block"
+            href="/labs/hq/workspace"
+          >
+            Open Workspace placeholder
+          </Link>
+        </div>
+      </div>
+
+      <div className="rounded-xl border p-4">
+        <div className="text-sm font-semibold">Settings</div>
+        <p className="mt-1 text-sm opacity-70">
+          Use the Settings button in the top bar for the Settings drawer
+          (UI-only). No changes are persisted to server.
+        </p>
+        <div className="mt-3">
+          <Link
+            className="rounded-lg border px-3 py-2 text-sm inline-block"
+            href="/labs/hq/settings"
+          >
+            Open Settings placeholder page
+          </Link>
+        </div>
+      </div>
+
+      <div className="rounded-xl border p-4">
+        <div className="text-sm font-semibold">Help</div>
+        <p className="mt-1 text-sm opacity-70">
+          Placeholder only. No support integrations are active in this build.
+        </p>
+        <div className="mt-3">
+          <Link
+            className="rounded-lg border px-3 py-2 text-sm inline-block"
+            href="/labs/hq/help"
+          >
+            Open Help placeholder
+          </Link>
+        </div>
+      </div>
+    </div>
   );
 }
