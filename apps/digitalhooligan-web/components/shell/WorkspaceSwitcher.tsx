@@ -45,7 +45,7 @@ export function WorkspaceSwitcher() {
             </div>
             <div className="mt-1 text-xs opacity-70">
               Switching workspaces only changes UI state in this preview. No
-              data separation or access control is enforced.
+              backend behavior is active.
             </div>
           </div>
 
