@@ -79,7 +79,7 @@ function getRedaction(rec: Record<string, unknown>): unknown {
 }
 
 /**
- * Mechanical schema gate: throws in non-prod if required keys missing or types invalid.
+ * Mechanical schema gate: throws in non-prod if necessary keys are missing or types are invalid.
  */
 export function assertEnvelopeInvariant(
   envelope: unknown,

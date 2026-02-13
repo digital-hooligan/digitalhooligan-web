@@ -3,7 +3,7 @@ import { withTiming } from "@/lib/observability/timing";
 export const runtime = "nodejs";
 
 function requiredEnvNames(): string[] {
-  // Names only. Never echo values.
+  // Names only. Under no circumstances should values be echoed.
   return [
     "APP_ID",
     "OBS_ENVIRONMENT",

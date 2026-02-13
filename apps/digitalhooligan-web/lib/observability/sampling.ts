@@ -35,7 +35,7 @@ export function shouldSampleIn(args: {
     return { sampledIn: true, rate: 1.0, seed: "exempt", applied: false };
   }
 
-  // Only sample info (and debug if ever enabled). Warn always in.
+  // Only sample info (and debug if ever enabled). Warn consistently in.
   if (level === "warn") {
     return { sampledIn: true, rate: 1.0, seed: "warn", applied: false };
   }

@@ -13,7 +13,7 @@ describe("shouldSampleIn()", () => {
     expect(r.applied).toBe(false);
   });
 
-  it("never samples out boot.*", () => {
+  it("boot.* events are exempt from sampling", () => {
     const r = shouldSampleIn({
       env: "production",
       level: "info",
@@ -24,7 +24,7 @@ describe("shouldSampleIn()", () => {
     expect(r.applied).toBe(false);
   });
 
-  it("never samples out error/fatal", () => {
+  it("error and fatal levels are exempt from sampling)", () => {
     const r1 = shouldSampleIn({
       env: "production",
       level: "error",
