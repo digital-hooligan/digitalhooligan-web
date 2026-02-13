@@ -1,36 +1,14 @@
-import {
-  logFatal,
-  logError,
-  safeServerError,
-} from "@/lib/observability/logger";
-
 export const runtime = "nodejs";
 
-let installed = false;
-
+/**
+ * Edge-safe instrumentation hook.
+ *
+ * Next 16 (Turbopack) may statically analyze the instrumentation hook under Edge constraints.
+ * Any Node-only APIs referenced here (e.g., process.on) can fail the build/runtime even if guarded.
+ *
+ * v0.1 stance: Observability is not to be degrade site availability. Unhandled process hooks are disabled here.
+ * Application-level errors are still captured via route handlers and client error reporting.
+ */
 export function register() {
-  if (installed) return;
-  installed = true;
-
-  process.on("uncaughtException", (err) => {
-    logFatal({
-      eventName: "error.uncaughtException",
-      message: "uncaught exception",
-      error: safeServerError(err),
-      context: {
-        source: "process",
-      },
-    });
-  });
-
-  process.on("unhandledRejection", (reason) => {
-    logError({
-      eventName: "error.unhandledRejection",
-      message: "unhandled rejection",
-      error: safeServerError(reason),
-      context: {
-        source: "process",
-      },
-    });
-  });
+  // Intentionally empty (edge-safe)
 }
