@@ -37,7 +37,7 @@ export async function GET(req: NextRequest) {
     time: new Date().toISOString(),
   };
 
-  // Health logs must not under any circumstances be sampled.
+  // Health logs under no circumstances are to be sampled.
   logger.info(
     "health.liveness",
     "liveness check",

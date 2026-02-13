@@ -214,8 +214,8 @@ function buildEnvelope(
   const ev = normalizeEventName(eventName);
 
   // Sampling:
-  // - never sample health.* events
-  // - never sample fatal/error/warn
+  // - under no circumstances sample health.* events
+  // - under no circumstances sample fatal/error/warn
   const force = Boolean(opts?.force);
   if (!force && level === "info" && !ev.startsWith("health.")) {
     if (!shouldSampleInfo(environment)) return null;

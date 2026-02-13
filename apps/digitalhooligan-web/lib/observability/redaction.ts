@@ -1,6 +1,6 @@
 /**
  * Logging Policy (STRICT):
- * - Never log: secrets, headers, cookies, request bodies, query strings, emails, tokens, auth.
+ * - under no circumstances log: secrets, headers, cookies, request bodies, query strings, emails, tokens, auth.
  * - Redaction is a single choke point.
  * - If anything is removed/changed, set redaction.applied = true.
  */
