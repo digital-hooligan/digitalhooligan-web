@@ -1,214 +1,85 @@
-/**
- * Logging Policy (STRICT):
- * - under no circumstances log: secrets, headers, cookies, request bodies, query strings, emails, tokens, auth.
- * - Redaction is a single choke point.
- * - If anything is removed/changed, set redaction.applied = true.
- */
-
 const SENSITIVE_KEY_RE =
-  /(authorization|cookie|set-cookie|token|secret|password|passwd|api[_-]?key|session|jwt|bearer|csrf|xsrf|private|credential|ssn|social|email|phone|address|credit|card|cvv|bank|routing)/i;
+  /(authorization|cookie|set-cookie|password|passwd|secret|token|api[-_]?key|session|ssn|credit|card|email)/i;
 
-const EMAIL_LIKE_RE = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi;
-
-// conservative truncation limits
-const MAX_MESSAGE = 500;
-const MAX_ERROR_MESSAGE = 300;
-const MAX_USER_AGENT = 200;
-const MAX_STRING = 800;
-
-export type RedactionResult<T> = {
-  value: T;
-  applied: boolean;
-  notes?: string[];
-};
-
-function truncate(s: string, max: number): string {
-  if (s.length <= max) return s;
-  return s.slice(0, max) + "…";
-}
-
-function redactEmails(s: string): { value: string; applied: boolean } {
-  const replaced = s.replace(EMAIL_LIKE_RE, "[redacted]");
-  return { value: replaced, applied: replaced !== s };
-}
+const EMAIL_RE =
+  /([a-zA-Z0-9._%+-]{1,64})@([a-zA-Z0-9.-]{1,255})\.([a-zA-Z]{2,24})/g;
 
 function isPlainObject(v: unknown): v is Record<string, unknown> {
   return typeof v === "object" && v !== null && !Array.isArray(v);
 }
 
-function safeStringifyUnknown(v: unknown): string {
-  try {
-    if (typeof v === "string") return v;
-    return JSON.stringify(v);
-  } catch {
-    return "[unserializable]";
+function redactString(s: string, notes: string[]): string {
+  const before = s;
+  let out = s.replaceAll(EMAIL_RE, "[redacted]");
+  if (out !== before) notes.push("redacted_email_like_string");
+
+  // Keep messages/UA safe-ish length
+  if (out.length > 1000) {
+    out = out.slice(0, 1000);
+    notes.push("truncated_string_1000");
   }
+  return out;
 }
+
+function redactValue(v: unknown, notes: string[]): unknown {
+  if (typeof v === "string") return redactString(v, notes);
+  if (
+    typeof v === "number" ||
+    typeof v === "boolean" ||
+    v === null ||
+    v === undefined
+  )
+    return v;
+  if (Array.isArray(v)) return v.map((x) => redactValue(x, notes));
+
+  if (isPlainObject(v)) {
+    const out: Record<string, unknown> = {};
+    for (const [k, val] of Object.entries(v)) {
+      if (SENSITIVE_KEY_RE.test(k)) {
+        notes.push(`dropped_key:${k}`);
+        continue;
+      }
+
+      // Hard-drop high-risk shapes by key convention
+      if (k === "headers" || k === "cookies" || k === "body" || k === "query") {
+        notes.push(`dropped_field:${k}`);
+        continue;
+      }
+
+      out[k] = redactValue(val, notes);
+    }
+    return out;
+  }
+
+  // Functions, symbols, etc: drop
+  notes.push("dropped_nonserializable_value");
+  return undefined;
+}
+
+export type RedactionResult = {
+  redacted: Record<string, unknown> | undefined;
+  applied: boolean;
+  notes: string[];
+};
 
 /**
- * Redacts arbitrary context objects.
- * Rules:
- * - Drop any keys that look sensitive.
- * - Drop any keys that contain headers/cookies/body/query (case-insensitive).
- * - Redact email-like strings inside string values.
- * - Truncate long strings.
+ * Redact unsafe context. This is the mandatory choke-point before logging.
  */
-export function redactContext<T extends Record<string, unknown>>(
-  ctx: T,
-): RedactionResult<T> {
-  let applied = false;
+export function redactContext(
+  context?: Record<string, unknown>,
+): RedactionResult {
   const notes: string[] = [];
 
-  const dropKey = (k: string) => {
-    applied = true;
-    notes.push(`dropped:${k}`);
-  };
+  if (!context) return { redacted: undefined, applied: false, notes };
 
-  const redactKey = (k: string) => {
-    applied = true;
-    notes.push(`redacted:${k}`);
-  };
-
-  const out: Record<string, unknown> = {};
-
-  for (const [key, rawVal] of Object.entries(ctx)) {
-    const k = key.toLowerCase();
-
-    // Hard drops per policy
-    if (
-      k.includes("header") ||
-      k.includes("cookie") ||
-      k.includes("body") ||
-      k.includes("query") ||
-      k.includes("searchparams") ||
-      k.includes("formdata")
-    ) {
-      dropKey(key);
-      continue;
-    }
-
-    if (SENSITIVE_KEY_RE.test(key)) {
-      redactKey(key);
-      out[key] = "[redacted]";
-      continue;
-    }
-
-    // Primitive strings: redact emails + truncate
-    if (typeof rawVal === "string") {
-      let v = rawVal;
-
-      const r1 = redactEmails(v);
-      if (r1.applied) {
-        applied = true;
-        notes.push(`email:${key}`);
-      }
-      v = r1.value;
-
-      v = truncate(v, MAX_STRING);
-      if (v !== rawVal) {
-        applied = true;
-        notes.push(`truncated:${key}`);
-      }
-
-      out[key] = v;
-      continue;
-    }
-
-    // Arrays: shallow sanitize items
-    if (Array.isArray(rawVal)) {
-      const arr: unknown[] = [];
-      for (const item of rawVal.slice(0, 50)) {
-        if (typeof item === "string") {
-          const r = redactEmails(item);
-          if (r.applied) {
-            applied = true;
-            notes.push(`email:${key}[]`);
-          }
-          arr.push(truncate(r.value, MAX_STRING));
-        } else if (isPlainObject(item)) {
-          const nested = redactContext(item);
-          if (nested.applied) {
-            applied = true;
-            notes.push(`nested:${key}[]`);
-          }
-          arr.push(nested.value);
-        } else {
-          arr.push(item);
-        }
-      }
-      if (rawVal.length > 50) {
-        applied = true;
-        notes.push(`truncatedArray:${key}`);
-      }
-      out[key] = arr;
-      continue;
-    }
-
-    // Plain objects: recursively redact, but cap depth implicitly by JSON shape
-    if (isPlainObject(rawVal)) {
-      const nested = redactContext(rawVal);
-      if (nested.applied) {
-        applied = true;
-        notes.push(`nested:${key}`);
-      }
-      out[key] = nested.value;
-      continue;
-    }
-
-    // Numbers/booleans/null/undefined
-    out[key] = rawVal;
-  }
+  const redacted = redactValue(context, notes);
+  const applied = notes.length > 0;
 
   return {
-    value: out as T,
+    redacted: (isPlainObject(redacted) ? redacted : undefined) as
+      | Record<string, unknown>
+      | undefined,
     applied,
-    notes: notes.length ? notes : undefined,
+    notes,
   };
-}
-
-export function redactMessage(message: string): RedactionResult<string> {
-  let applied = false;
-  let m = message;
-
-  const r = redactEmails(m);
-  if (r.applied) applied = true;
-  m = r.value;
-
-  const truncated = truncate(m, MAX_MESSAGE);
-  if (truncated !== m) applied = true;
-  m = truncated;
-
-  return { value: m, applied, notes: applied ? ["message"] : undefined };
-}
-
-export function redactErrorMessage(message: string): RedactionResult<string> {
-  let applied = false;
-  let m = message;
-
-  const r = redactEmails(m);
-  if (r.applied) applied = true;
-  m = r.value;
-
-  const truncated = truncate(m, MAX_ERROR_MESSAGE);
-  if (truncated !== m) applied = true;
-  m = truncated;
-
-  return { value: m, applied, notes: applied ? ["error.message"] : undefined };
-}
-
-export function redactUserAgent(ua: string): RedactionResult<string> {
-  const truncated = truncate(ua, MAX_USER_AGENT);
-  const applied = truncated !== ua;
-  return {
-    value: truncated,
-    applied,
-    notes: applied ? ["http.userAgent"] : undefined,
-  };
-}
-
-export function safeSerializeForLogs(v: unknown): string {
-  const s = safeStringifyUnknown(v);
-  const r = redactEmails(s);
-  const truncated = truncate(r.value, MAX_STRING);
-  return truncated;
 }
