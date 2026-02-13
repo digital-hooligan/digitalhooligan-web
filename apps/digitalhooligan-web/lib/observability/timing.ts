@@ -1,45 +1,44 @@
-import { NextResponse } from "next/server";
-import { logger } from "./logger";
+import { logInfo } from "./logger";
 
-export function nowMs(): number {
-  return Date.now();
-}
-
-export function addServerTiming(
-  res: NextResponse,
-  durationMs: number,
-): NextResponse {
-  // Server-Timing requires milliseconds. Keep a single metric.
-  res.headers.set(
-    "Server-Timing",
-    `app;dur=${Math.max(0, Math.round(durationMs))}`,
-  );
-  return res;
-}
-
-export function logRequestTiming(params: {
+/**
+ * Duration Single-Source Parity Enforcement:
+ * - compute duration once
+ * - reuse exact integer milliseconds for:
+ *   - log.metrics.durationMs
+ *   - Server-Timing header (app;dur=<ms>)
+ */
+export async function withTiming(args: {
+  req: Request;
   eventName: string;
   message: string;
-  correlationId?: string | null;
-  requestId?: string | null;
-  http?: {
-    method?: string;
-    path?: string;
-    status?: number;
-    userAgent?: string;
-  };
-  durationMs: number;
-}) {
-  logger.info(
-    params.eventName,
-    params.message,
-    {
-      correlationId: params.correlationId ?? null,
-      requestId: params.requestId ?? null,
-      http: params.http,
-      metrics: { durationMs: params.durationMs },
+  handler: () => Promise<Response>;
+  http?: { method?: string; path?: string };
+}): Promise<Response> {
+  const start = performance.now();
+  const res = await args.handler();
+  const end = performance.now();
+
+  const durationMs = Math.max(0, Math.round(end - start));
+
+  const headers = new Headers(res.headers);
+  headers.set("Server-Timing", `app;dur=${durationMs}`);
+
+  logInfo({
+    req: args.req,
+    eventName: args.eventName,
+    message: args.message,
+    http: {
+      method: args.http?.method ?? args.req.method,
+      path: args.http?.path,
+      status: res.status,
+      userAgent: args.req.headers.get("user-agent") ?? undefined,
     },
-    // Do not force sampling here; policy only forces health/boot. This stays sampled under info rules.
-    undefined,
-  );
+    metrics: { durationMs },
+  });
+
+  return new Response(res.body, {
+    status: res.status,
+    statusText: res.statusText,
+    headers,
+  });
 }

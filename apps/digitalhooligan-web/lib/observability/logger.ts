@@ -1,40 +1,53 @@
 import {
-  redactContext,
-  redactErrorMessage,
-  redactMessage,
-  safeSerializeForLogs,
-  type RedactionResult,
-} from "./redaction";
+  buildLogEnvelope,
+  type LogLevel,
+  type LogEnvelope,
+} from "./buildLogEnvelope";
+import { redactContext } from "./redaction";
+import { normalizePath } from "./normalizePath";
+import { shouldSampleIn } from "./sampling";
 
-export type LogLevel = "debug" | "info" | "warn" | "error" | "fatal";
+function writeJsonLine(obj: unknown): void {
+  const line = JSON.stringify(obj) + "\n";
+  process.stdout.write(line);
+}
 
-type DeployMeta = {
-  gitSha: string | null;
-  deployId: string | null;
-};
+function getEnv(): string {
+  return (
+    process.env.OBS_ENVIRONMENT ??
+    (process.env.VERCEL_ENV === "production"
+      ? "production"
+      : process.env.VERCEL_ENV === "preview"
+        ? "preview"
+        : "local")
+  );
+}
 
-type LogEnvelope = {
-  appId: string;
-  environment: string;
-  version: string | null;
-  buildTimestamp: string | null;
+function getSampleRateOverride(): number | null {
+  const v = process.env.LOG_SAMPLE_RATE_INFO;
+  if (!v) return null;
+  const n = Number(v);
+  if (!isFinite(n)) return null;
+  return n;
+}
 
-  timestamp: string;
+function getRequestIds(req?: Request): {
+  correlationId: string | null;
+  requestId: string | null;
+} {
+  if (!req) return { correlationId: null, requestId: null };
+  const correlationId = req.headers.get("x-correlation-id");
+  const requestId = req.headers.get("x-request-id");
+  return { correlationId, requestId };
+}
+
+export type LogInput = {
   level: LogLevel;
   eventName: string;
   message: string;
 
-  correlationId: string | null;
-  requestId: string | null;
+  req?: Request;
 
-  deploy: DeployMeta;
-
-  redaction: {
-    applied: boolean;
-    notes?: string[];
-  };
-
-  // Optional, but oughtto  remain policy-safe (no headers/cookies/bodies/query)
   http?: {
     method?: string;
     path?: string;
@@ -49,269 +62,95 @@ type LogEnvelope = {
   error?: {
     name?: string;
     message?: string;
-    stack?: string; // server-only
+    stack?: string;
   };
 
-  extra?: Record<string, unknown>;
+  context?: Record<string, unknown>;
 };
 
-function nowIso(): string {
-  return new Date().toISOString();
-}
+export function log(input: LogInput): void {
+  const env = getEnv();
 
-function env(name: string): string | undefined {
-  try {
-    return process.env[name];
-  } catch {
-    return undefined;
-  }
-}
+  const { correlationId, requestId } = getRequestIds(input.req);
 
-function getEnvironment(): string {
-  return (
-    env("OBS_ENVIRONMENT") || env("VERCEL_ENV") || env("NODE_ENV") || "unknown"
-  );
-}
+  const redaction = redactContext(input.context);
 
-function getAppId(): string {
-  return env("APP_ID") || "digitalhooligan-web";
-}
+  const http = input.http ? { ...input.http } : undefined;
 
-function getVersion(): string | null {
-  return env("RELEASE_VERSION") || null;
-}
-
-function getGitSha(): string | null {
-  return env("GIT_SHA") || null;
-}
-
-function getBuildTimestamp(): string | null {
-  return env("BUILD_TIMESTAMP") || null;
-}
-
-function getDeployId(): string | null {
-  return env("VERCEL_DEPLOYMENT_ID") || null;
-}
-
-function getLogLevel(): LogLevel {
-  const raw = (env("LOG_LEVEL") || "").toLowerCase();
-  if (
-    raw === "debug" ||
-    raw === "info" ||
-    raw === "warn" ||
-    raw === "error" ||
-    raw === "fatal"
-  ) {
-    return raw;
-  }
-  return "info";
-}
-
-function parseSampleRate(): number {
-  const raw = env("LOG_SAMPLE_RATE_INFO");
-  if (!raw) return NaN;
-  const n = Number(raw);
-  if (!Number.isFinite(n)) return NaN;
-  return Math.max(0, Math.min(1, n));
-}
-
-function defaultInfoSampleRateForEnv(environment: string): number {
-  const e = environment.toLowerCase();
-  if (e.includes("production")) return 0.1;
-  if (e.includes("preview")) return 0.5;
-  if (e.includes("development") || e.includes("local")) return 1.0;
-  return 0.5;
-}
-
-function shouldSampleInfo(environment: string): boolean {
-  const configured = parseSampleRate();
-  const rate = Number.isFinite(configured)
-    ? configured
-    : defaultInfoSampleRateForEnv(environment);
-  return Math.random() < rate;
-}
-
-function levelPriority(l: LogLevel): number {
-  switch (l) {
-    case "debug":
-      return 10;
-    case "info":
-      return 20;
-    case "warn":
-      return 30;
-    case "error":
-      return 40;
-    case "fatal":
-      return 50;
-  }
-}
-
-function normalizeEventName(eventName: string): string {
-  return eventName.trim();
-}
-
-export type LogContext = {
-  correlationId?: string | null;
-  requestId?: string | null;
-
-  http?: {
-    method?: string;
-    path?: string;
-    status?: number;
-    userAgent?: string;
-  };
-
-  metrics?: {
-    durationMs?: number;
-  };
-
-  // server-only error info allowed (stack server-only)
-  error?: unknown;
-
-  // Any additional policy-safe context
-  extra?: Record<string, unknown>;
-};
-
-function isServerRuntime(): boolean {
-  return typeof window === "undefined";
-}
-
-function extractError(err: unknown): {
-  name?: string;
-  message?: string;
-  stack?: string;
-} {
-  if (!err) return {};
-  if (err instanceof Error) {
-    const rm = redactErrorMessage(err.message || "Error");
-    return {
-      name: err.name || "Error",
-      message: rm.value,
-      stack: isServerRuntime() ? err.stack : undefined,
-    };
-  }
-  return {
-    name: "NonErrorThrow",
-    message: safeSerializeForLogs(err),
-    stack: undefined,
-  };
-}
-
-function buildEnvelope(
-  level: LogLevel,
-  eventName: string,
-  message: string,
-  ctx?: LogContext,
-  opts?: { force?: boolean },
-): LogEnvelope | null {
-  const environment = getEnvironment();
-  const appId = getAppId();
-
-  // Enforce minimum level gate
-  const minLevel = getLogLevel();
-  if (levelPriority(level) < levelPriority(minLevel)) return null;
-
-  const ev = normalizeEventName(eventName);
-
-  // Sampling:
-  // - under no circumstances sample health.* events
-  // - under no circumstances sample fatal/error/warn
-  const force = Boolean(opts?.force);
-  if (!force && level === "info" && !ev.startsWith("health.")) {
-    if (!shouldSampleInfo(environment)) return null;
+  // Normalize http.path (path-only invariant)
+  if (http && typeof http.path === "string") {
+    const norm = normalizePath(http.path);
+    http.path = norm.path;
+    if (norm.notes.length) {
+      redaction.notes.push(...norm.notes.map((n) => `path:${n}`));
+    }
   }
 
-  const rm = redactMessage(message);
+  // UA truncation guard
+  if (http?.userAgent && http.userAgent.length > 200) {
+    http.userAgent = http.userAgent.slice(0, 200);
+    redaction.notes.push("truncated_user_agent_200");
+  }
 
-  const safeCtx: RedactionResult<Record<string, unknown> | undefined> =
-    ctx?.extra
-      ? redactContext(ctx.extra)
-      : { value: undefined, applied: false, notes: undefined };
+  const samplingDecision = shouldSampleIn({
+    env,
+    level: input.level,
+    eventName: input.eventName,
+    requestId,
+    sampleRateInfoOverride: getSampleRateOverride(),
+  });
 
-  const http = ctx?.http
-    ? redactContext(ctx.http as unknown as Record<string, unknown>)
-    : null;
+  const envelope = buildLogEnvelope({
+    level: input.level,
+    eventName: input.eventName,
+    message: input.message,
 
-  const redactionApplied =
-    rm.applied || safeCtx.applied || Boolean(http?.applied);
+    correlationId,
+    requestId,
 
-  const redactionNotes = [
-    ...(rm.notes || []),
-    ...(safeCtx.notes || []),
-    ...((http?.notes as string[] | undefined) || []),
-  ];
+    http,
+    metrics: input.metrics,
+    error: input.error,
 
-  const redaction = {
-    applied: redactionApplied,
-    notes: redactionNotes.length ? redactionNotes : undefined,
-  };
+    context: redaction.redacted,
 
-  const errorObj = ctx?.error ? extractError(ctx.error) : undefined;
-
-  // Important: do NOT log headers/cookies/body/query; only safe http fields
-  const safeHttp =
-    ctx?.http && http
-      ? (http.value as unknown as LogEnvelope["http"])
-      : undefined;
-
-  return {
-    appId,
-    environment,
-    version: getVersion(),
-    buildTimestamp: getBuildTimestamp(),
-
-    timestamp: nowIso(),
-    level,
-    eventName: ev,
-    message: rm.value,
-
-    correlationId: ctx?.correlationId ?? null,
-    requestId: ctx?.requestId ?? null,
-
-    deploy: {
-      gitSha: getGitSha(),
-      deployId: getDeployId(),
+    redaction: {
+      applied: redaction.applied,
+      notes: redaction.notes,
     },
 
-    redaction,
+    sampling: {
+      applied: samplingDecision.applied,
+      sampledIn: samplingDecision.sampledIn,
+      rate: samplingDecision.rate,
+      seed: samplingDecision.seed,
+    },
+  });
 
-    http: safeHttp,
-    metrics: ctx?.metrics,
-    error: errorObj,
-    extra: safeCtx.value,
-  };
+  if (!samplingDecision.sampledIn) return;
+  writeJsonLine(envelope);
 }
 
-function emit(envelope: LogEnvelope): void {
-  // One JSON object per line
-  //* eslint-disable-next-line no-console
-  console.log(JSON.stringify(envelope));
+export function logInfo(args: Omit<LogInput, "level">): void {
+  log({ ...args, level: "info" });
+}
+export function logWarn(args: Omit<LogInput, "level">): void {
+  log({ ...args, level: "warn" });
+}
+export function logError(args: Omit<LogInput, "level">): void {
+  log({ ...args, level: "error" });
+}
+export function logFatal(args: Omit<LogInput, "level">): void {
+  log({ ...args, level: "fatal" });
 }
 
-export const logger = {
-  debug(eventName: string, message: string, ctx?: LogContext) {
-    const env = buildEnvelope("debug", eventName, message, ctx);
-    if (env) emit(env);
-  },
-  info(
-    eventName: string,
-    message: string,
-    ctx?: LogContext,
-    opts?: { force?: boolean },
-  ) {
-    const env = buildEnvelope("info", eventName, message, ctx, opts);
-    if (env) emit(env);
-  },
-  warn(eventName: string, message: string, ctx?: LogContext) {
-    const env = buildEnvelope("warn", eventName, message, ctx);
-    if (env) emit(env);
-  },
-  error(eventName: string, message: string, ctx?: LogContext) {
-    const env = buildEnvelope("error", eventName, message, ctx);
-    if (env) emit(env);
-  },
-  fatal(eventName: string, message: string, ctx?: LogContext) {
-    const env = buildEnvelope("fatal", eventName, message, ctx);
-    if (env) emit(env);
-  },
-};
+export function safeServerError(err: unknown): LogEnvelope["error"] {
+  if (err instanceof Error) {
+    return {
+      name: err.name,
+      message: err.message?.slice(0, 500),
+      stack: (err.stack ?? "").slice(0, 4000),
+    };
+  }
+  return { name: "UnknownError", message: "non-error-thrown" };
+}

@@ -1,43 +1,43 @@
-import { NextRequest, NextResponse } from "next/server";
-import {
-  CORRELATION_HEADER,
-  getOrCreateCorrelationId,
-} from "@digitalhooligan/shared-platform-primitives/edge";
+import { NextResponse, type NextRequest } from "next/server";
 
-/**
- * Observability v0.1:
- * - Accept inbound correlation id ONLY if valid.
- * - Otherwise generate a new one.
- * - Perpetually echo CORRELATION_HEADER back on response.
- *
- * Note: We keep using shared-platform-primitives for generation behavior,
- * but we add a strict validation gate here to deter header injection / overlong values.
- */
+const CORR_HEADER = "x-correlation-id";
+
 function isValidCorrelationId(value: string): boolean {
-  // Strict-but-practical: allow common token chars, bounded length.
-  // Reject whitespace, control chars, quotes, etc.
-  if (value.length < 8 || value.length > 128) return false;
-  return /^[A-Za-z0-9._:-]+$/.test(value);
+  // Strict but flexible: printable, no spaces, length cap
+  if (!value) return false;
+  if (value.length > 128) return false;
+  return /^[a-zA-Z0-9._:-]+$/.test(value);
+}
+
+function newCorrelationId(): string {
+  // Middleware runs in edge runtime; crypto.randomUUID is available.
+  return crypto.randomUUID();
 }
 
 export function middleware(req: NextRequest) {
-  const incomingRaw = req.headers.get(CORRELATION_HEADER);
-  const incoming =
-    incomingRaw && isValidCorrelationId(incomingRaw) ? incomingRaw : undefined;
-
-  const correlationId = getOrCreateCorrelationId(incoming);
+  const incoming = req.headers.get(CORR_HEADER) ?? "";
+  const correlationId = isValidCorrelationId(incoming)
+    ? incoming
+    : newCorrelationId();
 
   const requestHeaders = new Headers(req.headers);
-  requestHeaders.set(CORRELATION_HEADER, correlationId);
+  requestHeaders.set(CORR_HEADER, correlationId);
 
   const res = NextResponse.next({
-    request: { headers: requestHeaders },
+    request: {
+      headers: requestHeaders,
+    },
   });
 
-  res.headers.set(CORRELATION_HEADER, correlationId);
+  res.headers.set(CORR_HEADER, correlationId);
   return res;
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
+  matcher: [
+    /*
+      Apply broadly, excluding static assets.
+    */
+    "/((?!_next/static|_next/image|favicon.ico).*)",
+  ],
 };

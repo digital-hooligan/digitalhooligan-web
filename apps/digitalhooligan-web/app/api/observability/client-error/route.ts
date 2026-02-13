@@ -1,68 +1,55 @@
-import { NextRequest, NextResponse } from "next/server";
-import { logger } from "@/lib/observability/logger";
-import { addServerTiming, nowMs } from "@/lib/observability/timing";
+import { logWarn } from "@/lib/observability/logger";
+import { normalizePath } from "@/lib/observability/normalizePath";
 
 export const runtime = "nodejs";
 
 type ClientErrorPayload = {
-  message: string;
-  route?: string;
-  correlationId?: string;
-  // Intentionally NO stack; established below.
+  message?: unknown;
+  digest?: unknown;
+  path?: unknown;
 };
 
-function isString(v: unknown): v is string {
-  return typeof v === "string";
+function asShortString(v: unknown, max: number): string | undefined {
+  if (typeof v !== "string") return undefined;
+  const s = v.trim();
+  if (!s) return undefined;
+  return s.slice(0, max);
 }
 
-export async function POST(req: NextRequest) {
-  const start = nowMs();
-  const correlationId = req.headers.get("x-correlation-id");
-
-  let body: unknown = null;
+export async function POST(req: Request) {
+  let payload: ClientErrorPayload = {};
   try {
-    body = await req.json();
+    payload = (await req.json()) as ClientErrorPayload;
   } catch {
-    // Do not log body. Just a safe event.
-    logger.warn(
-      "error.client.bad_payload",
-      "client error payload parse failed",
-      {
-        correlationId,
-        requestId: correlationId,
-        http: {
-          method: "POST",
-          path: "/api/observability/client-error",
-          status: 400,
-        },
-      },
-    );
-    const res = NextResponse.json({ ok: false }, { status: 400 });
-    return addServerTiming(res, nowMs() - start);
+    // ignore parse errors; still respond 204
   }
 
-  const payload = body as Partial<ClientErrorPayload>;
+  const message =
+    asShortString(payload.message, 500) ?? "client error reported";
+  const digest = asShortString(payload.digest, 200);
+  const rawPath = asShortString(payload.path, 512);
 
-  const message = isString(payload.message) ? payload.message : "client error";
-  const route = isString(payload.route) ? payload.route : undefined;
+  const pathNorm = rawPath ? normalizePath(rawPath) : { path: "/", notes: [] };
 
-  // Enforce: no client stack traces accepted/logged.
-  // If a stack field is present, drop it by omission (and mark redaction via logger choke-point).
-  logger.error("error.client", "client error reported", {
-    correlationId: payload.correlationId || correlationId || null,
-    requestId: correlationId || null,
+  logWarn({
+    req,
+    eventName: "observability.clientError",
+    message: "client error reported",
     http: {
-      method: "POST",
-      path: "/api/observability/client-error",
+      method: req.method,
+      path: pathNorm.path,
       status: 204,
+      userAgent: req.headers.get("user-agent") ?? undefined,
     },
-    extra: {
-      // Safe fields only:
-      message,
-      route,
+    context: {
+      // context will be redacted (emails, sensitive keys, long strings)
+      client: {
+        message,
+        digest,
+        pathNotes: pathNorm.notes,
+      },
     },
   });
 
-  const res = new NextResponse(null, { status: 204 });
-  return addServerTiming(res, nowMs() - start);
+  return new Response(null, { status: 204 });
 }
