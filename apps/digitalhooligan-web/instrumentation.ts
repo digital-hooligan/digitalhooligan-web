@@ -7,7 +7,7 @@ import { logger } from "@/lib/observability/logger";
  * Edge forbids Node APIs like process.on — and Next will fail compilation if it sees them.
  *
  * Therefore:
- * - Never reference `process.on` directly in this file.
+ * - Under no circumstances reference `process.on` directly in this file.
  * - Use globalThis indirection so Edge analyzers do not flag Node APIs.
  * - No-op safely in Edge.
  */
