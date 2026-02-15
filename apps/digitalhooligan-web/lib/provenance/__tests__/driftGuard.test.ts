@@ -60,7 +60,7 @@ test("missing source title is flagged", () => {
   ).toBe(true);
 });
 
-test("source_refs minItems is enforced", () => {
+test("source_refs minItems is mandated", () => {
   const s = structuredClone(baseStub());
   s.source_refs = [];
   const res = validateProvenanceStub(s);
