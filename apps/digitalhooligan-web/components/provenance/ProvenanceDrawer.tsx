@@ -63,7 +63,7 @@ export function ProvenanceDrawer({
       aria-label="Provenance"
     >
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
-      <div className="absolute right-0 top-0 h-full w-full max-w-xl bg-white shadow-xl overflow-y-auto">
+      <div className="absolute right-0 top-0 h-full w-full max-w-xl bg-white text-neutral-900 shadow-xl overflow-y-auto">
         <div className="p-4 border-b flex items-start justify-between gap-3">
           <div>
             <div className="text-sm uppercase tracking-wide opacity-70">
