@@ -9,8 +9,6 @@ import type { ValidationIssue } from "./validateProvenanceStub";
  */
 
 const BLOCKED_PHRASES_EXACT = [
-  "should",
-  "recommend",
   "best",
   "actionable",
   "next step",
