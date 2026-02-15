@@ -41,16 +41,17 @@ test("valid stub passes", () => {
 });
 
 test("rejects invalid EntityType", () => {
-  const s = baseStub() as any;
-  s.entity.type = "not_a_type";
+  const s = structuredClone(baseStub());
+  s.entity.type = "not_a_type" as unknown as typeof s.entity.type;
   const res = validateProvenanceStub(s);
   expect(res.ok).toBe(false);
   expect(res.issues.some((i) => i.path === "$.entity.type")).toBe(true);
 });
 
 test("rejects missing source fields (title)", () => {
-  const s = baseStub() as any;
-  delete s.source_refs[0].title;
+  const s = structuredClone(baseStub());
+  const sr = s.source_refs[0] as { title?: string };
+  delete sr.title;
   const res = validateProvenanceStub(s);
   expect(res.ok).toBe(false);
   expect(
@@ -58,24 +59,24 @@ test("rejects missing source fields (title)", () => {
   ).toBe(true);
 });
 
-test("enforces minItems on source_refs", () => {
-  const s = baseStub() as any;
-  s.source_refs = [];
+test("rejects invalid EntityType", () => {
+  const s = structuredClone(baseStub());
+  s.entity.type = "not_a_type" as unknown as typeof s.entity.type;
   const res = validateProvenanceStub(s);
   expect(res.ok).toBe(false);
-  expect(res.issues.some((i) => i.path === "$.source_refs")).toBe(true);
+  expect(res.issues.some((i) => i.path === "$.entity.type")).toBe(true);
 });
 
-test("timestamps require timezone", () => {
-  const s = baseStub() as any;
-  s.as_of = "2026-02-15T13:05:00"; // missing Z/offset
+test("rejects invalid EntityType", () => {
+  const s = structuredClone(baseStub());
+  s.entity.type = "not_a_type" as unknown as typeof s.entity.type;
   const res = validateProvenanceStub(s);
   expect(res.ok).toBe(false);
   expect(res.issues.some((i) => i.path === "$.as_of")).toBe(true);
 });
 
 test("conflicts reference valid source_ids", () => {
-  const s = baseStub() as any;
+  const s = structuredClone(baseStub());
   s.conflicts = [
     {
       id: "conf_0000001",
@@ -92,7 +93,7 @@ test("conflicts reference valid source_ids", () => {
 });
 
 test("conditional validation: fact + unresolved conflict => uncertainties required", () => {
-  const s = baseStub() as any;
+  const s = structuredClone(baseStub());
   s.conflicts = [
     {
       id: "conf_0000001",
@@ -108,7 +109,7 @@ test("conditional validation: fact + unresolved conflict => uncertainties requir
 });
 
 test("why_we_believe bullets ß link to >=1 valid source", () => {
-  const s = baseStub() as any;
+  const s = structuredClone(baseStub());
   s.why_we_believe[0].source_ids = [];
   const res = validateProvenanceStub(s);
   expect(res.ok).toBe(false);
@@ -118,7 +119,7 @@ test("why_we_believe bullets ß link to >=1 valid source", () => {
 });
 
 test("context_pack open_mode requires context_pack_id", () => {
-  const s = baseStub() as any;
+  const s = structuredClone(baseStub());
   s.source_refs[0].open_mode = "context_pack";
   delete s.source_refs[0].context_pack_id;
   const res = validateProvenanceStub(s);

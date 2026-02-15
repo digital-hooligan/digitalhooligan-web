@@ -34,14 +34,14 @@ export interface SourceRef {
   url?: string;
   publisher?: string;
   /**
-   * Either an ISO timestamp with timezone OR "unknown" (per QA checklist).
+   * Either an ISO timestamp with timezone OR "unknown".
    */
   published_at?: IsoTimestampTz | "unknown";
   excerpt?: string;
   open_mode: SourceOpenMode;
   /**
-   * Required if open_mode=context_pack.
-   * This is to be a stable reference to read-only Pondus Context Pack view.
+   * Present when open_mode=context_pack.
+   * Stable reference to a read-only Pondus Context Pack view.
    */
   context_pack_id?: IdString;
 }
@@ -49,26 +49,26 @@ export interface SourceRef {
 export interface Assumption {
   id: IdString;
   text: string;
-  source_ids: IdString[]; // is to be >= 1
+  source_ids: IdString[]; // minItems >= 1
 }
 
 export interface Uncertainty {
   id: IdString;
   text: string;
-  source_ids: IdString[]; // is be >= 1
+  source_ids: IdString[]; // minItems >= 1
 }
 
 export interface Conflict {
   id: IdString;
   summary: string;
-  source_ids: IdString[]; // is to be >= 1 and refer to SourceRef.source_id
+  source_ids: IdString[]; // minItems >= 1; refer to SourceRef.source_id
   resolved: boolean;
 }
 
 export interface WhyWeBelieveBullet {
   id: IdString;
   text: string;
-  source_ids: IdString[]; // is to be >= 1
+  source_ids: IdString[]; // minItems >= 1
 }
 
 export interface ProvenanceStub {
@@ -80,25 +80,25 @@ export interface ProvenanceStub {
   claim_kind: ClaimKind;
 
   /**
-   * As-of timestamp for when evidence was compiled (timezone required).
+   * As-of timestamp for when evidence was compiled (timezone included).
    */
   as_of: IsoTimestampTz;
 
   entity: ProvenanceEntity;
 
   /**
-   * Plain label only; is not to be computed/scored.
+   * Plain label only; no computed scores.
    */
   confidence_label?: ConfidenceLabel;
 
   /**
-   * Plain string; is not to compute decay/freshness.
+   * Plain string; no computed decay/freshness.
    * Example: "as_of: 2026-02-15T13:05:00Z"
    */
   freshness?: string;
 
   /**
-   * Is to contain at least one source.
+   * Contains at least one source.
    */
   source_refs: SourceRef[];
 
