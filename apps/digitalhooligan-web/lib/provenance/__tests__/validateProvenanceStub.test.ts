@@ -1,6 +1,6 @@
 // apps/digitalhooligan-web/lib/provenance/__tests__/validateProvenanceStub.test.ts
 
-import { describe, expect, test } from "vitest";
+import { expect, test } from "vitest";
 import { validateProvenanceStub } from "../validateProvenanceStub";
 import type { ProvenanceStub } from "../provenanceStubTypes";
 
@@ -40,18 +40,20 @@ test("valid stub passes", () => {
   expect(res.issues).toHaveLength(0);
 });
 
-test("rejects invalid EntityType", () => {
+test("invalid EntityType is flagged", () => {
   const s = structuredClone(baseStub());
   s.entity.type = "not_a_type" as unknown as typeof s.entity.type;
+
   const res = validateProvenanceStub(s);
   expect(res.ok).toBe(false);
   expect(res.issues.some((i) => i.path === "$.entity.type")).toBe(true);
 });
 
-test("rejects missing source fields (title)", () => {
+test("missing source title is flagged", () => {
   const s = structuredClone(baseStub());
-  const sr = s.source_refs[0] as { title?: string };
+  const sr = s.source_refs[0] as unknown as { title?: string };
   delete sr.title;
+
   const res = validateProvenanceStub(s);
   expect(res.ok).toBe(false);
   expect(
@@ -59,23 +61,25 @@ test("rejects missing source fields (title)", () => {
   ).toBe(true);
 });
 
-test("rejects invalid EntityType", () => {
+test("source_refs minItems is flagged", () => {
   const s = structuredClone(baseStub());
-  s.entity.type = "not_a_type" as unknown as typeof s.entity.type;
+  s.source_refs = [];
+
   const res = validateProvenanceStub(s);
   expect(res.ok).toBe(false);
-  expect(res.issues.some((i) => i.path === "$.entity.type")).toBe(true);
+  expect(res.issues.some((i) => i.path === "$.source_refs")).toBe(true);
 });
 
-test("rejects invalid EntityType", () => {
+test("timestamp without timezone is flagged", () => {
   const s = structuredClone(baseStub());
-  s.entity.type = "not_a_type" as unknown as typeof s.entity.type;
+  s.as_of = "2026-02-15T13:05:00"; // no Z / offset
+
   const res = validateProvenanceStub(s);
   expect(res.ok).toBe(false);
   expect(res.issues.some((i) => i.path === "$.as_of")).toBe(true);
 });
 
-test("conflicts reference valid source_ids", () => {
+test("conflicts with unknown source_ids are flagged", () => {
   const s = structuredClone(baseStub());
   s.conflicts = [
     {
@@ -85,6 +89,7 @@ test("conflicts reference valid source_ids", () => {
       resolved: false,
     },
   ];
+
   const res = validateProvenanceStub(s);
   expect(res.ok).toBe(false);
   expect(
@@ -92,7 +97,7 @@ test("conflicts reference valid source_ids", () => {
   ).toBe(true);
 });
 
-test("conditional validation: fact + unresolved conflict => uncertainties required", () => {
+test("uncertainties missing for unresolved conflict and claim_kind=fact", () => {
   const s = structuredClone(baseStub());
   s.conflicts = [
     {
@@ -102,15 +107,17 @@ test("conditional validation: fact + unresolved conflict => uncertainties requir
       resolved: false,
     },
   ];
-  delete s.uncertainties;
+  delete (s as unknown as { uncertainties?: unknown }).uncertainties;
+
   const res = validateProvenanceStub(s);
   expect(res.ok).toBe(false);
   expect(res.issues.some((i) => i.path === "$.uncertainties")).toBe(true);
 });
 
-test("why_we_believe bullets ß link to >=1 valid source", () => {
+test("why_we_believe bullet without source_ids is flagged", () => {
   const s = structuredClone(baseStub());
   s.why_we_believe[0].source_ids = [];
+
   const res = validateProvenanceStub(s);
   expect(res.ok).toBe(false);
   expect(
@@ -118,10 +125,12 @@ test("why_we_believe bullets ß link to >=1 valid source", () => {
   ).toBe(true);
 });
 
-test("context_pack open_mode requires context_pack_id", () => {
+test("context_pack open_mode without context_pack_id is flagged", () => {
   const s = structuredClone(baseStub());
   s.source_refs[0].open_mode = "context_pack";
-  delete s.source_refs[0].context_pack_id;
+  delete (s.source_refs[0] as unknown as { context_pack_id?: string })
+    .context_pack_id;
+
   const res = validateProvenanceStub(s);
   expect(res.ok).toBe(false);
   expect(
