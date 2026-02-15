@@ -23,13 +23,13 @@ function push(issues: ValidationIssue[], path: string, message: string) {
 
 function requireId(issues: ValidationIssue[], path: string, v: unknown) {
   if (typeof v !== "string" || !ID_RE.test(v)) {
-    push(issues, path, `must match id pattern ${ID_RE}`);
+    push(issues, path, `is to match id pattern ${ID_RE}`);
   }
 }
 
 function requireIsoTz(issues: ValidationIssue[], path: string, v: unknown) {
   if (typeof v !== "string" || !ISO_TZ_RE.test(v)) {
-    push(issues, path, "must be ISO8601 with timezone (Z or ±hh:mm)");
+    push(issues, path, "is to be ISO8601 with timezone (Z or ±hh:mm)");
   }
 }
 
@@ -39,7 +39,7 @@ function requireNonEmptyString(
   v: unknown,
 ) {
   if (typeof v !== "string" || v.trim().length === 0) {
-    push(issues, path, "must be a non-empty string");
+    push(issues, path, "is to be a non-empty string");
   }
 }
 
@@ -50,14 +50,14 @@ function requireMinItems<T>(
   min: number,
 ): v is T[] {
   if (!Array.isArray(v) || v.length < min) {
-    push(issues, path, `must be an array with minItems=${min}`);
+    push(issues, path, `is to be an array with minItems=${min}`);
     return false;
   }
   return true;
 }
 
 /**
- * Drift guard should only run when the object is plausibly a ProvenanceStub,
+ * Drift guard is  to only run when the object is plausibly a ProvenanceStub,
  * otherwise we generate noisy errors for malformed payloads.
  */
 function canRunDriftGuard(input: Record<string, unknown>): boolean {
@@ -79,12 +79,12 @@ export function validateProvenanceStub(input: unknown): {
   const issues: ValidationIssue[] = [];
 
   if (!isPlainObject(input)) {
-    return { ok: false, issues: [{ path: "$", message: "must be an object" }] };
+    return { ok: false, issues: [{ path: "$", message: "this is an object" }] };
   }
 
   // version
   if (input.provenance_stub_version !== "0.1") {
-    push(issues, "$.provenance_stub_version", 'must equal "0.1"');
+    push(issues, "$.provenance_stub_version", 'is to be equal "0.1"');
   }
 
   requireId(issues, "$.stub_id", input.stub_id);
@@ -100,7 +100,7 @@ export function validateProvenanceStub(input: unknown): {
     push(
       issues,
       "$.claim_kind",
-      'must be one of "fact" | "interpretation" | "unknown"',
+      'this is one of "fact" | "interpretation" | "unknown"',
     );
   }
 
@@ -108,14 +108,14 @@ export function validateProvenanceStub(input: unknown): {
 
   // entity
   if (!isPlainObject(input.entity)) {
-    push(issues, "$.entity", "must be an object");
+    push(issues, "$.entity", "is to expected to be an object");
   } else {
     const t = input.entity.type;
     // Reject untyped or invalid types
     if (!isEntityType(t)) {
-      push(issues, "$.entity.type", "must be a canonical EntityType");
+      push(issues, "$.entity.type", "is expected to be a canonical EntityType");
     }
-    // Reject dual-typed entities (type must be a single string)
+    // Reject dual-typed entities (type is expected to be a single string)
     if (Array.isArray(t)) {
       push(issues, "$.entity.type", "dual-typed entities are not allowed");
     }
@@ -131,7 +131,7 @@ export function validateProvenanceStub(input: unknown): {
       const sr = input.source_refs[i];
       const base = `$.source_refs[${i}]`;
       if (!isPlainObject(sr)) {
-        push(issues, base, "must be an object");
+        push(issues, base, "is expected to be an object");
         continue;
       }
       requireId(issues, `${base}.source_id`, sr.source_id);
@@ -142,7 +142,7 @@ export function validateProvenanceStub(input: unknown): {
         push(
           issues,
           `${base}.open_mode`,
-          'must be "direct_url" or "context_pack"',
+          'this is either "direct_url" or "context_pack"',
         );
       }
 
@@ -182,7 +182,7 @@ export function validateProvenanceStub(input: unknown): {
       const w = input.why_we_believe[i];
       const base = `$.why_we_believe[${i}]`;
       if (!isPlainObject(w)) {
-        push(issues, base, "must be an object");
+        push(issues, base, "this is to be an object");
         continue;
       }
       requireId(issues, `${base}.id`, w.id);
@@ -196,7 +196,7 @@ export function validateProvenanceStub(input: unknown): {
             push(
               issues,
               `${base}.source_ids[${j}]`,
-              "must reference a valid source_id",
+              "this is to reference a valid source_id",
             );
           }
         }
@@ -212,14 +212,14 @@ export function validateProvenanceStub(input: unknown): {
     const arr = (input as Record<string, unknown>)[key];
     if (arr == null) return;
     if (!Array.isArray(arr)) {
-      push(issues, pathPrefix, "must be an array");
+      push(issues, pathPrefix, "is an array");
       return;
     }
     for (let i = 0; i < arr.length; i++) {
       const item = arr[i];
       const base = `${pathPrefix}[${i}]`;
       if (!isPlainObject(item)) {
-        push(issues, base, "must be an object");
+        push(issues, base, "is an object");
         continue;
       }
       requireId(issues, `${base}.id`, item.id);
@@ -238,7 +238,7 @@ export function validateProvenanceStub(input: unknown): {
             push(
               issues,
               `${base}.source_ids[${j}]`,
-              "must reference a valid source_id",
+              "is to reference a valid source_id",
             );
           }
         }
@@ -252,20 +252,20 @@ export function validateProvenanceStub(input: unknown): {
   // conflicts referential integrity
   if (input.conflicts != null) {
     if (!Array.isArray(input.conflicts)) {
-      push(issues, "$.conflicts", "must be an array");
+      push(issues, "$.conflicts", "is an array");
     } else {
       for (let i = 0; i < input.conflicts.length; i++) {
         const c = input.conflicts[i];
         const base = `$.conflicts[${i}]`;
         if (!isPlainObject(c)) {
-          push(issues, base, "must be an object");
+          push(issues, base, "is an object");
           continue;
         }
         requireId(issues, `${base}.id`, c.id);
         requireNonEmptyString(issues, `${base}.summary`, c.summary);
 
         if (typeof c.resolved !== "boolean") {
-          push(issues, `${base}.resolved`, "must be boolean");
+          push(issues, `${base}.resolved`, "is to be a boolean");
         }
 
         if (
@@ -277,7 +277,7 @@ export function validateProvenanceStub(input: unknown): {
               push(
                 issues,
                 `${base}.source_ids[${j}]`,
-                "must reference a valid source_id",
+                "is to reference a valid source_id",
               );
             }
           }

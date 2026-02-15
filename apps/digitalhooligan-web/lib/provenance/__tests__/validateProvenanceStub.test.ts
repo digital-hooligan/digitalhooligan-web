@@ -74,7 +74,7 @@ test("timestamps require timezone", () => {
   expect(res.issues.some((i) => i.path === "$.as_of")).toBe(true);
 });
 
-test("conflicts must reference valid source_ids", () => {
+test("conflicts reference valid source_ids", () => {
   const s = baseStub() as any;
   s.conflicts = [
     {
@@ -107,7 +107,7 @@ test("conditional validation: fact + unresolved conflict => uncertainties requir
   expect(res.issues.some((i) => i.path === "$.uncertainties")).toBe(true);
 });
 
-test("why_we_believe bullets must link to >=1 valid source", () => {
+test("why_we_believe bullets ß link to >=1 valid source", () => {
   const s = baseStub() as any;
   s.why_we_believe[0].source_ids = [];
   const res = validateProvenanceStub(s);

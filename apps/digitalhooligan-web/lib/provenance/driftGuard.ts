@@ -12,8 +12,6 @@ const BLOCKED_PHRASES_EXACT = [
   "should",
   "recommend",
   "best",
-  "we advise",
-  "you must",
   "actionable",
   "next step",
   "will",

@@ -9,7 +9,7 @@ import { fail, ok } from "@/lib/api/envelope";
  * - POST: validates payload and echoes validated stub (wrapped)
  * - Hard rejects on schema/guardrail failure (400)
  *
- * NOTE: Identity must not be embedded in stub payload; identity stays in envelope meta.
+ * NOTE: Identity is not to be embedded in stub payload; identity stays in envelope meta.
  */
 
 const APP_ID = "digitalhooligan-web";

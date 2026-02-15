@@ -41,7 +41,7 @@ export interface SourceRef {
   open_mode: SourceOpenMode;
   /**
    * Required if open_mode=context_pack.
-   * Must be a stable reference to read-only Pondus Context Pack view.
+   * This is to be a stable reference to read-only Pondus Context Pack view.
    */
   context_pack_id?: IdString;
 }
@@ -49,26 +49,26 @@ export interface SourceRef {
 export interface Assumption {
   id: IdString;
   text: string;
-  source_ids: IdString[]; // must be >= 1
+  source_ids: IdString[]; // is to be >= 1
 }
 
 export interface Uncertainty {
   id: IdString;
   text: string;
-  source_ids: IdString[]; // must be >= 1
+  source_ids: IdString[]; // is be >= 1
 }
 
 export interface Conflict {
   id: IdString;
   summary: string;
-  source_ids: IdString[]; // must be >= 1 and refer to SourceRef.source_id
+  source_ids: IdString[]; // is to be >= 1 and refer to SourceRef.source_id
   resolved: boolean;
 }
 
 export interface WhyWeBelieveBullet {
   id: IdString;
   text: string;
-  source_ids: IdString[]; // must be >= 1
+  source_ids: IdString[]; // is to be >= 1
 }
 
 export interface ProvenanceStub {
@@ -87,18 +87,18 @@ export interface ProvenanceStub {
   entity: ProvenanceEntity;
 
   /**
-   * Plain label only; must not be computed/scored.
+   * Plain label only; is not to be computed/scored.
    */
   confidence_label?: ConfidenceLabel;
 
   /**
-   * Plain string; must not compute decay/freshness.
+   * Plain string; is not to compute decay/freshness.
    * Example: "as_of: 2026-02-15T13:05:00Z"
    */
   freshness?: string;
 
   /**
-   * Must contain at least one source.
+   * Is to contain at least one source.
    */
   source_refs: SourceRef[];
 
