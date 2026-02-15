@@ -4,7 +4,7 @@ import { describe, expect, test } from "vitest";
 import React from "react";
 import { renderToString } from "react-dom/server";
 import type { ProvenanceStub } from "../provenanceStubTypes";
-import { ProvenanceDrawer } from "@/components/provenance/ProvenanceDrawer";
+import { ProvenanceDrawer } from "../../../components/provenance/ProvenanceDrawer";
 
 function stub(): ProvenanceStub {
   return {
@@ -52,7 +52,6 @@ function stub(): ProvenanceStub {
 }
 
 function renderDrawerHtml() {
-  // No JSX: keeps this file valid .ts under Vite/esbuild transform settings.
   return renderToString(
     React.createElement(ProvenanceDrawer, {
       open: true,
@@ -66,12 +65,10 @@ describe("ProvenanceDrawer SSR", () => {
   test("renders sources with traceability metadata and why-we-believe source links", () => {
     const html = renderDrawerHtml();
 
-    // Headings
     expect(html).toContain("Provenance");
     expect(html).toContain("Sources");
     expect(html).toContain("Why we believe this");
 
-    // Traceability metadata
     expect(html).toContain("ID: source_0000001");
     expect(html).toContain("Publisher: Publisher");
     expect(html).toContain("Published: unknown");
@@ -79,7 +76,6 @@ describe("ProvenanceDrawer SSR", () => {
     expect(html).toContain("URL: https://example.com/a");
     expect(html).toContain("Excerpt A");
 
-    // Bullet renders + shows source id token
     expect(html).toContain("Because source A says so.");
     expect(html).toContain("[source_0000001]");
   });
